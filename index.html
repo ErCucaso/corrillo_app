@@ -154,7 +154,7 @@ document.addEventListener('click',function f(e){if(window.ACC)document.removeEve
 <script>/* ===== INTERRUPTORES ===== false apaga esa dinámica o esa carta entera. Con todo en false, el juego queda como la VER 14 */
 var ON={
   tuyos:true, titulos:true, coste:true, cadena:true, voto:true, duelo:true, evento:true, trae:true,   /* lote 1 */
-  equipo:true, traidor:true, cartas:true,                                                         /* lote 2 */
+  equipo:true, traidor:true, cartas:true, tinder:true,                                                         /* lote 2 */
   REVERSA:true, CANCELAR:true, ROBAR:true, ESPEJO:true, DOBLE:true, ESCUDO:true, PERSONA:true          /* cada carta; solo cuentan con cartas:true */
 };
 
@@ -1166,7 +1166,147 @@ var PERSONALES=[
 {id:'f2l_32',l:3,p:2,v:'reto',lg:1,x:"Que {n} te venda una noche imaginaria contigo como si fuera un paquete de vacaciones de lujo."},
 {id:'f2l_33',l:3,p:2,v:'verdad',lg:1,x:"Confiesa a {n} tu mejor truco para que alguien se fije en ti. Que lo pruebe contigo en broma."},
 {id:'f2l_34',l:3,p:2,v:'votar',lg:1,x:"Que {n} adivine tu fantasía más atrevida entre tres que inventes sobre vosotros dos. Solo hablar."},
-{id:'f2l_35',l:3,p:2,v:'adivinar',lg:1,x:"Negocia con {n} las normas de un beso imaginario: sitio, duración y quién se aparta primero."}
+{id:'f2l_35',l:3,p:2,v:'adivinar',lg:1,x:"Negocia con {n} las normas de un beso imaginario: sitio, duración y quién se aparta primero."},
+{id:'fx0_0',l:3,p:2,v:'verdad',lg:0,x:"Confiesa a {n} el sitio más guarro donde te has follado a alguien. Sin nombres. Que puntúe el riesgo."},
+{id:'fx0_1',l:3,p:2,v:'votar',lg:0,x:"Cuenta a {n} tu peor polvo en una frase. Sin nombres. Que adivine si fue por el sitio, la persona o el alcohol."},
+{id:'fx0_2',l:3,p:2,v:'inventar',lg:0,x:"Di a {n} a quién de un famoso te follarías sin pensarlo y a quién ni pagándote. Que defienda lo contrario."},
+{id:'fx0_3',l:3,p:2,v:'negociar',lg:0,x:"Confiesa a {n} si has fingido un orgasmo alguna vez. Sin nombres. Que dictamine si fue diplomacia o delito."},
+{id:'fx0_4',l:3,p:2,v:'reto',lg:0,x:"Cuenta a {n} el mensaje más guarro que has mandado borracho. Resumido, sin nombres. Que lo puntúe del 1 al 10."},
+{id:'fx0_5',l:3,p:2,v:'adivinar',lg:0,x:"Di a {n} tu postura favorita para follar y la que odias. Que adivine cuál es cuál antes de que lo digas."},
+{id:'fx0_6',l:3,p:2,v:'ranking',lg:0,x:"Confiesa a {n} cuántas veces has vuelto a follar con un ex después de dejarlo. Sin nombres. Que haga el juicio."},
+{id:'fx0_7',l:3,p:2,v:'dilema',lg:0,x:"Cuenta a {n} la excusa más cutre que has usado para irte después de follar. Que invente una peor."},
+{id:'fx0_8',l:3,p:2,v:'verdad',lg:0,x:"Di a {n} si prefieres follar por la mañana o de madrugada y defiéndelo como si fuera una religión."},
+{id:'fx0_9',l:3,p:2,v:'votar',lg:0,x:"Confiesa a {n} el sitio público donde casi te pillan follando. Sin nombres. Que decida si fue valentía o inconsciencia."},
+{id:'fx0_10',l:3,p:2,v:'inventar',lg:0,x:"Cuenta a {n} tu fantasía más absurda: tiene que salir un disfraz, un sitio imposible o un fontanero."},
+{id:'fx0_11',l:3,p:2,v:'negociar',lg:0,x:"Di a {n} qué es lo primero que miras de alguien cuando piensas «me lo follaba». Que adivine tu respuesta."},
+{id:'fx0_12',l:3,p:2,v:'reto',lg:0,x:"Confiesa a {n} si has mandado una foto guarra alguna vez y si te arrepentiste. Sin enseñar nada, solo contar."},
+{id:'fx0_13',l:3,p:2,v:'adivinar',lg:0,x:"Cuenta a {n} el ruido más raro que has oído follando en casa de alguien. Imitadlo en voz baja."},
+{id:'fx0_14',l:3,p:2,v:'ranking',lg:0,x:"Di a {n} tu récord de polvos en una noche, o invéntalo mejor. Que decida si te cree."},
+{id:'fx0_15',l:3,p:2,v:'dilema',lg:0,x:"Confiesa a {n} a quién de tu pasado te volverías a follar una última vez. Sin nombres, solo el motivo."},
+{id:'fx0_16',l:3,p:2,v:'verdad',lg:0,x:"Cuenta a {n} la peor cita que acabó en polvo igualmente. Sin nombres. Que puntúe tu dignidad."},
+{id:'fx0_17',l:3,p:2,v:'votar',lg:0,x:"Di a {n} qué frase te pone cachondo al instante y cuál te corta el rollo en seco. Que las repita con voz de telediario."},
+{id:'fx0_18',l:3,p:2,v:'inventar',lg:0,x:"Confiesa a {n} si has hecho un trío o si lo harías. Sin nombres. Que negocie las normas como un tratado."},
+{id:'fx0_19',l:3,p:2,v:'negociar',lg:0,x:"Cuenta a {n} cómo fue tu primera vez en tres palabras. Que adivine la historia entera."},
+{id:'fx0_20',l:3,p:2,v:'reto',lg:0,x:"Di a {n} qué harías si tu ex te escribe «¿estás despierto?» a las 3 de la mañana. Que haga de ex y te tiente."},
+{id:'fx0_21',l:3,p:2,v:'adivinar',lg:0,x:"Confiesa a {n} el juguete sexual que tienes o que comprarías. Que le ponga nombre comercial."},
+{id:'fx0_22',l:3,p:2,v:'ranking',lg:0,x:"Cuenta a {n} la vez que más te has reído follando. Sin nombres. Que decida si era para reírse o para irse."},
+{id:'fx0_23',l:3,p:2,v:'dilema',lg:0,x:"Di a {n} si eres de los que mandan en la cama o de los que obedecen. Que lo adivine mirándote tres segundos."},
+{id:'fx0_24',l:3,p:2,v:'verdad',lg:0,x:"Confiesa a {n} tu mayor vergüenza en la cama: un calambre, un pedo, un nombre equivocado. Sin nombres."},
+{id:'fx0_25',l:3,p:2,v:'votar',lg:0,x:"Cuenta a {n} qué harías con una hora en un hotel con alguien que te pone muchísimo. Sin nombres, con detalle y gracia."},
+{id:'fx0_26',l:3,p:2,v:'inventar',lg:0,x:"Di a {n} tu ranking de sitios para follar: cama, coche, ducha, playa. Que defienda el orden contrario."},
+{id:'fx0_27',l:3,p:2,v:'negociar',lg:0,x:"Confiesa a {n} si has espiado el móvil de alguien por celos. Que dicte sentencia: ¿perdonable o bandera roja?"},
+{id:'fx0_28',l:3,p:2,v:'reto',lg:0,x:"Cuenta a {n} el ligue más rápido de tu vida: de conocerlo a follar, cuánto tardaste. Sin nombres."},
+{id:'fx0_29',l:3,p:2,v:'adivinar',lg:0,x:"Di a {n} qué parte de tu cuerpo crees que más pone a la gente. Que lo confirme o te humille con cariño."},
+{id:'fx0_30',l:3,p:2,v:'ranking',lg:0,x:"Confiesa a {n} si te has follado a alguien cuyo nombre no recuerdas. Que invente el nombre que debería tener."},
+{id:'fx0_31',l:3,p:2,v:'dilema',lg:0,x:"Cuenta a {n} tu peor experiencia con un preservativo: roto, perdido, puesto al revés. Que haga el parte médico."},
+{id:'fx0_32',l:3,p:2,v:'verdad',lg:0,x:"Di a {n} si prefieres que te aten o atar tú. Que negocie las normas de seguridad como un inspector."},
+{id:'fx0_33',l:3,p:2,v:'votar',lg:0,x:"Confiesa a {n} la fantasía que nunca has contado a nadie. Vale inventarla peor. Que la puntúe."},
+{id:'fx0_34',l:3,p:2,v:'inventar',lg:0,x:"Cuenta a {n} qué es lo más guarro que has buscado en internet. Resumido. Que adivine tu historial."},
+{id:'fx0_35',l:3,p:2,v:'negociar',lg:0,x:"Di a {n} a qué edad perdiste la virginidad y si fue como esperabas. Que cuente la suya en tres palabras."},
+{id:'fx0_36',l:3,p:2,v:'reto',lg:0,x:"Confiesa a {n} si has tenido un sueño erótico con alguien conocido. Sin nombres. Que adivine el género de la peli."},
+{id:'fx0_37',l:3,p:2,v:'adivinar',lg:0,x:"Cuenta a {n} el beso más malo que te han dado. Sin nombres. Que lo recree con una silla, sin tocarte."},
+{id:'fx0_38',l:3,p:2,v:'ranking',lg:0,x:"Di a {n} tu truco infalible para ligar en una fiesta. Que lo pruebe contigo en broma, a distancia."},
+{id:'fx0_39',l:3,p:2,v:'dilema',lg:0,x:"Confiesa a {n} cuántos ligues de una noche llevas este año, o el número que te gustaría. Que haga la auditoría."},
+{id:'fx0_40',l:3,p:2,v:'verdad',lg:0,x:"Cuenta a {n} qué harías si te pillan follando tus padres o tus compañeros de piso. Plan de escape completo."},
+{id:'fx0_41',l:3,p:2,v:'votar',lg:0,x:"Di a {n} si el tamaño importa y defiéndelo con datos inventados y mucha seguridad."},
+{id:'fx0_42',l:3,p:2,v:'inventar',lg:0,x:"Confiesa a {n} la vez que dijiste «no» queriendo decir «convénceme» o al revés. Que juzgue tu comunicación."},
+{id:'fx0_43',l:3,p:2,v:'negociar',lg:0,x:"Cuenta a {n} tu mejor polvo en una frase de película. Que le ponga título y banda sonora."},
+{id:'fx0_44',l:3,p:2,v:'reto',lg:0,x:"Di a {n} qué ropa interior llevas puesta, solo el color. Que adivine antes de que lo digas."},
+{id:'fx0_45',l:3,p:2,v:'adivinar',lg:0,x:"Confiesa a {n} si has pagado o te han pagado alguna vez por algo sexual, aunque sea una cena con intenciones. Que haga las cuentas."},
+{id:'fx0_46',l:3,p:2,v:'ranking',lg:0,x:"Cuenta a {n} la propuesta más guarra que te han hecho por mensaje. Resumida. Que responda como responderías tú."},
+{id:'fx0_47',l:3,p:2,v:'dilema',lg:0,x:"Di a {n} tu límite absoluto en la cama: eso que ni de broma. Que proponga tres cosas y adivine cuál es."},
+{id:'fx0_48',l:3,p:2,v:'verdad',lg:0,x:"Confiesa a {n} si te gusta que te muerdan, que te arañen o que te hablen guarro. Que adivine el orden."},
+{id:'fx0_49',l:3,p:2,v:'votar',lg:0,x:"Cuenta a {n} cómo acabaste una vez en la cama de alguien sin saber muy bien cómo. Sin nombres."},
+{id:'fx0_50',l:3,p:2,v:'inventar',lg:0,x:"Di a {n} qué harías si esta noche alguien de la fiesta te dice «vámonos de aquí». Sin decir quién. Que haga de esa persona."},
+{id:'fx0_51',l:3,p:2,v:'negociar',lg:0,x:"Confiesa a {n} tu mayor mentira para ligar: edad, trabajo, estado civil. Que la puntúe en descaro."},
+{id:'fx0_52',l:3,p:2,v:'reto',lg:0,x:"Cuenta a {n} el sitio más incómodo donde has intentado follar y salió mal. Que proponga la postura imposible."},
+{id:'fx0_53',l:3,p:2,v:'adivinar',lg:0,x:"Di a {n} si eres de repetir con el mismo ligue o de no volver a verlo. Que defienda lo contrario con pasión."},
+{id:'fx0_54',l:3,p:2,v:'ranking',lg:0,x:"Confiesa a {n} qué te pone más: que te desnuden despacio o ir al grano. Que lo narre como un documental."},
+{id:'fx0_55',l:3,p:2,v:'dilema',lg:0,x:"Cuenta a {n} la vez que te quedaste dormido después de follar en casa ajena. Que invente tu despertar."},
+{id:'fx0_56',l:3,p:2,v:'verdad',lg:0,x:"Di a {n} tu palabra favorita en la cama y la que te da vergüenza decir. Que las diga con voz de locutor."},
+{id:'fx0_57',l:3,p:2,v:'votar',lg:0,x:"Confiesa a {n} si has grabado o te han grabado alguna vez, aunque sea un audio guarro. Sin enseñar nada."},
+{id:'fx0_58',l:3,p:2,v:'inventar',lg:0,x:"Cuenta a {n} tu peor resaca sexual: despertar, mirar al lado y pensar «madre mía». Sin nombres."},
+{id:'fx0_59',l:3,p:2,v:'negociar',lg:0,x:"Di a {n} qué harías en un trío: quién manda, quién mira, quién pone la música. Que reparta los papeles."},
+{id:'fx0_60',l:3,p:2,v:'reto',lg:0,x:"Confiesa a {n} el apodo guarro que te han puesto o que has puesto. Sin nombres. Que invente uno mejor para ti."},
+{id:'fx0_61',l:3,p:2,v:'adivinar',lg:0,x:"Cuenta a {n} cómo ligaste con la persona más guapa que te has follado. Que adivine tu frase de entrada."},
+{id:'fx0_62',l:3,p:2,v:'ranking',lg:0,x:"Di a {n} si prefieres follar con luz o a oscuras y por qué. Que defienda la otra opción como abogado."},
+{id:'fx0_63',l:3,p:2,v:'dilema',lg:0,x:"Confiesa a {n} tu mayor calentón sin final feliz. Que le ponga el final que merecía."},
+{id:'fx0_64',l:3,p:2,v:'verdad',lg:0,x:"Cuenta a {n} qué es lo más atrevido que has hecho en un coche. Que dibuje el croquis en el aire."},
+{id:'fx0_65',l:3,p:2,v:'votar',lg:0,x:"Di a {n} tu ranking de preliminares: besos, masaje, hablar guarro, ducha juntos. Que lo reordene a su manera."},
+{id:'fx0_66',l:3,p:2,v:'inventar',lg:0,x:"Confiesa a {n} si has tenido sexo telefónico o por videollamada. Que cuente la parte graciosa, sin detalle gráfico."},
+{id:'fx0_67',l:3,p:2,v:'negociar',lg:0,x:"Cuenta a {n} la vez que alguien te dejó plantado después de calentar el ambiente. Que escriba tu venganza."},
+{id:'fx0_68',l:3,p:2,v:'reto',lg:0,x:"Di a {n} qué harías si tu pareja propone abrir la relación esta noche. Que negocie las cláusulas."},
+{id:'fx0_69',l:3,p:2,v:'adivinar',lg:0,x:"Confiesa a {n} el fetiche más raro que has conocido en otra persona. Sin nombres. Que lo puntúe en rareza."},
+{id:'fx0_70',l:3,p:2,v:'ranking',lg:0,x:"Cuenta a {n} tu mejor mañana después: desayuno, ducha y segunda ronda o huida. Que elija tu final."},
+{id:'fx0_71',l:3,p:2,v:'dilema',lg:0,x:"Di a {n} si te depilas pensando en follar o te da igual. Que adivine tu rutina antes de una cita."},
+{id:'fx0_72',l:3,p:2,v:'verdad',lg:0,x:"Confiesa a {n} cuántas personas de tu agenda te has follado. Solo el número. Que haga la estadística."},
+{id:'fx0_73',l:3,p:2,v:'votar',lg:0,x:"Cuenta a {n} el momento más incómodo con la familia de un ligue. Que recree la cena, sin tocaros."},
+{id:'fx0_74',l:3,p:2,v:'inventar',lg:0,x:"Di a {n} tu frase para pedir más en la cama sin dar vergüenza. Que la repita hasta que te rías."},
+{id:'fx0_75',l:3,p:2,v:'negociar',lg:0,x:"Confiesa a {n} si has usado la excusa de «tengo que madrugar» para no follar. Que invente tres excusas peores."},
+{id:'fx0_76',l:3,p:2,v:'reto',lg:0,x:"Cuenta a {n} qué sitio de esta casa o este sótano sería el peor para un polvo rápido. Que haga la inspección."},
+{id:'fx0_77',l:3,p:2,v:'adivinar',lg:0,x:"Di a {n} a quién de la tele te follarías en un ascensor parado. Que narre la escena en 30 segundos."},
+{id:'fx0_78',l:3,p:2,v:'ranking',lg:0,x:"Confiesa a {n} tu mayor arrepentimiento sexual. Sin nombres. Que dicte la lección aprendida."},
+{id:'fx0_79',l:3,p:2,v:'dilema',lg:0,x:"Cuenta a {n} cómo sería tu noche perfecta de follar: sitio, música, comida y final. Que ponga pegas a todo."},
+{id:'fx1_0',l:3,p:2,v:'verdad',lg:1,x:"Di a {n}, mirándole a los ojos: «si esta noche acabáramos en una cama, te haría…» y completa la frase. Solo hablar, sin tocaros."},
+{id:'fx1_1',l:3,p:2,v:'votar',lg:1,x:"Que {n} te diga cómo te follaría si fuerais los dos últimos de la fiesta. Con detalle y gracia, a distancia."},
+{id:'fx1_2',l:3,p:2,v:'inventar',lg:1,x:"Confiesa a {n} qué es lo primero que le harías si te dice «vámonos de aquí». Que responda si le convence."},
+{id:'fx1_3',l:3,p:2,v:'negociar',lg:1,x:"Di a {n} en qué postura te imaginas con él o ella en broma, y que elija otra peor. Solo palabras."},
+{id:'fx1_4',l:3,p:2,v:'reto',lg:1,x:"Que {n} te venda una noche contigo: sitio, plan y cómo acaba. Tú pones pegas de cliente difícil."},
+{id:'fx1_5',l:3,p:2,v:'adivinar',lg:1,x:"Di a {n} tu frase más guarra como si se la mandaras a las 3 de la mañana. Que responda como si le llegara."},
+{id:'fx1_6',l:3,p:2,v:'ranking',lg:1,x:"Que {n} adivine qué te pondría cachondo de él o ella con tres preguntas de sí o no. Confiesa si acierta."},
+{id:'fx1_7',l:3,p:2,v:'dilema',lg:1,x:"Di a {n} si te lo follarías esta noche en una escala del 1 al 10, en broma y con motivo absurdo. Que te devuelva la nota."},
+{id:'fx1_8',l:3,p:2,v:'verdad',lg:1,x:"Que {n} te describa cómo sería vuestro primer beso en una peli guarra. Tú diriges la escena, sin tocaros."},
+{id:'fx1_9',l:3,p:2,v:'votar',lg:1,x:"Di a {n} qué parte de su cuerpo te llevarías a una isla desierta y por qué. Que elija la tuya."},
+{id:'fx1_10',l:3,p:2,v:'inventar',lg:1,x:"Que {n} te proponga un sitio de la fiesta para un polvo imaginario y defienda por qué nadie os pillaría."},
+{id:'fx1_11',l:3,p:2,v:'negociar',lg:1,x:"Confiesa a {n} tu fantasía con alguien de esta fiesta, sin decir si es él o ella. Que adivine si habla de sí mismo."},
+{id:'fx1_12',l:3,p:2,v:'reto',lg:1,x:"Di a {n} cómo le pedirías que se quedara a dormir esta noche. Que negocie las condiciones."},
+{id:'fx1_13',l:3,p:2,v:'adivinar',lg:1,x:"Que {n} te haga su mejor mirada de «te quiero follar» durante cinco segundos. Puntúala sin piedad."},
+{id:'fx1_14',l:3,p:2,v:'ranking',lg:1,x:"Di a {n} qué le susurrarías al oído en una discoteca para llevártelo a casa. Que lo repita en voz alta."},
+{id:'fx1_15',l:3,p:2,v:'dilema',lg:1,x:"Que {n} elija entre follar contigo en un coche, en una ducha o en un ascensor parado, y defienda su elección."},
+{id:'fx1_16',l:3,p:2,v:'verdad',lg:1,x:"Di a {n} tu plan completo si os fuerais ahora mismo de la fiesta. Que añada el giro final."},
+{id:'fx1_17',l:3,p:2,v:'votar',lg:1,x:"Que {n} te diga qué es lo más atractivo de ti para follar, sin decir la cara. Tú devuelves el piropo guarro."},
+{id:'fx1_18',l:3,p:2,v:'inventar',lg:1,x:"Di a {n} si eres de los que mandan o de los que obedecen, y que decida quién mandaría entre vosotros dos."},
+{id:'fx1_19',l:3,p:2,v:'negociar',lg:1,x:"Que {n} te narre vuestra noche imaginaria como retransmisión deportiva. Tú haces los comentarios técnicos."},
+{id:'fx1_20',l:3,p:2,v:'reto',lg:1,x:"Di a {n} qué harías si te despiertas mañana en su cama sin recordar nada. Que te cuente su versión."},
+{id:'fx1_21',l:3,p:2,v:'adivinar',lg:1,x:"Que {n} te proponga tres normas para un polvo imaginario entre vosotros y tú tachas una."},
+{id:'fx1_22',l:3,p:2,v:'ranking',lg:1,x:"Di a {n} tu mejor truco en la cama como si fuera un anuncio de teletienda. Que lo compre o lo devuelva."},
+{id:'fx1_23',l:3,p:2,v:'dilema',lg:1,x:"Que {n} adivine tu postura favorita con tres intentos. Si acierta, confiesa la tuya de verdad."},
+{id:'fx1_24',l:3,p:2,v:'verdad',lg:1,x:"Di a {n} qué ropa te gustaría quitarle en broma y en qué orden, como un desfile. Solo hablar."},
+{id:'fx1_25',l:3,p:2,v:'votar',lg:1,x:"Que {n} te diga la frase que le diría a tu ex para darle celos contigo. Que la actúe a distancia."},
+{id:'fx1_26',l:3,p:2,v:'inventar',lg:1,x:"Di a {n} si prefieres que te muerda, te ate o te hable guarro, y que elija qué te haría él o ella."},
+{id:'fx1_27',l:3,p:2,v:'negociar',lg:1,x:"Que {n} te venda su cuerpo como un coche de segunda mano: kilómetros, extras y garantía. Tú regateas."},
+{id:'fx1_28',l:3,p:2,v:'reto',lg:1,x:"Di a {n} cómo sería vuestro trío imaginario: a quién meteríais de famoso y quién pondría la música."},
+{id:'fx1_29',l:3,p:2,v:'adivinar',lg:1,x:"Que {n} te confiese si se ha imaginado contigo alguna vez, aunque sea en broma. Tú confiesas lo mismo."},
+{id:'fx1_30',l:3,p:2,v:'ranking',lg:1,x:"Di a {n} el mensaje que le mandarías mañana si esta noche pasara algo. Que responda en directo."},
+{id:'fx1_31',l:3,p:2,v:'dilema',lg:1,x:"Que {n} te haga una propuesta indecente absurda: sitio, disfraz y contraseña. Tú pones las condiciones."},
+{id:'fx1_32',l:3,p:2,v:'verdad',lg:1,x:"Di a {n} qué es lo más guarro que le harías con una hora y una habitación de hotel. Que puntúe el plan."},
+{id:'fx1_33',l:3,p:2,v:'votar',lg:1,x:"Que {n} elija tu apodo de cama y te lo diga con voz sexy de anuncio. Tú le pones el suyo."},
+{id:'fx1_34',l:3,p:2,v:'inventar',lg:1,x:"Di a {n} si te gusta que te desnuden despacio o ir al grano, y que narre cómo lo haría contigo."},
+{id:'fx1_35',l:3,p:2,v:'negociar',lg:1,x:"Que {n} te diga a qué sabe tu primer beso imaginario: a cerveza, a menta o a peligro. Defiende tu sabor."},
+{id:'fx1_36',l:3,p:2,v:'reto',lg:1,x:"Di a {n} tu fantasía más absurda con él o ella de protagonista. Que añada el final inesperado."},
+{id:'fx1_37',l:3,p:2,v:'adivinar',lg:1,x:"Que {n} te proponga un juego de rol guarro entre vosotros: fontanero y clienta, profe y alumno. Solo el guion."},
+{id:'fx1_38',l:3,p:2,v:'ranking',lg:1,x:"Di a {n} qué harías si os quedáis encerrados en el baño de la fiesta. Plan minuto a minuto, sin tocaros."},
+{id:'fx1_39',l:3,p:2,v:'dilema',lg:1,x:"Que {n} te confiese su punto débil para que lo conquisten y tú lo usas en broma durante un minuto."},
+{id:'fx1_40',l:3,p:2,v:'verdad',lg:1,x:"Di a {n} cómo le pedirías un beso sin palabras, solo con gestos a distancia. Que adivine qué pides."},
+{id:'fx1_41',l:3,p:2,v:'votar',lg:1,x:"Que {n} te diga si eres de mañanero o de noche loca, mirándote. Tú le devuelves el diagnóstico."},
+{id:'fx1_42',l:3,p:2,v:'inventar',lg:1,x:"Di a {n} tu ranking de sitios donde te lo follarías en broma: aquí, en un coche, en la playa. Que reordene."},
+{id:'fx1_43',l:3,p:2,v:'negociar',lg:1,x:"Que {n} te narre cómo os liaríais en una boda dentro de diez años. Tú haces de testigo borracho."},
+{id:'fx1_44',l:3,p:2,v:'reto',lg:1,x:"Di a {n} qué frase te haría caer rendido si te la dice él o ella. Que la diga mirándote."},
+{id:'fx1_45',l:3,p:2,v:'adivinar',lg:1,x:"Que {n} te proponga el desayuno después de vuestra noche imaginaria y quién cocina desnudo, en broma."},
+{id:'fx1_46',l:3,p:2,v:'ranking',lg:1,x:"Di a {n} si te atreverías a un striptease imaginario delante de él o ella: qué canción sonaría. Mímica sin quitarte nada."},
+{id:'fx1_47',l:3,p:2,v:'dilema',lg:1,x:"Que {n} te diga qué haría con tus manos si pudiera atártelas en broma. Solo contarlo, sin tocaros."},
+{id:'fx1_48',l:3,p:2,v:'verdad',lg:1,x:"Di a {n} tu mejor gemido de mentira como efecto de sonido de peli. Que lo puntúe y haga el suyo."},
+{id:'fx1_49',l:3,p:2,v:'votar',lg:1,x:"Que {n} elija entre besarte, morderte o susurrarte algo guarro, en imaginación, y explique por qué."},
+{id:'fx1_50',l:3,p:2,v:'inventar',lg:1,x:"Di a {n} cómo sería vuestra primera cita si el objetivo fuera acabar en la cama. Que ponga los obstáculos."},
+{id:'fx1_51',l:3,p:2,v:'negociar',lg:1,x:"Que {n} te confiese qué es lo primero que pensó de ti al verte esta noche, sin filtro. Tú igual."},
+{id:'fx1_52',l:3,p:2,v:'reto',lg:1,x:"Di a {n} qué le harías si te dice «haz conmigo lo que quieras» durante diez minutos imaginarios."},
+{id:'fx1_53',l:3,p:2,v:'adivinar',lg:1,x:"Que {n} te venda un masaje guarro imaginario: duración, aceite y final sorpresa. Tú negocias el precio en favores."},
+{id:'fx1_54',l:3,p:2,v:'ranking',lg:1,x:"Di a {n} si te lo llevarías a casa esta noche o lo dejarías para la próxima fiesta, y por qué. Que se defienda."},
+{id:'fx1_55',l:3,p:2,v:'dilema',lg:1,x:"Que {n} te diga tu nota como amante imaginario del 1 al 10 y qué te falta para el 10. Tú le pones la suya."},
+{id:'fx1_56',l:3,p:2,v:'verdad',lg:1,x:"Di a {n} tu plan para seducirlo en esta misma fiesta en tres pasos. Que diga en qué paso caería."},
+{id:'fx1_57',l:3,p:2,v:'votar',lg:1,x:"Que {n} te haga su mejor cara de orgasmo de mentira, como actor malo. Puntúala y haz la tuya."},
+{id:'fx1_58',l:3,p:2,v:'inventar',lg:1,x:"Di a {n} qué sitio de su casa te gustaría profanar en broma: cocina, ducha, sofá. Que defienda su territorio."},
+{id:'fx1_59',l:3,p:2,v:'negociar',lg:1,x:"Que {n} te proponga una contraseña guarra para cuando queráis iros de la fiesta juntos, en broma. Practicadla."}
 ];
 /* quién eres: exactamente 3 · x:1 = +18, no salen del móvil de quien los elige */
 var GUSTOS=[
@@ -1300,7 +1440,27 @@ var VOTOS=[
 {id:'fv13',p:2,lg:0,o:["Previsión", "Superstición"],x:"¿Ropa interior de emergencia?"},
 {id:'fv14',p:2,lg:0,o:["Estrategia", "Traición"],x:"¿Fingir un orgasmo?"},
 {id:'fv15',p:2,lg:0,o:["Desayuno", "Huida"],x:"¿Desayuno después o huida?"},
-{id:'fv16',p:2,lg:0,o:["Claro que sí", "Ni de broma"],x:"¿Juguetes en pareja?"}
+{id:'fv16',p:2,lg:0,o:["Claro que sí", "Ni de broma"],x:"¿Juguetes en pareja?"},
+{id:'fxv0',p:2,lg:0,o:["Mañanero", "De madrugada"],x:"¿Follar por la mañana o de madrugada?"},
+{id:'fxv1',p:2,lg:0,o:["Con luz", "A oscuras"],x:"¿Luz encendida o a oscuras?"},
+{id:'fxv2',p:2,lg:0,o:["Una última vez", "Ni loco"],x:"¿Repetir con el ex una noche más?"},
+{id:'fxv3',p:2,lg:0,o:["Fantasía", "Plan real"],x:"¿Trío: fantasía o plan real?"},
+{id:'fxv4',p:2,lg:0,o:["Se manda", "Se borra"],x:"¿Mensaje guarro a las 3 de la mañana?"},
+{id:'fxv5',p:2,lg:0,o:["Coche", "Playa"],x:"¿Follar en el coche o en la playa?"},
+{id:'fxv6',p:2,lg:0,o:["Que me aten", "Atar yo"],x:"¿Que te aten o atar tú?"},
+{id:'fxv7',p:2,lg:0,o:["Que se entere el barrio", "Discreción"],x:"¿Gemir alto o en silencio?"},
+{id:'fxv8',p:2,lg:0,o:["Antes", "Después"],x:"¿Ducha juntos antes o después?"},
+{id:'fxv9',p:2,lg:0,o:["Una noche", "Repetir"],x:"¿Ligue de una noche o repetir?"},
+{id:'fxv10',p:2,lg:0,o:["Diplomacia", "Delito"],x:"¿Fingir un orgasmo es diplomacia o delito?"},
+{id:'fxv11',p:2,lg:0,o:["Abrazados", "Territorio propio"],x:"¿Dormir abrazados o cada uno a su lado?"},
+{id:'fxv12',p:2,lg:0,o:["Hablar guarro", "Miradas"],x:"¿Hablar guarro o miradas?"},
+{id:'fxv13',p:2,lg:0,o:["Desayuno", "Huida"],x:"¿Desayuno en la cama o huida elegante?"},
+{id:'fxv14',p:2,lg:0,o:["Puerta abierta", "Bloqueado"],x:"¿Ex que vuelve: puerta abierta o bloqueado?"},
+{id:'fxv15',p:2,lg:0,o:["Música", "Tele"],x:"¿Follar con música o con la tele de fondo?"},
+{id:'fxv16',p:2,lg:0,o:["Morder sí", "Ni de broma"],x:"¿Morder: sí o ni de broma?"},
+{id:'fxv17',p:2,lg:0,o:["Se manda", "Jamás"],x:"¿Foto guarra: se manda o no se manda?"},
+{id:'fxv18',p:2,lg:0,o:["En casa", "En un bar"],x:"¿Primera cita en casa o en un bar?"},
+{id:'fxv19',p:2,lg:0,o:["Seguir", "Parar"],x:"¿Calambre follando: seguir o parar?"}
 ];
 /* 30 segundos, por turnos: x es la categoría */
 var DUELOS=[
@@ -1413,7 +1573,43 @@ var DUELOS=[
 {id:'fdu21',p:2,lg:0,x:"cosas que fingen los que ligan"},
 {id:'fdu22',p:2,lg:0,x:"sitios horribles para un beso largo"},
 {id:'fdu23',p:2,lg:0,x:"frases de cama que suenan a gimnasio"},
-{id:'fdu24',p:2,lg:0,x:"fantasías absurdas con famosos"}
+{id:'fdu24',p:2,lg:0,x:"fantasías absurdas con famosos"},
+{id:'fxdu0',p:2,lg:0,x:"posturas para follar con nombre absurdo"},
+{id:'fxdu1',p:2,lg:0,x:"sitios donde casi te pillan follando"},
+{id:'fxdu2',p:2,lg:0,x:"excusas para irte después de follar"},
+{id:'fxdu3',p:2,lg:0,x:"frases que cortan el rollo en la cama"},
+{id:'fxdu4',p:2,lg:0,x:"cosas que gritas follando sin darte cuenta"},
+{id:'fxdu5',p:2,lg:0,x:"apodos guarros para un ligue"},
+{id:'fxdu6',p:2,lg:0,x:"mensajes de las 3 de la mañana"},
+{id:'fxdu7',p:2,lg:0,x:"ruidos de la cama del vecino"},
+{id:'fxdu8',p:2,lg:0,x:"fantasías con un famoso"},
+{id:'fxdu9',p:2,lg:0,x:"cosas que llevas a una cita por si follas"},
+{id:'fxdu10',p:2,lg:0,x:"motivos para volver con un ex solo una noche"},
+{id:'fxdu11',p:2,lg:0,x:"disfraces para un juego de rol guarro"},
+{id:'fxdu12',p:2,lg:0,x:"sitios imposibles para un polvo rápido"},
+{id:'fxdu13',p:2,lg:0,x:"frases de ligue que funcionan de verdad"},
+{id:'fxdu14',p:2,lg:0,x:"cosas que no quieres oír después de follar"},
+{id:'fxdu15',p:2,lg:0,x:"juguetes sexuales con nombre comercial"},
+{id:'fxdu16',p:2,lg:0,x:"posturas que acaban en calambre"},
+{id:'fxdu17',p:2,lg:0,x:"excusas para no usar preservativo que son mentira"},
+{id:'fxdu18',p:2,lg:0,x:"cosas que haces si te pillan follando"},
+{id:'fxdu19',p:2,lg:0,x:"tipos de ex que vuelven siempre"},
+{id:'fxdu20',p:2,lg:0,x:"frases para pedir más en la cama"},
+{id:'fxdu21',p:2,lg:0,x:"sitios de la casa profanables"},
+{id:'fxdu22',p:2,lg:0,x:"cosas que te ponen cachondo sin querer"},
+{id:'fxdu23',p:2,lg:0,x:"nombres para tu alter ego guarro"},
+{id:'fxdu24',p:2,lg:0,x:"planes de trío que salen mal"},
+{id:'fxdu25',p:2,lg:0,x:"cosas que dices borracho a un ligue"},
+{id:'fxdu26',p:2,lg:0,x:"desayunos después de una noche loca"},
+{id:'fxdu27',p:2,lg:0,x:"banderas rojas en la cama"},
+{id:'fxdu28',p:2,lg:0,x:"cosas que finges en la cama"},
+{id:'fxdu29',p:2,lg:0,x:"motivos para quedarte a dormir"},
+{id:'fxdu30',p:2,lg:0,x:"frases de tu madre que matan el deseo"},
+{id:'fxdu31',p:2,lg:0,x:"objetos de la cocina con doble sentido"},
+{id:'fxdu32',p:2,lg:0,x:"canciones para follar que dan risa"},
+{id:'fxdu33',p:2,lg:0,x:"cosas que haces con la ropa interior ajena"},
+{id:'fxdu34',p:2,lg:0,x:"excusas para repetir con el mismo ligue"},
+{id:'fxdu35',p:2,lg:0,x:"fantasías que nunca contarías a tu madre"}
 ];
 /* x: hacia {n}, se entiende sola · y (opcional): siguiente eslabón, {a} = quien la pasó, {n} = la tercera persona */
 var CADENAS=[
@@ -1478,7 +1674,15 @@ var CADENAS=[
 {id:'fc3',p:2,v:'verdad',y:"Cuéntale a {n} el cotilleo de cama inventado que empezó {a}. Añade un escándalo.",lg:0,x:"Inventa con {n} un cotilleo de cama sin nombres. Va a dar la vuelta a la fiesta."},
 {id:'fc4',p:2,v:'verdad',y:"Dile a {n} el alias de ligue que te pasó {a} y que invente uno peor.",lg:0,x:"Inventa con {n} un alias para guardar a un ligue. El alias va a viajar."},
 {id:'fc5',p:2,v:'verdad',y:"Pásale a {n} la fantasía absurda que te contó {a}, con un giro final.",lg:0,x:"Confiesa a {n} una fantasía absurda inventada. Tendrá que contarla como suya."},
-{id:'fc6',p:2,v:'verdad',y:"Cuéntale a {n} el sitio imposible para un calentón que eligió {a}. Defiende otro peor.",lg:0,x:"Elige con {n} el sitio más imposible para un calentón. Falta un tercer voto."}
+{id:'fc6',p:2,v:'verdad',y:"Cuéntale a {n} el sitio imposible para un calentón que eligió {a}. Defiende otro peor.",lg:0,x:"Elige con {n} el sitio más imposible para un calentón. Falta un tercer voto."},
+{id:'fxc0',p:2,v:'verdad',y:"Cuéntale a {n} el sitio guarro que eligió {a} para un polvo imposible. Defiende otro peor.",lg:0,x:"Elige con {n} el sitio más imposible para follar sin que os pillen. Falta un tercer voto."},
+{id:'fxc1',p:2,v:'verdad',y:"Pásale a {n} la frase guarra que te enseñó {a}. Que la diga con voz de telediario.",lg:0,x:"Inventa con {n} la frase más guarra para ligar. Va a tener que pasarla."},
+{id:'fxc2',p:2,v:'verdad',y:"Cuéntale a {n} la fantasía absurda que empezó {a}. Añade un disfraz y un final peor.",lg:0,x:"Empieza con {n} una fantasía absurda: dos frases y un fontanero. Va a viajar."},
+{id:'fxc3',p:2,v:'verdad',y:"Dile a {n} el apodo guarro que te puso {a}. Que te ponga uno peor.",lg:0,x:"Ponle a {n} un apodo guarro de cama. Tendrá que bautizar a alguien."},
+{id:'fxc4',p:2,v:'verdad',y:"Cuéntale a {n} la excusa para irse después de follar que te contó {a}. Inventa una más cutre.",lg:0,x:"Inventa con {n} la excusa más cutre para irte después de follar. Va a viajar."},
+{id:'fxc5',p:2,v:'verdad',y:"Pásale a {n} el ranking de sitios para follar que hizo {a}. Cambia el orden y defiéndelo.",lg:0,x:"Haz con {n} un ranking de sitios para follar, del mejor al imposible. Falta un voto."},
+{id:'fxc6',p:2,v:'verdad',y:"Cuéntale a {n} el mensaje de las 3 de la mañana que inventó {a}. Responde como si te llegara a ti.",lg:0,x:"Inventa con {n} el mensaje guarro de las 3 de la mañana perfecto. Va a pasar de móvil en móvil, de palabra."},
+{id:'fxc7',p:2,v:'verdad',y:"Dile a {n} la norma de trío que negoció {a}. Añade una cláusula absurda.",lg:0,x:"Negocia con {n} las normas de un trío imaginario. Faltan cláusulas y un tercer voto."}
 ];
 /* para toda la fiesta, sin puntos · s: segundos en pantalla */
 var EVENTOS=[
@@ -1593,7 +1797,31 @@ var RAPIDAS=[
 {id:'q69',x:"¿Cuál es el órgano sexual más importante según casi todos los sexólogos?",o:["El cerebro","El dedo índice","La rodilla"],b:0},
 {id:'q70',x:"Dormir abrazados en cucharita sube la oxitocina, pero también…",o:["La temperatura a niveles sauna","La factura de la luz","El alquiler"],b:0},
 {id:'q71',x:"Si tu pareja dice «haz lo que quieras» mirando el móvil, en realidad quiere…",o:["Que le preguntes de verdad","Lo que sea, literal","Dormir en el sofá"],b:0},
-{id:'q72',x:"En una primera cita, ¿qué pregunta revela más?",o:["«¿Cómo tratas a los camareros?»","«¿Cuánto ganas?»","«¿Tu ex era muy guapa?»"],b:0}
+{id:'q72',x:"En una primera cita, ¿qué pregunta revela más?",o:["«¿Cómo tratas a los camareros?»","«¿Cuánto ganas?»","«¿Tu ex era muy guapa?»"],b:0},
+{id:'fxq0',x:"¿Qué es el «edging» en el sexo?",o:["Aguantar el orgasmo a propósito", "Un tipo de masaje", "Follar en el borde de la cama"],b:0},
+{id:'fxq1',x:"El «squirt» es…",o:["Eyacular líquido por la uretra", "Un refresco", "Un baile"],b:0},
+{id:'fxq2',x:"¿Cuánto dura de media el coito, según estudios?",o:["Unos 5-7 minutos", "Una hora", "30 segundos siempre"],b:0},
+{id:'fxq3',x:"La «postura del misionero» se llama así porque…",o:["Misioneros la promovían como la correcta", "Se inventó en una misión espacial", "La patentó un cura"],b:0},
+{id:'fxq4',x:"¿Qué hormona te da sueño después del orgasmo?",o:["La prolactina", "La cafeína", "La adrenalina"],b:0},
+{id:'fxq5',x:"Un «fetiche» es…",o:["Excitarse con algo concreto", "Una enfermedad", "Un juguete caro"],b:0},
+{id:'fxq6',x:"El consentimiento en la cama puede…",o:["Retirarse en cualquier momento", "Firmarse una vez y ya", "Heredarse"],b:0},
+{id:'fxq7',x:"¿Qué protege de ITS y de embarazo a la vez?",o:["El preservativo", "La píldora", "La marcha atrás"],b:0},
+{id:'fxq8',x:"La «marcha atrás» como anticonceptivo es…",o:["Poco fiable", "Infalible", "Ilegal"],b:0},
+{id:'fxq9',x:"¿Dónde está el punto P?",o:["En la próstata", "En la planta del pie", "No existe"],b:0},
+{id:'fxq10',x:"Un lubricante de silicona con juguetes de silicona…",o:["Puede dañar el juguete", "Es lo ideal", "Los hace brillar"],b:0},
+{id:'fxq11',x:"¿Qué es el «ghosting»?",o:["Desaparecer sin explicar tras ligar", "Follar con disfraz de fantasma", "Un juego de mesa"],b:0},
+{id:'fxq12',x:"La edad media de la primera vez en España ronda…",o:["Los 16-17 años", "Los 25", "Los 12"],b:0},
+{id:'fxq13',x:"¿Puede una mujer eyacular?",o:["Sí, algunas", "Nunca", "Solo en películas"],b:0},
+{id:'fxq14',x:"El «cunnilingus» es…",o:["Sexo oral a una vulva", "Un hechizo", "Un cóctel"],b:0},
+{id:'fxq15',x:"¿Qué hace la viagra exactamente?",o:["Facilita la erección con excitación", "Crea deseo de la nada", "Alarga el pene"],b:0},
+{id:'fxq16',x:"Un «trío» bien negociado necesita sobre todo…",o:["Hablar normas antes", "Silencio absoluto", "Un notario"],b:0},
+{id:'fxq17',x:"¿El tamaño del pie predice el del pene?",o:["No, es un mito", "Sí, científicamente", "Solo en verano"],b:0},
+{id:'fxq18',x:"La «anorgasmia» es…",o:["Dificultad para llegar al orgasmo", "Miedo a las alturas", "Un baile"],b:0},
+{id:'fxq19',x:"¿Qué es el «aftercare»?",o:["Cuidarse después del sexo", "La resaca", "El desayuno obligatorio"],b:0},
+{id:'fxq20',x:"Follar durante la regla…",o:["Se puede, con higiene y protección si toca", "Es ilegal", "Embaraza seguro"],b:0},
+{id:'fxq21',x:"¿Cuántas terminaciones nerviosas tiene el glande, aprox.?",o:["Unas 4.000", "40", "Un millón"],b:0},
+{id:'fxq22',x:"El «bdsm» incluye…",o:["Bondage, dominación, sumisión, sadomasoquismo", "Baile, deporte, siesta, música", "Un tipo de yoga"],b:0},
+{id:'fxq23',x:"¿Qué es un «sugar daddy»?",o:["Quien paga compañía o sexo con dinero/regalos", "Un abuelo dulce", "Un cóctel"],b:0}
 ];
 /* la confirma alguien del equipo contrario, viéndola */
 var EQUIPOS=[
@@ -1632,7 +1860,11 @@ var EQUIPOS=[
 {id:'eq33',p:2,lg:0,x:'Haced ante el rival la rueda de prensa de quien ha durado dos minutos. El rival pregunta.'},
 {id:'eq34',p:2,lg:0,x:'Juzgad ante el rival a quien se queda la manta: fiscal, defensa y sentencia. El rival hace de manta.'},
 {id:'eq35',p:2,h:'retos',lg:0,x:'Sed entre todo el equipo una cama vieja en plena acción. Solo sonidos. El rival, de vecino.'},
-{id:'eq36',p:2,lg:0,x:'Contad al rival una noche desastrosa inventada, una palabra cada persona. Tiene que acabar en urgencias.'}
+{id:'eq36',p:2,lg:0,x:'Contad al rival una noche desastrosa inventada, una palabra cada persona. Tiene que acabar en urgencias.'},
+{id:'fxeq0',p:2,lg:0,x:"Todo tu equipo: elegid el sitio más guarro para un polvo rápido en esta casa. El otro equipo inspecciona y puntúa."},
+{id:'fxeq1',p:2,lg:0,x:"Todo tu equipo: inventad la frase de ligue más descarada. El otro equipo decide si funcionaría."},
+{id:'fxeq2',p:2,lg:0,x:"Todo tu equipo: ranking de posturas con nombre absurdo, una por persona. El rival pone las notas."},
+{id:'fxeq3',p:2,lg:0,x:"Todo tu equipo: confesad en corro, sin nombres, el sitio más raro donde habéis follado. Gana el más imposible según el otro equipo."}
 ];
 /* misiones secretas del traidor */
 var SECRETOS=[
@@ -1904,6 +2136,10 @@ var ACCDIN={
     up['cur/'+PID+'/rap']=null;aviso('¡Correcto! Aquí tienes otra.');guardar(otraMision(up))},
   mduelo:function(v){var m=ME.cur.mi;if(!m||m.tipo!=='duelo'||m.pide)return;m.gana=v==='otro'?'otro':'yo';ACC.mpide()},
   /* toda la fiesta */
+  ftinder:function(v){var f=fiesta(),up={};if(!f||f.tipo!=='tinder'||f.mio||!f.ops.some(function(o){return o.id===v}))return;
+    mem('tinder'+f.id,v);up['fiesta/tinder/'+f.id+'/pares/'+thash(PID+'>'+v)]=ahora();up['fiesta/tinder/'+f.id+'/para/'+v]=ahora();
+    if(((FI.tinder||{})[f.id]||{}).pares&&FI.tinder[f.id].pares[thash(v+'>'+PID)]){up['fiesta/tinder/'+f.id+'/match/'+PID]=v;up['fiesta/tinder/'+f.id+'/match/'+v]=PID}
+    guardar(up);aviso('Elección guardada. Nadie sabe que has sido tú.')},
   fvota:function(v){var f=fiesta(),up={};if(!f||!f.ops||f.mio||f.cerrado||!f.ops.some(function(o){return o.id===v}))return;up['fiesta/voto/'+f.id+'/'+PID]=v;guardar(up)},
   fcierra:function(){var f=FI.ahora;if(!f)return;FCERR=f.id;mem('fcerr',f.id);window.scrollTo(0,0);pintar()},
   fhecho:function(){var f=fiesta(),up={};if(!f||f.tipo!=='equipo'||f.pide)return;
@@ -1924,15 +2160,18 @@ function lanza(){
   if(f?t-f.ts<FCADA*60000:t-ini<FPRIMERA*60000)return;
   if(lanza.b)return;
   var ks=[],ult=f&&f.tipo,eq=function(c){return a.filter(function(u){return P[u].team===c}).length};
-  if(ON.voto)ks.push('voto');if(ON.evento&&a.length>=6)ks.push('evento');if(ON.equipo&&a.length>=6&&eq('rojo')>1&&eq('azul')>1)ks.push('equipo');
+  if(ON.voto)ks.push('voto');if(ON.tinder&&elegibles().length>=3){ks.push('tinder');ks.push('tinder')}if(ON.evento&&a.length>=6)ks.push('evento');if(ON.equipo&&a.length>=6&&eq('rojo')>1&&eq('azul')>1)ks.push('equipo');
   var otros=ks.filter(function(k){return k!==ult});if(otros.length)ks=otros;
   var k=ON.traidor&&T&&!T.voto&&keys(T.quien).length&&t-T.ts>TRAIDOR2*60000?'traidor':rnd(ks);if(!k)return;
-  var x=k==='traidor'?{x:(window.TRAIDOR||{}).vota||'¿Quién tenía una misión secreta?'}:saca({voto:'VOTOS',evento:'EVENTOS',equipo:'EQUIPOS'}[k],Math.floor(picor(a)),FI.ya);
+  var x=k==='traidor'?{x:(window.TRAIDOR||{}).vota||'¿Quién tenía una misión secreta?'}:k==='tinder'?{x:rnd(TINDERQ)}:saca({voto:'VOTOS',evento:'EVENTOS',equipo:'EQUIPOS'}[k],Math.floor(picor(a)),FI.ya);
   var n={id:newId(),tipo:k,ts:t,tv:t+(k==='traidor'?180000:150000),hasta:t+(k==='evento'?180000:k==='equipo'?420000:270000),x:x.x,t:x.t||null,tx:x.id||null};
   if(k==='voto')n.o=x.o;if(k==='traidor'){n.o=a.filter(visitable);keys(T.quien).forEach(function(u){if(P[u]&&n.o.indexOf(u)<0)n.o.push(u)});n.quien=T.quien;n.tr=T.id}
   lanza.b=1;DB.tx('fiesta/ahora',function(z){return z&&(f?z.id!==f.id:true)?undefined:n}).then(function(r){lanza.b=0;if(!r.ok)return;var up={};
     if(x.id)up['fiesta/ya/'+x.id]=t;if(k==='traidor')up['fiesta/traidor/voto']=n.id;if(keys(up).length)DB.multi(up)},function(){lanza.b=0})}
 var votos=function(id){return (FI.voto||{})[id]||{}};
+var thash=function(x){var h=5381;for(var i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))>>>0;return 'h'+h.toString(36)};
+var elegibles=function(){return activos().filter(function(u){return visitable(u)&&acepLigue(u)})};
+var TINDERQ=['¿A quién de la fiesta te follarías esta noche?','¿A quién te llevarías a casa ahora mismo?','¿Con quién acabarías en la cama si la fiesta se alarga?','¿A quién le mandarías el mensaje de las 3 de la mañana?'];
 var cuentaVotos=function(id){var c={},v=votos(id);keys(v).forEach(function(u){if(P[u])c[v[u]]=(c[v[u]]||0)+1});return c};
 function fiesta(){ /* lo que hay ahora para mí, o null */
   var f=FI.ahora,t=ahora();if(!f||!ON[f.tipo]||G.fin||!P[PID]||t>f.hasta||t<f.ts-60000||P[PID].ts>f.ts||(FCERR||mem('fcerr'))===f.id)return null;
@@ -1943,6 +2182,10 @@ function fiesta(){ /* lo que hay ahora para mí, o null */
     r.mio=v[PID]||null;r.cuenta=cuentaVotos(f.id);if(r.mio&&!r.cuenta[r.mio])r.cuenta[r.mio]=1;var on=activos().filter(function(u){return t-(P[u].seen||0)<120000&&P[u].ts<f.ts});
     r.cerrado=t>f.tv||t-f.ts>20000&&on.length>1&&on.every(function(u){return v[u]});
     if(f.tipo==='traidor'&&r.cerrado)r.rev=desenlace(f)}
+  if(f.tipo==='tinder'){if(!acepLigue(PID))return null;var td=(FI.tinder||{})[f.id]||{};
+    r.ops=elegibles().filter(function(u){return u!==PID}).map(function(u){return {id:u,t:nom(u)}});
+    r.mio=mem('tinder'+f.id)||null;r.aviso=!!(td.para&&td.para[PID]);r.match=td.match&&td.match[PID]&&P[td.match[PID]]?nom(td.match[PID]):null;
+    if(!r.ops.length&&!r.aviso&&!r.match)return null}
   if(f.tipo==='equipo'){var h=(FI.hecho||{})[f.id]||{},y=P[PID].team;r.quienes=keys(h).filter(function(u){return P[u]&&P[u].team===y}).length;r.pide=!!h[PID];r.team=y;
     if(gente().some(function(u){return ((P[u].l||{})['p'+f.id+y])!=null}))return null}                    /* ya cobrada */
   return r}
@@ -2490,7 +2733,7 @@ function escoge(lista,no){ /* lista de textos o de fichas con x; devuelve una, o
 }
 /* 6 de cada 10 veces, lo más picante que cabe entre estas personas; las demás, el resto. Sin repetir mientras quede algo sin ver */
 function sabor(lista,n){lista=lista.filter(function(o){return cabe(o,n)});var f=frescas(lista);if(!f.length)return lista;return n>=1?reparto(f,Math.floor(n)):f}
-function reparto(l,n){var a=l.filter(function(o){return (o.p||0)===n}),b=l.filter(function(o){return (o.p||0)===n-1}),c=l.filter(function(o){return (o.p||0)<n-1}),r=Math.random();return a.length&&r<.75?a:b.length&&r<.95?b:c.length?c:(b.length?b:a)}
+function reparto(l,n){var a=l.filter(function(o){return (o.p||0)===n}),b=l.filter(function(o){return (o.p||0)===n-1}),c=l.filter(function(o){return (o.p||0)<n-1}),r=Math.random(),fx=a.filter(function(o){return o.id&&o.id.indexOf('fx')===0});return fx.length&&r<.82?fx:a.length&&r<.93?a:b.length&&r<.99?b:c.length?c:(b.length?b:a)}
 /* ===== EL MOTOR: UNA MISIÓN TRAS OTRA, SIEMPRE CON UNA PERSONA =====
    CITAS = quién va a quién: {a, b, ts, ok, no}. ok: hora en que a dijo «Ya está». no: hora en que b contestó «Todavía no».
    Una cita sin ok deja de contar a los 10 minutos. De aquí salen las visitas de cada uno, las parejas recientes y el límite de tiempo. */
@@ -2728,6 +2971,10 @@ function vFiesta(f){
     r=f.ops.map(function(o){return f.cuenta[o.id]||0});s=r[0]+r[1];
     return pan(naipe('Así va la votación',f.x)+'<div class="barras">'+f.ops.map(function(o,i){return '<p class="'+(o.id===f.mio?'mia':'')+'"><i style="width:'+(s?Math.round(r[i]/s*100):0)+'%"></i><span>'+esc(o.t)+'</span><b>'+r[i]+'</b></p>'}).join('')+'</div>'+
       (s>1?'<p class="lema">'+(r[0]===r[1]?esc(frase('EMPATE',f.id)||'Empate. Convenced a alguien del otro lado.'):f.mio===f.ops[r[0]<r[1]?0:1].id?'Estás en minoría: te toca defenderte en voz alta.':esc(frase('MINORIA',f.id)||'Minoría, os toca defenderos.'))+'</p>':''),sigue,'juego')}
+  if(f.tipo==='tinder'){
+    if(f.match)return pan('<h1>¡Match!</h1>'+naipe('Tinder de la fiesta','Tú y '+esc(f.match)+' os habéis elegido mutuamente. Lo demás ya es cosa vuestra.'),sigue,'juego');
+    if(f.mio)return pan(naipe('Elección guardada','Nadie sabe a quién has elegido.'+(f.aviso?' Y ojo: alguien de la fiesta quiere follarte. No te decimos quién.':'')),sigue,'juego');
+    return pan('<h1>'+esc(f.x)+'</h1><p class="lema">Anónimo de verdad: la persona elegida solo sabrá que alguien la quiere. Si os elegís mutuamente, hay match.'+(f.aviso?' Por cierto: alguien ya te ha elegido a ti.':'')+'</p><div class="chips gente">'+f.ops.map(function(o){return bt('ftinder',esc(o.t),'op',o.id)}).join('')+'</div>',lk('fcierra','Paso de esta ronda'),'juego')}
   if(f.tipo==='equipo'){s='Equipo '+esc(f.team);
     if(f.pide)return pan('<h1>'+(f.quienes<2?'Falta alguien más de tu equipo':'Esperando a que el otro equipo lo confirme')+'</h1>'+(f.quienes<2?'<p class="lema">Que otra persona de tu equipo toque lo mismo en su móvil.</p>':'')+naipe(s,f.x,PTS.mision),sigue,'juego');
     return pan(naipe(s,f.x,PTS.mision)+(f.quienes?'<p class="lema">'+(f.quienes===1?'Ya lo ha marcado 1 persona.':'Ya lo habéis marcado '+f.quienes+'.')+'</p>':''),bt('fhecho','Lo hemos hecho')+bt('fcierra','Ahora no','sec'),'juego')}
