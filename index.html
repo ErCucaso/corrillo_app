@@ -2034,7 +2034,7 @@ function eligeTipo(){
     if(k==='pareja'&&!libre&&s>w.pareja&&(c+1)*2>h.length+1)v=-1e6;if(h[h.length-1]===k)v-=quiere('sorpresa')?1e7:k==='pareja'?0:.6;if(v>mx){mx=v;m=k}});
   return m}
 function apuntaTipo(k){mem('tipos',JSON.stringify((memo('tipos')||[]).concat(k).slice(-12)))}
-var tercero=function(no){return parejas(PID).filter(function(b){return b!==no})[0]};
+var tercero=function(no){return conQuien(PID,parejas(PID).filter(function(b){return b!==no}))};
 /* la siguiente misión. o: {con: con quién}. null: que reparta v4 */
 function misionDin(up,o){
   var cad=ME.cur.cad,t=ahora(),b,x;o=o||{};
@@ -2044,7 +2044,7 @@ function misionDin(up,o){
   var k=eligeTipo();if(k==='trae'&&(ME.cur.mi||{}).carta)k='pareja';   /* lo que llevaba la carta pasa a la siguiente: hace falta alguien */
   if(k==='trae'){
     apuntaTipo(k);return trae(up)}
-  b=parejas(PID)[0];if(!b||k==='pareja'){if(b)apuntaTipo('pareja');return null}
+  b=conQuien(PID,parejas(PID));if(!b||k==='pareja'){if(b)apuntaTipo('pareja');return null}
   apuntaTipo(k);if(k==='cadena')return cadena(b,1,null);
   x=saca('DUELOS',picor([PID,b]),null,[PID,b]);
   return duelo(x,b)}
@@ -2102,7 +2102,7 @@ function conOtra(m,b){
 /* alguien ha puesto un límite: misma persona y misma dinámica, otro texto. No se explica */
 function adapta(m){var b=m.con;return m.tipo==='duelo'?duelo(saca('DUELOS',picor([PID,b]),null,[PID,b]),b):m.tipo==='cadena'?cadena(b,m.n||1,m.de):misionPara(PID,{con:b})}
 /* a quién pasarle la misma misión. libre: quiénes pueden. Devuelve la misión, o null */
-function mismaCon(libre){var m=ME.cur.mi,r=null;parejas(PID).some(function(b){return b!==m.con&&libre(b)&&(r=conOtra(m,b))});return r}
+function mismaCon(libre){var m=ME.cur.mi,r=null;ordenParejas(PID,parejas(PID)).some(function(b){return b!==m.con&&libre(b)&&(r=conOtra(m,b))});return r}
 var reciente=function(b){var t=ahora();return b===ultima(PID)||keys(CITAS).some(function(k){var c=CITAS[k];return c.ok&&t-c.ok<PAREJA*60000&&(c.a===PID&&c.b===b||c.a===b&&c.b===PID)})};
 function noEsta(){
   var m=ME.cur.mi,t=ahora(),up={},ne=ME.cur.ne||{},h=total(PID),n=ne.h===h?ne.n||0:0,r,b;
@@ -2114,7 +2114,7 @@ function noEsta(){
     if(todos.length>3)f=f.filter(function(b){return !reciente(b)});   /* si no, dos amigos se quedarían siempre juntos diciendo que nadie más está */
     if(!f.length)return aviso('Ahora mismo no hay nadie más. Búscale otra vez o cambia de misión.');
     r=mismaCon(function(b){return f.indexOf(b)>=0});
-    if(!r){b=f[0];r=m.tipo==='cadena'?cadena(b,m.n,m.de):misionPara(PID,{con:b,llana:m.p||0})}   /* nadie más tiene ese gusto: otra del mismo tipo que valga para cualquiera */
+    if(!r){b=conQuien(PID,f);r=m.tipo==='cadena'?cadena(b,m.n,m.de):misionPara(PID,{con:b,llana:m.p||0})}   /* nadie más tiene ese gusto: otra del mismo tipo que valga para cualquiera */
     up['cur/'+PID+'/ne/u/'+m.con]=t}
   up['cur/'+PID+'/ne/n']=n+1;up['cur/'+PID+'/ne/t']=t;up['cur/'+PID+'/ne/h']=h;
   RAPIDA=null;guardar(da(up,r?{mi:r}:null));window.scrollTo(0,0)}
@@ -2185,7 +2185,7 @@ function fiesta(){ /* lo que hay ahora para mí, o null */
     r.cerrado=t>f.tv||t-f.ts>20000&&on.length>1&&on.every(function(u){return v[u]});
     if(f.tipo==='traidor'&&r.cerrado)r.rev=desenlace(f)}
   if(f.tipo==='tinder'){if(!acepLigue(PID))return null;var td=(FI.tinder||{})[f.id]||{};
-    r.ops=elegibles().filter(function(u){return u!==PID}).map(function(u){return {id:u,t:nom(u)}});
+    r.ops=elegibles().filter(function(u){return u!==PID}).sort(function(x,y){return (conoce(PID,x)?1:0)-(conoce(PID,y)?1:0)||nom(x).localeCompare(nom(y))}).map(function(u){return {id:u,t:nom(u)}});   /* desconocidos primero, sin excluir a nadie */
     r.mio=mem('tinder'+f.id)||null;r.aviso=!!(td.para&&td.para[PID]);r.match=td.match&&td.match[PID]&&P[td.match[PID]]?nom(td.match[PID]):null;
     if(!r.ops.length&&!r.aviso&&!r.match)return null}
   if(f.tipo==='equipo'){var h=(FI.hecho||{})[f.id]||{},y=P[PID].team;r.quienes=keys(h).filter(function(u){return P[u]&&P[u].team===y}).length;r.pide=!!h[PID];r.team=y;
@@ -2517,7 +2517,7 @@ var activos=function(){return gente().filter(function(u){return ahora()-(P[u].se
 /* lo que cada persona contestó. Sin contestar, juega normal y en suave */
 var perfil=function(u){return (P[u]||{}).perfil||{}};
 var visitable=function(u){return !(P[u]||{}).duda};
-var conoce=function(a,b){return !!((perfil(a).c||{})[b]||(perfil(b).c||{})[a])};                 /* basta con que lo marque uno */
+var conoce=function(a,b){return !!((perfil(a).c||{})[b])};   /* direccional: para a es conocido si a lo marcó, aunque b no lo marcara */
 /* PICANTE: 0 gracioso, 1 picante, 2 muy picante. Todo el mundo juega con todo, salvo en los primeros minutos de cada uno */
 var picor=function(us){return (us.every(function(u){return lleva(u)>=CALMA})?2:0)+(ligue(us)?.5:0)};   /* el medio punto es el permiso de ligue; sin él, cabe() solo deja pasar lg:0 */
 var cabe=function(o,n){return (o.p||0)<=n&&(o.lg===0||n%1===.5)};
@@ -2752,14 +2752,25 @@ function parejas(a){
   var paso=keys(ya).filter(function(b){return t-ya[b]<300000}).sort(function(x,y){return ya[y]-ya[x]});   /* cambiados hace poco: el último no sale otra vez si hay alguien más, y de los demás vuelve antes el más antiguo */
   var menos=todos.reduce(function(n,b){return Math.min(n,v[b]||0)},1e9);
   return todos.map(function(b){var hace=junto[b]?(t-junto[b])/60000:1e9,solo=Math.min(45,(t-Math.max(con[b]||0,P[b].ts||0))/60000);
-    return [(b===ul?1e5:0)+(hace<PAREJA?20000+15000*(1-hace/PAREJA):0)+(paso.indexOf(b)<0?0:b===paso[0]?15000:3000+1000*Math.max(0,9-paso.indexOf(b)))+(viene[b]?600:0)+(a===PID&&ausente(b)?todos.length>3?9e4:2e5:0)+(veces[b]||0)*(nuevos?3000:1000)+(conoce(a,b)?nuevos?4000:250:0)
+    return [(b===ul?1e5:0)+(hace<PAREJA?20000+15000*(1-hace/PAREJA):0)+(paso.indexOf(b)<0?0:b===paso[0]?15000:3000+1000*Math.max(0,9-paso.indexOf(b)))+(viene[b]?600:0)+(a===PID&&ausente(b)?todos.length>3?9e4:2e5:0)+(veces[b]||0)*(nuevos?3000:1000)+(conoce(a,b)?nuevos?4000:1500:0)
       +((v[b]||0)-menos)*70+(pend[b]||0)*120-solo*4+(t-(P[b].seen||0)>600000?120:0)+(t-P[b].ts<90000?100:0)
       +lim.filter(function(h){return !acepta(b,h)}).length*2500+Math.random()*40,b]}).sort(function(x,y){return x[0]-y[0]}).map(function(x){return x[1]});
 }
+/* Sobre todo con gente que no conoces, para el compromiso y la gracia: ~82% desconocidos, ~18% conocidos esporádicos.
+   Dentro de cada grupo manda la puntuación de parejas() (no repetir seguida, visitas, ausentes). Si el grupo preferido
+   solo tiene gente reciente/ausente y el otro tiene a alguien bueno, se cambia: nunca se fuerza una mala pareja. */
+function ordenParejas(a,l){
+  var u=l.filter(function(b){return !conoce(a,b)}),k=l.filter(function(b){return conoce(a,b)});
+  if(!u.length||!k.length)return l;
+  var mala=function(b){return b===ultima(a)||a===PID&&(ausente(b)||reciente(b))};
+  var primero=Math.random()<.18?k:u,segundo=primero===k?u:k;
+  if(primero.every(mala)&&segundo.some(function(b){return !mala(b)})){var tmp=primero;primero=segundo;segundo=tmp}
+  return primero.concat(segundo)}
+var conQuien=function(a,l){return ordenParejas(a,l||[])[0]};
 /* f: {con: con quién, llana: que valga para cualquiera y no pique más que esto}
    {id, x, text, con, v, w, p, k, ts}. x: qué texto es. k: ya se conocían al repartirla */
 function misionPara(a,f){
-  var b=f&&f.con||parejas(a)[0],t=ahora(),m=ME.cur.mi;
+  var b=f&&f.con||conQuien(a,parejas(a)),t=ahora(),m=ME.cur.mi;
   if(!b)return {id:'sola',sola:true,ts:t,text:PRIMERA.sin};
   var o;if(m&&m.sola&&m.tipo!=='trae')o=PRIMERA;
   else{var ll=f&&f.llana!=null,n=ll?Math.min(f.llana,picor([a,b])):picor([a,b]),lv=nivel([a,b]),
@@ -2895,25 +2906,27 @@ function qMio(){ /* las respuestas son de una persona: si en este móvil entra o
   if(!QZ.n||norma(n).replace(/ \d+$/,'')!==QZ.n){QZ={v:6,n:qLlano(n),p:0,c:PID&&P[PID]&&!PEND&&perfil(PID).c||null,t:Date.now()};qGuarda()}   /* de un perfil antiguo se conserva a quién conoce */
   return true}
 function qCarga(f){f=JSON.parse(JSON.stringify(f||{}));var y=mio(),hay=function(l,o){var r={};(l||[]).forEach(function(x){if((o||{})[x.id])r[x.id]=true});return r},g=hay(GUSTOS,f.g),x=hay(GUSTOS,y.gx);
-  keys(x).forEach(function(k){g[k]=true});QZ={v:6,n:qLlano(nom(PID)),sit:y.sit||null,g:g,a:hay(window.APETENCIAS,f.a),c:f.c,p:0,t:Date.now()}}
+  keys(x).forEach(function(k){g[k]=true});QZ={v:6,n:qLlano(nom(PID)),sit:y.sit||null,g:g,a:hay(window.APETENCIAS,f.a),c:f.c,cq:f.cq||null,p:0,t:Date.now()}}
 function tocaQuiz(){
   if(!CUESTIONARIO||!PEND&&!P[PID]||G.fin&&!PEND)return false;
   var f=P[PID]&&!PEND&&P[PID].perfil,y=memo('mio');if(y&&y.n!==qLlano(PEND?PEND.n:nom(PID)))mem('mio',null);   /* en este móvil ha entrado otra persona */
-  if(f&&f.v>=6&&!QV)return false;   /* ya contestó, quizá en otro móvil */
+  if(f&&f.v>=6&&!QV){   /* ya contestó, quizá en otro móvil. A quien nunca se le preguntó a quién conoce, una vez y saltable */
+    if(!f.cq&&!PEND&&qGente().length&&memo('cqvisto')!==qYo()&&!porConfirmar()){mem('cqvisto',qYo());qCarga(f);QZ.p=3;QZ.solo=1;QZ.cq=1;QV=1;qGuarda();return true}
+    return false}
   if(!qMio())return false;
   if(QZ.fin)return false;
   return !(!PEND&&porConfirmar()&&Date.now()-QZ.t>90000)}   /* se lo dejó a medias y alguien espera su «Sí»: primero la gente */
 function qEnvia(){ /* cuando ya hay sitio en la partida, se guarda el perfil. Repetirlo no pasa nada */
   if(!CUESTIONARIO||!QZ.fin||PEND||!PID||!P[PID]||QZ.para===qYo()||!qMio()||!QZ.fin)return;
   var f={v:6,k:QZ.sit?+(QZ.sit>1):perfil(PID).k||0},u={},a=QZ.a||{},g={};keys(QZ.g).forEach(function(k){if(!x18(k))g[k]=true});if(keys(g).length)f.g=g;
-  ['a','c'].forEach(function(k){if(keys(QZ[k]).length)f[k]=QZ[k]});
+  ['a','c'].forEach(function(k){if(keys(QZ[k]).length)f[k]=QZ[k]});if(QZ.cq)f.cq=1;
   f.h={hablar:true};['bailar','retos'].forEach(function(k){if(a[k])f.h[k]=true});   /* los límites de siempre, sacados de las apetencias */
   QZ.para=qYo();QV=0;qGuarda();if(f.c)delete f.c[PID];
   u['players/'+PID+'/perfil']=f;guardar(u)}
 var qGente=function(){return conocidos().filter(function(x){return !PEND||x.id!==PEND.id})};
 function vQuiz(){
   var p=QZ.p||0,n,h,pie,solo=QZ.solo,op=function(a,x,on){return '<button class="op'+(on?' on':'')+'" data-a="'+a+'" data-v="'+esc(x.id)+'" aria-pressed="'+!!on+'">'+(x.e?'<i>'+esc(x.e)+'</i>':'')+'<span>'+esc(x.t||x.n)+'</span></button>'};
-  var top='<div class="top"><strong data-panel>'+MARCA+'</strong><span>'+(solo?bt('qdeja','Volver','lnk'):(p?bt('qatras','Atrás','lnk'):'')+(p+1)+' de 3')+'</span></div>';
+  var top='<div class="top"><strong data-panel>'+MARCA+'</strong><span>'+(solo?bt('qdeja','Volver','lnk'):(p?bt('qatras','Atrás','lnk'):'')+(p+1)+' de '+(qGente().length?4:3))+'</span></div>';
   var sigue=function(falta,ya){return bt('qsig',(ya?ya+' &nbsp;':'')+(falta||(solo?'Guardar':'Siguiente')),falta?'off':'')};
   if(p===0){
     h='<h1>¿Cuál es tu situación?</h1><p class="lema">No se enseña a nadie y puedes cambiarla cuando quieras.</p><div class="lista">'+SITUA.map(function(x){return op('qs',x,solo&&QZ.sit===x.id)}).join('')+'</div>';pie=''}
@@ -2922,9 +2935,9 @@ function vQuiz(){
     pie=sigue(n===MAXG?'Elige 3':n>1?'Te faltan '+n:n?'Te falta 1':'',ya)+(solo?'':lk('qfin','Saltar'))}
   else if(p===2){
     h='<h1>¿Cómo juegas hoy?</h1><p class="lema">Elige 1 o 2. Cambia tus misiones.</p><div class="lista apetece">'+(window.APETENCIAS||[]).map(function(a){return op('qa',a,(QZ.a||{})[a.id])}).join('')+'</div>';
-    pie=sigue(keys(QZ.a).length?'':'Elige 1 o 2').replace('Siguiente','A jugar')}
+    pie=sigue(keys(QZ.a).length?'':'Elige 1 o 2');if(solo||!qGente().length)pie=pie.replace('Siguiente','A jugar')}
   else{
-    h='<h1>¿A quién conoces ya?</h1><p class="lema">Te mandaremos antes con los demás.</p><div class="chips gente">'+qGente().map(function(x){return op('qc',x,(QZ.c||{})[x.id])}).join('')+'</div>';pie=bt('qfin','Guardar')}
+    h='<h1>¿A quién conoces de la fiesta?</h1><p class="lema">Marca a quien ya conoces: te mandaremos sobre todo con los demás, que tiene más gracia.</p><div class="chips gente">'+qGente().map(function(x){return op('qc',x,(QZ.c||{})[x.id])}).join('')+'</div>';pie=bt('qfin',solo?'Guardar':'A jugar')+(solo?'':lk('qfin','No conozco a nadie'))}
   return top+pan(h,pie,'quiz')}
 /* para cambiar cada respuesta cuando quiera. No cambia la misión que tengo entre manos. Aquí no se lee ni la situación ni los gustos: alguien puede estar mirando */
 function vPerfil(){
@@ -3127,9 +3140,9 @@ var ACC={
   qc:function(v){var c=QZ.c=QZ.c||{};if(c[v])delete c[v];else c[v]=true;qGuarda();pintar()},
   qs:function(v){QZ.sit=+v;if(QZ.solo)return ACC.qfin();QZ.p=1;qGuarda();window.scrollTo(0,0);pintar()},
   qsig:function(){var p=QZ.p||0;if(p===1&&keys(QZ.g).length<MAXG)return aviso('Elige 3 cosas que te gusten.');if(p===2&&!keys(QZ.a).length)return aviso('Elige al menos una.');
-    if(QZ.solo||p>1)return ACC.qfin();QZ.p=2;$('#aviso').className='';qGuarda();window.scrollTo(0,0);pintar()},
+    if(QZ.solo||p>2||p===2&&!qGente().length)return ACC.qfin();QZ.p=p+1;$('#aviso').className='';qGuarda();window.scrollTo(0,0);pintar()},
   qatras:function(){QZ.p=Math.max(0,(QZ.p||0)-1);qGuarda();window.scrollTo(0,0);pintar()},
-  qfin:function(){var gx={};keys(QZ.g).forEach(function(k){if(x18(k))gx[k]=true});mem('mio',JSON.stringify({n:QZ.n,sit:QZ.sit||null,gx:gx}));QZ.fin=1;QZ.para=null;QV=0;qGuarda();window.scrollTo(0,0);pintar()},
+  qfin:function(){if((QZ.p||0)===3)QZ.cq=1;var gx={};keys(QZ.g).forEach(function(k){if(x18(k))gx[k]=true});mem('mio',JSON.stringify({n:QZ.n,sit:QZ.sit||null,gx:gx}));QZ.fin=1;QZ.para=null;QV=0;qGuarda();window.scrollTo(0,0);pintar()},
   qabre:function(v){CLASI='perfil';qCarga(P[PID].perfil);QZ.p=+v||0;QZ.solo=1;QV=1;qGuarda();window.scrollTo(0,0);pintar()},
   qdeja:function(){QZ.fin=1;QZ.para=qYo();QV=0;qGuarda();window.scrollTo(0,0);pintar()},   /* salir sin guardar */
   perfil:function(){if(!CLASI)CLASIQ=(porConfirmar()||{}).id;CLASI=CLASI==='perfil'?true:'perfil';PARA=false;MICOD='';window.scrollTo(0,0);pintar()},
