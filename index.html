@@ -146,6 +146,7 @@ html{font-size:clamp(18px,2.700vh,40px)}body{font-size:1.25rem}#app{max-width:38
 #fx b{position:absolute;left:50%;top:40%;transform:translateX(-50%);font:400 2.6rem/1 var(--tit);color:var(--oro);text-shadow:0 3px 0 var(--mesa2);animation:puntosPop 1.25s ease both;white-space:nowrap}
 #fx .estrella{position:absolute;left:50%;top:55%;transform:translateX(-50%);will-change:transform,opacity;font-size:3.4rem;animation:vuela .8s ease-in both}
 @media (prefers-reduced-motion:reduce){.pan,.naipe,.naipe.carta.cae,#aviso.ver{animation:none}#fx{display:none}}
+.ticker{height:22px;line-height:22px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;font-size:13px;opacity:.85;padding:0 10px}
 </style></head>
 <body><div id="red" role="status">Sin conexión. Tranqui, tus puntos están guardados.</div><div id="app"><main class="pan entrada"><section><h1 class="logo" data-panel><svg class="marca" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="60.7" cy="78.1" r="12"/><circle cx="35.3" cy="85.1" r="12"/><circle cx="15.0" cy="65.6" r="12"/><circle cx="15.0" cy="34.4" r="12"/><circle cx="35.3" cy="14.9" r="12"/><circle cx="60.7" cy="21.9" r="12"/><circle cx="87" cy="50" r="12"/></svg>Corrillo</h1><p class="lema">Te damos misiones para conocer a la gente. Hazlas, que te las confirmen y suma para tu equipo.</p><p class="lema">Solo para mayores de 18. Aquí se juega fuerte y cambiar de misión cuesta.</p><label for="in">Tu nombre</label><input id="in" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Escríbelo aquí"></section><footer><button data-a="entrar">Entrar</button></footer></main></div><div id="aviso" role="status"></div><div id="print"></div>
 <script>/* pinta la pantalla correcta antes de que cargue el resto */
@@ -2275,7 +2276,7 @@ var SITUACION=[
 
 /* ===== DINÁMICAS ===== solo declara funciones y constantes: se carga antes que app.js.
    Con los interruptores en false, da() reparte solo misiones de pareja y nada de esto se nota. */
-var FCADA=8, FPRIMERA=4;                          /* minutos entre cosas de toda la fiesta, y hasta la primera desde que hay tres personas */
+var FCADA=3, FPRIMERA=2;                          /* minutos entre cosas de toda la fiesta, y hasta la primera desde que hay tres personas */
 var ESLABONES=4, TRAELIMITE=15, TRAIDOR1=60, TRAIDOR2=40, TRAIDORN=8;   /* TRAIDOR1: minutos hasta que hay traidor. TRAIDOR2: minutos hasta la votación */
 var FI={}, RAPIDA=null, FCERR=null;                /* FI: lo que hay en fiesta/. RAPIDA: pregunta rápida abierta */
 var GANCHOS={dar:[],pagar:[],cobrado:[]};          /* aquí se enganchan las cartas */
@@ -2402,7 +2403,7 @@ function anula(up,u,id){up['cur/'+u+'/mi']=null;up['citas/'+id]=null}
 var hayComodin=function(){return ON.cartas&&typeof comodines==='function'&&typeof gastaComodin==='function'?comodines():0};
 var esperaPrueba=function(){return Math.max(0,Math.min(60,Math.ceil((((ME.cur.rap||{}).no||0)+60000-ahora())/1000)))};
 var haySalva=function(){return !!(ON.cartas&&P[PID]&&!P[PID].sv&&!(FI.sv||{})[PID])};   /* una por persona y partida. Se apunta en dos sitios: salir y volver a entrar tampoco la devuelve */
-var puedeSeguir=function(){var m=ME.cur.mi;return !!(m&&m.pide&&ahora()-m.pide>=120000)};   /* sin respuesta en 2 minutos: se puede seguir con otra */
+var puedeSeguir=function(){var m=ME.cur.mi;return !!(m&&m.pide&&ahora()-m.pide>=30000)};   /* sin respuesta en 2 minutos: se puede seguir con otra */
 var ausente=function(u){return ahora()-(((ME.cur.ne||{}).u||{})[u]||0)<1200000};              /* he dicho que no está hace menos de 20 minutos */
 function otraMision(up){var m=ME.cur.mi;if(m&&m.con){var y=memo('pasados')||{};y[m.con]=ahora();mem('pasados',JSON.stringify(y))}return da(up)}
 /* el texto original de una misión: {x, g, h, p, lg}. x lleva {n} */
@@ -2482,7 +2483,7 @@ function lanza(){
   var otros=ks.filter(function(k){return k!==ult});if(otros.length)ks=otros;
   var k=ON.traidor&&T&&!T.voto&&keys(T.quien).length&&t-T.ts>TRAIDOR2*60000?'traidor':rnd(ks);if(!k)return;
   var x=k==='traidor'?{x:(window.TRAIDOR||{}).vota||'¿Quién tenía una misión secreta?'}:k==='tinder'?eligeTinder():saca({voto:'VOTOS',evento:'EVENTOS',equipo:'EQUIPOS'}[k],Math.floor(picor(a)),FI.ya);
-  var n={id:newId(),tipo:k,ts:t,tv:t+(k==='traidor'?180000:150000),hasta:t+(k==='evento'?180000:k==='equipo'?420000:270000),x:x.x,t:x.t||null,tx:x.id||null};
+  var n={id:newId(),tipo:k,ts:t,tv:t+(k==='traidor'?180000:90000),hasta:t+(k==='evento'?120000:k==='equipo'?300000:150000),x:x.x,t:x.t||null,tx:x.id||null};
   if(k==='voto')n.o=x.o;if(k==='traidor'){n.o=a.filter(visitable);keys(T.quien).forEach(function(u){if(P[u]&&n.o.indexOf(u)<0)n.o.push(u)});n.quien=T.quien;n.tr=T.id}
   lanza.b=1;DB.tx('fiesta/ahora',function(z){return z&&(f?z.id!==f.id:true)?undefined:n}).then(function(r){lanza.b=0;if(!r.ok)return;var up={};
     if(x.id)up['fiesta/ya/'+x.id]=t;if(k==='traidor')up['fiesta/traidor/voto']=n.id;if(keys(up).length)DB.multi(up)},function(){lanza.b=0})}
@@ -2712,13 +2713,13 @@ var cartaSuya=function(k){return k.indexOf('inv/'+PID+'/')===0||k.indexOf('golpe
 var CFG=/*<cfg*/{"apiKey": "AIzaSyA81McT-H8ZjALz1IUVzlIdFRpgBDYIU30", "authDomain": "ordago-fiesta.firebaseapp.com", "databaseURL": "https://ordago-fiesta-default-rtdb.europe-west1.firebasedatabase.app", "projectId": "ordago-fiesta", "storageBucket": "ordago-fiesta.firebasestorage.app", "messagingSenderId": "985829768125", "appId": "1:985829768125:web:2bfde0aec0eb53922cb0d4", "pin": "5210", "panel": "3pqdew.1wsg3go"}/*cfg>*/;
 /* Puntos: solo cuando otra persona confirma. Aquí va lo que vale una misión para quien la hace y para quien la confirma */
 var PTS={mision:10,confirma:5};
-var ESPERA=0.5, CAMBIOS=3, PAREJA=25, CALMA=0;   /* sin minutos suaves: se juega fuerte desde que se entra */   /* minutos entre dos «Ya está» · cambios seguidos antes de que la siguiente valga la mitad · minutos sin repetir pareja · minutos suaves al llegar */
+var ESPERA=0.25, CAMBIOS=3, PAREJA=25, CALMA=0;   /* sin minutos suaves: se juega fuerte desde que se entra */   /* minutos entre dos «Ya está» · cambios seguidos antes de que la siguiente valga la mitad · minutos sin repetir pareja · minutos suaves al llegar */
 var CADUCA=5*3600000, FUERA=45*60000;        /* partida vieja tras 5 h sin actividad; persona ausente tras 45 min */
 var TARJETAS=true, CUESTIONARIO=true;
 /* NOMBRE Y LOGO: solo se cambian aquí. LOGO es un <svg viewBox="…"> en una línea, sin comillas simples; vacío, no sale nada */
 var JUEGO='Corrillo', LOGO='<svg class="marca" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="60.7" cy="78.1" r="12"/><circle cx="35.3" cy="85.1" r="12"/><circle cx="15.0" cy="65.6" r="12"/><circle cx="15.0" cy="34.4" r="12"/><circle cx="35.3" cy="14.9" r="12"/><circle cx="60.7" cy="21.9" r="12"/><circle cx="87" cy="50" r="12"/></svg>';
 var MARCA=LOGO+JUEGO;
-var VER=20;   /* versión publicada: subirla aquí y en sw.js cada vez que se publique */
+var VER=21;   /* versión publicada: subirla aquí y en sw.js cada vez que se publique */
 /* #t=<id>.<nombre>: tarjeta personal. El nombre no puede confundirse con las demás palabras del enlace */
 var HASH=location.hash.slice(1), CARTA=(HASH.match(/(?:^|&)t=([a-z0-9]{6,16}\.[^&]+)/)||[])[1], MODO=HASH.replace(/(^|&)t=[^&]*/,''), DEMO=/demo/.test(MODO), PUERTA=/puerta/.test(MODO), PANEL=/anfitrion/.test(MODO);
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -3117,7 +3118,7 @@ function misionPara(a,f){
 }
 function da(up,o){ /* siguiente misión. La que se deja sin hacer no cuenta como visita. o: {mi: ya hecha} o {con: con quién}, que conserva el texto si le va a esa persona */
   var m=ME.cur.mi,n=o&&(o.mi||o.con&&m&&m.con&&conOtra(m,o.con));if(m&&m.con&&!m.pide&&!(CITAS[m.id]||{}).ok){up['citas/'+m.id]=null;delete CITAS[m.id]}
-  n=n||misionDin(up,o)||misionPara(PID,o);GANCHOS.dar.forEach(function(f){f(up,n)});if(n.con)apuntaLg(n);up['cur/'+PID+'/mi']=n;if(n.con)up['citas/'+n.id]={a:PID,b:n.con,ts:n.ts,t:n.tipo||null,x:n.x||null};return up}
+  n=n||misionDin(up,o)||misionPara(PID,o);if(n&&n.con&&!n.bonus){var ult=0;keys(CITAS).forEach(function(k){var c=CITAS[k];if(c.ok&&(c.a===PID||c.b===PID))ult=Math.max(ult,c.ok)});if(ult&&ahora()-ult>480000){n.bonus=ahora()+240000;n.vuelta=1}else if(Math.random()<.3)n.bonus=ahora()+180000}GANCHOS.dar.forEach(function(f){f(up,n)});if(n.con)apuntaLg(n);up['cur/'+PID+'/mi']=n;if(n.con)up['citas/'+n.id]={a:PID,b:n.con,ts:n.ts,t:n.tipo||null,x:n.x||null};return up}
 /* Se mira en cada pintado: si no hay misión, o la que hay ya no sirve, sale otra sola. Nunca toca una que espera confirmación, salvo que esa persona se haya ido */
 function asegurar_mision(){
   if(!PID||!P[PID]||PEND||uniendo||G.fin||P[PID].duda||tocaQuiz())return;
@@ -3153,7 +3154,7 @@ var quienEra=function(u,ts){return gente().filter(function(x){return ((P[x].ante
 var pagada=function(id,e){return ((P[quienEra(e.de,e.ts)]||{}).l||{})['p'+id]!=null};
 function porConfirmar(){var o=ME.pide||{},sn=memo('cno')||{},k=keys(o).filter(function(id){var e=o[id];return e.p&&quienEra(e.de,e.ts)!==PID&&P[quienEra(e.de,e.ts)]&&ahora()-e.ts<3600000&&!pagada(id,e)&&ahora()-(sn[id]||0)>120000}).sort(function(a,b){return o[a].ts-o[b].ts})[0];if(!k)return null;
   var q=Object.assign({},o[k],{id:k,de:quienEra(o[k].de,o[k].ts)});if(!acepLigue(PID)&&conLigue(q)){q.t=NEUTRO;q.x18=null}return q}
-function peticion(m){var p={};p[PID]=m.v;p[m.con]=m.w;return adorna({de:PID,dev:DEVI,ts:ahora(),t:m.text,x:m.x||null,p:p},m)}
+function peticion(m){var p={};p[PID]=m.bonus&&ahora()<m.bonus?m.v*2:m.v;p[m.con]=m.w;return adorna({de:PID,dev:DEVI,ts:ahora(),t:m.text,x:m.x||null,p:p},m)}
 /* EL ÚNICO SITIO DEL JUEGO QUE ESCRIBE PUNTOS. Solo lo llaman csi (la otra persona toca «Sí») y mcodigo (su código de un solo uso).
    La clave lleva el id de la misión: confirmar dos veces, o con toque y código a la vez, paga una */
 function pagar(up,id,e){
@@ -3165,7 +3166,7 @@ function pagar(up,id,e){
 var pronto=function(m){var t=ahora(),c=CITAS[m.id]||{};return t-(c.no||0)<10000||keys(CITAS).some(function(k){return k!==m.id&&CITAS[k].a===PID&&t-(CITAS[k].ok||0)<ESPERA*60000})};
 function cobrar(){ /* lo que ha pasado con lo que pedí */
   if(!PID||!P[PID])return;var l=P[PID].l||{},m=ME.cur.mi,c=m&&CITAS[m.id]||{},up={};
-  keys(PEDIDAS).forEach(function(id){if(l['p'+id]!=null){apunta(id,null);GANCHOS.cobrado.forEach(function(f){f(up,id,l['p'+id])});if(l['p'+id]){aviso('¡Confirmado! '+puntos(l['p'+id])+' para ti.');fx('+'+l['p'+id])}}else if(ahora()-PEDIDAS[id].ts>3600000)apunta(id,null);
+  keys(PEDIDAS).forEach(function(id){if(l['p'+id]!=null){apunta(id,null);GANCHOS.cobrado.forEach(function(f){f(up,id,l['p'+id])});if(l['p'+id]){var rc=memo('racha')||{n:0,t:0};rc.n=ahora()-rc.t<360000?rc.n+1:1;rc.t=ahora();mem('racha',JSON.stringify(rc));var rb=rc.n>=3?5:0;if(rb)up['players/'+PID+'/l/p'+id+'b']=rb;aviso('¡Confirmado! '+puntos(l['p'+id])+' para ti.'+(rc.n>=2?' Racha x'+rc.n+(rb?' (+5 de racha)':''):''));fx('+'+(l['p'+id]+rb))}}else if(ahora()-PEDIDAS[id].ts>3600000)apunta(id,null);
     else if(PEDIDAS[id].m&&(CITAS[id]||{}).no>=PEDIDAS[id].ts&&m&&m.id!==id&&!m.pide&&P[PEDIDAS[id].m.con]&&!keys(up).length){   /* siguió con otra y le han dicho «Todavía no»: vuelve aquella */
       var v=PEDIDAS[id].m;delete v.pide;up['cur/'+PID+'/mi']=v;up['citas/'+m.id]=null;apunta(id,null);aviso(nom(v.con)+' dice que todavía no. Vuelves a esa misión.')}});
   if(keys(up).length)return guardar(up);
@@ -3178,7 +3179,7 @@ var meOff=[];
 function seguirme(){
   meOff.forEach(function(f){f()});meOff=[];vivo.cur=0;if(!PID||!DB)return;
   meOff.push(DB.on('cur/'+PID,function(v){ME.cur=encima('cur/'+PID,v)||{};vivo.cur=1;pintar()}));
-  cartasMias();
+  cartasMias();meOff.push(DB.on('retos/'+PID,function(v){if(!v||!P[v.de]||ahora()-v.ts>300000||mem('retoVisto')===v.ts)return;mem('retoVisto',v.ts);if(!document.hidden)try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(e){}aviso('⚔️ '+nom(v.de)+' te reta a un duelo');var m=ME.cur.mi;if(m&&m.pide)return;var o=banco('DUELOS').filter(function(z){return z.id===v.x})[0]||saca('DUELOS',picor([PID,v.de]),null,[PID,v.de]);guardar(da({},{mi:duelo(o,v.de)}))}));
   meOff.push(DB.on('conf/'+PID,function(v){ME.pide=encima('conf/'+PID,v)||{};if(porConfirmar()&&!document.hidden)try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}pintar()}));
 }
 
@@ -3207,7 +3208,7 @@ function pan(cuerpo,pie,cls){return '<main class="pan '+(cls||'')+'"><section>'+
 var TITULO='<div class="top"><strong data-panel>'+MARCA+'</strong></div>';
 function cab(){ /* siempre a la vista: los dos equipos y lo mío, en el color de mi equipo. Tocar los equipos abre la clasificación; tocar mis puntos, mi perfil */
   var t=(P[PID]||{}).team||'';
-  return '<div class="top"><strong data-panel>'+MARCA+'</strong><button class="tanteo" data-a="clasi" aria-label="Ver la clasificación"><span class="rojo">Rojo<b>'+marcador('rojo')+'</b></span><span class="azul">Azul<b>'+marcador('azul')+'</b></span>'+(ON.tuyos?'<span class="tu '+t+'"'+(CUESTIONARIO?' data-a="perfil"':'')+'>Tú<b>'+personal(PID)+'</b></span>':'')+'</button></div>'}
+  var ultC=null;keys(CITAS).forEach(function(k){var c=CITAS[k];if(c.ok&&P[c.a]&&P[c.b]&&(!ultC||c.ok>ultC.ok))ultC=c});var cl=clasificacion(),yo=cl.filter(function(x){return x.id===PID})[0],delante=yo?cl.filter(function(x){return x.pts>yo.pts}).pop():null;var tick=(ultC?'⚡ '+esc(nom(ultC.a))+' confirmó con '+esc(nom(ultC.b)):'⚡ A jugar: confirma misiones y suma para tu equipo')+(delante?' · Te faltan '+(delante.pts-yo.pts+1)+' para adelantar a '+esc(delante.n):yo&&cl.length>1?' · ¡Vas primero!':'');return '<div class="ticker">'+tick+'</div><div class="top"><strong data-panel>'+MARCA+'</strong><button class="tanteo" data-a="clasi" aria-label="Ver la clasificación"><span class="rojo">Rojo<b>'+marcador('rojo')+'</b></span><span class="azul">Azul<b>'+marcador('azul')+'</b></span>'+(ON.tuyos?'<span class="tu '+t+'"'+(CUESTIONARIO?' data-a="perfil"':'')+'>Tú<b>'+personal(PID)+'</b></span>':'')+'</button></div>'}
 var puntos=function(n){return n+(n===1?' punto':' puntos')};
 function naipe(rot,x,vale,nota,pie){return '<article class="naipe copas">'+(nota?'<p class="pasa">'+nota+'</p>':'')+'<header><span>'+rot+'</span>'+(vale?'<b class="vale">+'+puntos(vale)+'</b>':'')+'</header><p class="txt">'+esc(x)+'</p>'+(pie?'<p class="inventa">'+pie+'</p>':'')+'</article>'}
 
@@ -3285,10 +3286,10 @@ function vMision(m){
   if(d&&RETO.id===m.id)return RETO.fin>Date.now()?
     pan('<p class="reloj" id="reloj">'+Math.ceil((RETO.fin-Date.now())/1000)+'</p>'+naipe(rotulo_(m),tx),bt('dfin','Ya hay quien pierde','sec'),'juego'):
     pan('<h1>¿Quién ha ganado?</h1>'+naipe(rotulo_(m),tx,vale(m)),bt('mduelo','He ganado yo','','yo')+bt('mduelo','Ha ganado '+n,'sec','otro'),'juego');
-  var nota=((CITAS[m.id]||{}).no?[n+' ha dicho «Todavía no»: hacedla y pídeselo otra vez']:[]).concat((si('cartaMarcas',m)||[]).map(esc)).join(' · '),t=naipe(rotulo_(m),tx,vale(m),nota,m.x18&&INVENTA);
+  var nota=(m.vuelta?['🎁 ¡Bonus de vuelta! Confirma en '+Math.max(0,Math.ceil((m.bonus-ahora())/1000))+' s y vale doble']:m.bonus&&ahora()<m.bonus?['⚡ Bonus: confirma en '+Math.max(0,Math.ceil((m.bonus-ahora())/1000))+' s y vale doble']:[]).concat((CITAS[m.id]||{}).no?[n+' ha dicho «Todavía no»: hacedla y pídeselo otra vez']:[]).concat((si('cartaMarcas',m)||[]).map(esc)).join(' · '),t=naipe(rotulo_(m),tx,vale(m),nota,m.x18&&INVENTA);
   if(CAMB===m.id){d=hayComodin();var e=si('esperaPrueba')||0;
     return pan(t,noEsta_(m)+(si('haySalva')?op3('motra','Carta salvavidas','Otra misión, gratis. Solo tienes una.','salva'):'')+(d?op3('motra','Gastar 1 comodín','Te toca otra misión. Tienes '+d+'.','comodin'):'')+op3('motra','Mini-prueba',e>0?'Podrás probar otra vez en un minuto.':'Si aciertas, te toca otra misión.','gano',e>0)+lk('cambia','Volver'),'juego')}
-  return pan(t,(d?bt('dya','Empezar: 30 segundos'):m.tipo==='trae'?'':bt('mpide','Ya está, que lo confirme'))+bt('cambia','Cambiar','sec')+vCartas(),'juego')}
+  return pan(t,(d?bt('dya','Empezar: 30 segundos'):m.tipo==='trae'?'':bt('mpide','Ya está, que lo confirme'))+bt('cambia','Cambiar','sec')+lk('retar','⚔️ Retar a alguien a un duelo')+vCartas(),'juego')}
 var rotulo_=function(m){return esc(m.tipo==='trae'?'Trae a '+m.n:(m.tipo==='duelo'?'Duelo con ':'Con ')+nom(m.con))};
 /* no es cambiar de misión: es la misma con otra persona. Por eso no cuesta */
 var noEsta_=function(m){return op3('motra',(m.tipo==='trae'?'Aún no ha llegado ':'No está ')+esc(m.tipo==='trae'?m.n:nom(m.con)),m.tipo==='trae'?'Aún no ha llegado. Gratis: misión normal con quien ya está.':'Gratis: la misma, con otra persona.','noesta')};
@@ -3351,7 +3352,7 @@ function vClasi(){return pan(equipos()+puestos()+'<div class="menudo">'+lk('para
 function vFin(){
   var r=marcador('rojo'),a=marcador('azul');
   return pan('<h1>'+(r===a?'¡Empate!':'¡Gana el equipo '+(r>a?'rojo':'azul')+'!')+'</h1>'+equipos()+medallas()+puestos(),'','fin')}
-function vJugador(){
+function vReto(){var l=activos().filter(function(u){return u!==PID&&visitable(u)});return pan('<h1>⚔️ Retar a un duelo</h1><p class="lema">Le llegará el aviso y os saldrá el duelo a los dos.</p><div class="chips gente">'+l.map(function(u){return bt('retoA',esc(nom(u)),'op',u)}).join('')+'</div>',lk('clasi','Volver'),'juego')}function vJugador(){
   if(FALLO)return pan('<h1>Un momento</h1><p class="lema">'+esc(FALLO)+'</p>',bt('recarga','Volver a intentarlo'));
   if(PEND&&QUIEN!=='parecido')return DUP?vDup():tocaQuiz()?vQuiz():vEntrando();
   desalojado();var qn=vQuien();if(qn)return qn;
@@ -3366,7 +3367,7 @@ function vJugador(){
   if(G.fin)return vFin();
   if(MICOD)return cab()+vCodigo();
   if(PARA)return cab()+vPara();
-  if(CLASI)return cab()+(CLASI==='perfil'?vPerfil():vClasi());
+  if(CLASI)return cab()+(CLASI==='perfil'?vPerfil():CLASI==='reto'?vReto():vClasi());
   var z=fiesta();if(z)return cab()+vFiesta(z);
   if(z=secreto())return cab()+vSecreto(z);
   if(ON.cartas&&(z=si('cartaAbierta')))return cab()+vCarta(z);
@@ -3435,6 +3436,8 @@ function pintar(){
 function seguro(k){if(conf===k){conf=null;return true}conf=k;setTimeout(function(){if(conf===k){conf=null;pintar()}},3500);pintar();return false}
 
 var ACC={
+  retar:function(){CLASI='reto';window.scrollTo(0,0);pintar()},
+  retoA:function(u){if(!P[u])return;CLASI=false;var x=saca('DUELOS',picor([PID,u]),null,[PID,u]),d=duelo(x,u),up={};up['retos/'+u]={de:PID,ts:ahora(),x:x.id};guardar(da(up,{mi:d}));aviso('⚔️ Reto enviado a '+nom(u));window.scrollTo(0,0)},
   entrar:function(){entrar($('#in').value)},
   reintenta:function(){DB?DB.despertar():location.reload();unir()},
   recarga:function(){location.reload()},
