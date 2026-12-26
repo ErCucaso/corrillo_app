@@ -112,291 +112,350 @@ html{font-size:clamp(18px,2.700vh,40px)}body{font-size:1.25rem}#app{max-width:38
 try{var d=/demo|anfitrion|puerta|t=/.test(location.hash);if(d||localStorage.getItem('ordago-pid'))document.getElementById('app').innerHTML='<main class="carga"><p>'+(d?'Barajando…':'Volviendo a tu sitio…')+'</p></main>'}catch(e){}
 document.addEventListener('click',function f(e){if(window.ACC)document.removeEventListener('click',f);else if(e.target.dataset.a==='entrar')window.TOCO=1})</script>
 <script>/* ===== CONTENIDO =====
-   l: 0 suave (llegada y primeros 20 min) · 1 media · 2 media con más ritmo · 3 fuerte, nunca sale sola
-   tipo: conversación, buscar, equipo, reto, votación o deducción
-   app:true = la otra persona también necesita la app · tema: para no dar dos parecidas seguidas
-   tipo, app y tema son opcionales: el juego funciona sin leerlos. Los puntos no van aquí.
-   Nada de alcohol, prendas, intimidades ni contacto. Nadie actúa solo delante de los demás. */
+   l = cuándo sale: 0 llegada y primeros 20 min · 1 a partir del 20 · 2 a partir del 45 · 3 nunca sola
+   p = cuánto pica: 0 gracioso · 1 picante · 2 muy picante, SOLO si todos los que participan lo han elegido
+   Todo lo de p:2 lleva l:3, así que sin código que lo pida no sale nunca.
+   tipo, app y tema son opcionales. Los puntos no van aquí.
+   Pica lo que se cuenta, no lo que se hace: nada de tocar, desnudarse, señalar a alguien, dar nombres ni beber. */
 /* primera misión: se puede hacer con cualquier persona, sin depender de encontrar a alguien concreto */
 var BIENVENIDA=[
-'Preséntate a alguien que no conozcas y descubrid una serie o película que os guste a los dos.',
-'Busca a alguien que no conozcas y averigua a quién conoce de esta fiesta.',
-'Preséntate a alguien que no conozcas y averigua qué canción pondría ahora mismo.',
-'Dile tu nombre a alguien nuevo y pregúntale cómo ha venido hasta aquí.',
-'Preséntate a alguien y descubrid quién de los dos ha venido desde más lejos.',
-'Dile hola a alguien nuevo y averigua si es más de playa o de montaña.',
-'Preséntate a alguien que no conozcas y pregúntale qué le apetece hacer esta noche.',
-'Preséntate a alguien nuevo y averigua si es más de café, de té o de ninguno.',
-'Busca a alguien que no conozcas y averigua si suele llegar pronto, tarde o justo.',
-'Preséntate a alguien y descubrid algo que hayáis hecho hoy los dos.',
-'Dile tu nombre a alguien nuevo y pregúntale qué le habían contado de esta fiesta.',
-'Preséntate a alguien y encontrad un color que llevéis puesto los dos.',
-'Busca a alguien que no conozcas y averigua si en las fiestas es más de hablar, de bailar o de picar algo.',
-'Preséntate a alguien y descubrid quién de los dos lleva más rato aquí.',
-'Dile tu nombre a alguien nuevo y pregúntale a quién más deberías conocer hoy.',
-'Preséntate a alguien y averiguad si ya habíais coincidido antes en algún sitio sin saberlo.'
+'Preséntate a alguien que no conozcas y confesad cada uno qué serie mala os tiene enganchados.',
+'Busca a alguien que no conozcas y averigua quién tiene la culpa de que esté aquí.',
+'Preséntate a alguien que no conozcas y averigua qué canción le avergüenza saberse entera.',
+'Dile tu nombre a alguien nuevo y pregúntale qué excusa tenía preparada para no venir.',
+'Preséntate a alguien y descubrid a quién de los dos le ha costado más salir del sofá.',
+'Dile hola a alguien nuevo y averigua si es más de liarla o de mirar cómo la lían.',
+'Preséntate a alguien que no conozcas y pregúntale a qué hora piensa irse. Luego, a qué hora se irá de verdad.',
+'Preséntate a alguien nuevo y averigua cuál es su paso de baile de emergencia.',
+'Busca a alguien que no conozcas y averigua si de verdad llega en cinco minutos cuando dice «llego en cinco».',
+'Preséntate a alguien y confesad cuántas veces os habéis cambiado de ropa antes de venir.',
+'Dile tu nombre a alguien nuevo y pregúntale qué le habían contado de esta fiesta. Queremos cotilleo.',
+'Preséntate a alguien y encontrad una comida que odiéis los dos. Une más que el amor.',
+'Busca a alguien que no conozcas y averigua si en las fiestas acaba en la pista, en la cocina o arreglando el mundo.',
+'Preséntate a alguien y mentid los dos sobre a qué os dedicáis. Cuanto más absurdo, mejor.',
+'Dile tu nombre a alguien nuevo y pregúntale a quién más tienes que conocer hoy sí o sí.',
+'Preséntate a alguien y decidid cuál de los dos parece más de fiar. Con argumentos.'
 ];
 var PRIMERO='Has llegado de los primeros. Da la bienvenida a la próxima persona que entre: dile tu nombre y descubre el suyo.';
 /* MISIONES para una persona. Se hacen charlando y a ritmo propio. */
 var MISIONES=[
-/* suave */
-{l:0,tipo:'buscar',tema:'nombre',x:'Encuentra a alguien cuyo nombre empiece por la misma letra que el tuyo. Si no hay nadie, por la siguiente.'},
-{l:0,tipo:'buscar',tema:'animal',x:'Encuentra a alguien que tenga o haya tenido una mascota y descubre cómo se llama.'},
-{l:0,tipo:'buscar',tema:'musica',x:'Encuentra a alguien que toque un instrumento, o que siempre haya querido tocarlo.'},
-{l:0,tipo:'buscar',tema:'origen',x:'Encuentra a alguien que haya vivido en otra ciudad y pregúntale qué es lo mejor de allí.'},
-{l:0,tipo:'buscar',tema:'elegir',x:'Encuentra a alguien que prefiera madrugar a trasnochar.'},
-{l:0,tipo:'buscar',tema:'musica',x:'Encuentra a alguien a quien le guste la misma música que a ti y pídele una recomendación.'},
-{l:0,tipo:'buscar',tema:'cumple',x:'Encuentra a alguien que haya nacido el mismo mes que tú, o lo más cerca posible.'},
-{l:0,tipo:'buscar',tema:'origen',x:'Encuentra a alguien que sepa decir «hola» en un idioma que tú no hablas y apréndelo.'},
-{l:0,tipo:'buscar',tema:'aficion',x:'Encuentra a alguien con una afición que tú nunca hayas probado y pregúntale cómo empezó.'},
-{l:0,tipo:'buscar',tema:'comida',x:'Encuentra a alguien a quien no le guste una comida que a casi todo el mundo le encanta.'},
-{l:0,tipo:'buscar',tema:'aficion',x:'Encuentra a alguien que comparta contigo una afición poco común.'},
-{l:0,tipo:'buscar',x:'Encuentra a alguien que tenga el mismo color favorito que tú, o casi.'},
-{l:0,tipo:'buscar',tema:'comida',x:'Encuentra a alguien que sepa cocinar un plato muy bien y pregúntale el truco.'},
-{l:0,tipo:'buscar',tema:'musica',x:'Encuentra a alguien que haya ido a un concierto este año y pregúntale cuál fue.'},
-{l:0,tipo:'buscar',tema:'comida',x:'Encuentra a alguien que le ponga a la pizza algo que tú no le pondrías nunca.'},
-{l:0,tipo:'buscar',x:'Encuentra a alguien que tenga plantas en casa y pregúntale si sobreviven.'},
-{l:0,tipo:'buscar',tema:'origen',x:'Encuentra a alguien que haya estado en un país al que tú quieras ir y pídele un consejo.'},
-{l:0,tipo:'buscar',tema:'aficion',x:'Encuentra a alguien que coleccione algo, o que lo hiciera en la infancia.'},
-{l:0,tipo:'buscar',tema:'elegir',x:'Encuentra a alguien que prefiera el invierno al verano y pregúntale por qué.'},
-{l:0,tipo:'buscar',x:'Encuentra a alguien que se haya apuntado a algo nuevo este año, aunque lo dejara a la semana.'},
-{l:0,tipo:'buscar',tema:'comida',x:'Encuentra a alguien que haya cambiado de idea sobre una comida que antes no soportaba.'},
-{l:0,tipo:'buscar',tema:'equipo',app:true,x:'Encuentra a alguien del otro equipo y descubrid algo que tengáis en común.'},
-{l:0,tipo:'buscar',tema:'equipo',app:true,x:'Encuentra a alguien de tu equipo con quien todavía no hayas hablado y dile tu nombre.'},
-{l:0,tipo:'buscar',app:true,x:'Encuentra a alguien que ya haya hecho su primera misión y pregúntale cuál le tocó.'},
-{l:0,tipo:'conversación',tema:'origen',x:'Pregúntale a alguien que no conozcas cuál ha sido su mejor viaje, aunque fuera al pueblo de al lado.'},
-{l:0,tipo:'conversación',x:'Descubre a qué le gusta dedicar su tiempo a alguien que no conozcas y cómo empezó.'},
-{l:0,tipo:'conversación',tema:'ciudad',x:'Pregúntale a alguien nuevo cuál es su sitio favorito de la ciudad.'},
-{l:0,tipo:'conversación',tema:'comida',x:'Pregúntale a alguien qué comida pediría si pudiera pedir cualquier cosa ahora mismo.'},
-{l:0,tipo:'conversación',x:'Pregúntale a alguien cuál es la última cosa que le hizo reír de verdad.'},
-{l:0,tipo:'conversación',x:'Pregúntale a alguien qué quería ser de mayor cuando tenía diez años.'},
-{l:0,tipo:'conversación',tema:'comida',x:'Pregúntale a alguien cuál es su bar o su cafetería de confianza y qué hay que pedir.'},
-{l:0,tipo:'conversación',tema:'pantalla',x:'Pregúntale a alguien qué serie o película vería otra vez desde cero.'},
-{l:0,tipo:'conversación',tema:'nombre',x:'Pregúntale a alguien si tiene algún apodo con historia, y cuéntale si tú tienes uno.'},
-{l:0,tipo:'conversación',tema:'futuro',x:'Pregúntale a alguien cuál es el mejor plan para un domingo de lluvia.'},
-{l:0,tipo:'conversación',tema:'musica',x:'Pregúntale a alguien qué canción le pone siempre de buen humor.'},
-{l:0,tipo:'conversación',tema:'aficion',x:'Pregúntale a alguien qué juego de mesa o de cartas se le da mejor.'},
-{l:0,tipo:'conversación',tema:'comida',x:'Pregúntale a alguien cuál es el mejor bocadillo del mundo y si está de acuerdo quien esté al lado.'},
-{l:0,tipo:'conversación',tema:'comida',x:'Pregúntale a alguien qué es lo mejor que ha comido estos días.'},
-{l:0,tipo:'conversación',tema:'futuro',x:'Descubre algo que alguien tenga ganas de hacer el año que viene.'},
-{l:0,tipo:'conversación',tema:'nombre',x:'Aprende dos nombres nuevos y vuelve a saludar a esas personas por su nombre.'},
-{l:0,tipo:'conversación',x:'Pregúntale a alguien qué le han recomendado hace poco y si hizo caso.'},
-{l:0,tipo:'equipo',x:'Presenta a dos personas que todavía no se conozcan.'},
-{l:0,tipo:'equipo',tema:'nombre',x:'Súmate a un grupo que esté charlando y preséntate. Quédate hasta aprender dos nombres.'},
-{l:0,tipo:'equipo',x:'Habla con dos personas a la vez y encontrad algo que os guste a los tres.'},
-{l:0,tipo:'deducción',tema:'cumple',x:'Intenta adivinar de qué mes es el cumpleaños de alguien. Tienes tres intentos.'},
-{l:0,tipo:'deducción',tema:'comida',x:'Adivina si alguien es de dulce o de salado antes de preguntárselo.'},
-{l:0,tipo:'deducción',tema:'elegir',x:'Apuesta con alguien a ver quién ha madrugado más hoy. Luego comprobadlo.'},
-{l:0,tipo:'deducción',tema:'musica',x:'Adivina qué tipo de música escucha alguien que acabas de conocer. Después pregúntaselo.'},
-{l:0,tipo:'votación',tema:'comida',x:'Pregunta a dos o tres personas: ¿tortilla con cebolla o sin cebolla? Diles quién va ganando.'},
-{l:0,tipo:'votación',tema:'elegir',x:'Pregunta a dos o tres personas: ¿ventana o pasillo? Averigua quién lo tiene más claro.'},
-{l:0,tipo:'votación',tema:'comida',x:'Pregunta a dos o tres personas cuál es el mejor dulce de Navidad. ¿Gana alguno?'},
-{l:0,tipo:'votación',tema:'musica',x:'Pregunta a dos o tres personas qué canción no puede faltar en una fiesta. ¿Coincide alguna?'},
-{l:0,tipo:'reto',tema:'gesto',x:'Saluda desde lejos a alguien que no conozcas. Si te devuelve el saludo, acércate y dile tu nombre.'},
-{l:0,tipo:'reto',x:'Brinda con alguien que no conozcas con lo que cada uno tenga en la mano, aunque sea agua o aire.'},
-/* media */
-{l:1,tipo:'equipo',x:'Presenta a alguien contando algo bueno que hayas descubierto de esa persona esta noche.'},
-{l:1,tipo:'conversación',tema:'futuro',x:'Pregúntale a alguien qué haría con un año entero libre.'},
-{l:1,tipo:'conversación',tema:'recomendar',x:'Pídele a alguien que te recomiende un libro, una serie y un sitio para comer.'},
-{l:1,tipo:'conversación',x:'Dile a alguien qué te ha gustado de hablar con esa persona esta noche.'},
-{l:1,tipo:'conversación',tema:'inventar',x:'Pregúntale a alguien qué invento le cambiaría la vida.'},
-{l:1,tipo:'conversación',x:'Averigua qué superpoder elegiría alguien y para qué tontería lo usaría.'},
-{l:1,tipo:'conversación',tema:'anecdota',x:'Consigue que alguien te cuente la historia de algo que lleva encima.'},
-{l:1,tipo:'conversación',tema:'anecdota',x:'Pregúntale a alguien cuál es la compra más absurda que ha hecho.'},
-{l:1,tipo:'conversación',tema:'aficion',x:'Pregúntale a alguien de qué tema podría hablar una hora sin preparárselo. Escucha el primer minuto.'},
-{l:1,tipo:'conversación',tema:'comida',x:'Pregúntale a alguien a qué personaje invitaría a esta fiesta y qué le daría de cenar.'},
-{l:1,tipo:'conversación',x:'Pregúntale a alguien qué norma pondría si mandara en el mundo un solo día.'},
-{l:1,tipo:'conversación',x:'Pregúntale a alguien cuál es el mejor consejo que le han dado, aunque no le hiciera caso.'},
-{l:1,tipo:'conversación',x:'Pregúntale a alguien qué cosa pequeña le alegra el día.'},
-{l:1,tipo:'conversación',x:'Pregúntale a alguien qué cosa todo el mundo ha visto menos esa persona. No intentes convencerla.'},
-{l:1,tipo:'conversación',x:'Vuelve con alguien con quien ya hayas hablado y pregúntale algo sobre lo que te contó.'},
-{l:1,tipo:'conversación',x:'Pregúntale a alguien en qué época viviría una semana y qué echaría de menos.'},
-{l:1,tipo:'buscar',x:'Encuentra a alguien con quien no estés de acuerdo en algo sin importancia y defended cada uno lo vuestro.'},
-{l:1,tipo:'buscar',tema:'aficion',x:'Encuentra a alguien que tenga un talento inútil y pídele los detalles.'},
-{l:1,tipo:'buscar',tema:'anecdota',x:'Encuentra a alguien que se haya equivocado alguna vez de tren, de autobús o de fiesta.'},
-{l:1,tipo:'buscar',x:'Encuentra a alguien que haya coincidido con una persona famosa y descubre cómo fue.'},
-{l:1,tipo:'buscar',tema:'comida',x:'Encuentra a alguien que crea que sabe hacer la mejor tortilla y pregúntale su secreto.'},
-{l:1,tipo:'buscar',tema:'aprender',x:'Encuentra a alguien que haya aprendido algo por internet y pregúntale si funciona.'},
-{l:1,tipo:'buscar',tema:'equipo',app:true,x:'Encuentra a alguien del otro equipo y acordad algo en lo que vuestros dos equipos ganarían juntos.'},
-{l:1,tipo:'equipo',x:'Junta a tres personas que tengan algo en común y todavía no lo sepan.'},
-{l:1,tipo:'equipo',tema:'inventar',x:'Busca a dos personas y poned entre los tres un nombre a esta fiesta.'},
-{l:1,tipo:'equipo',tema:'inventar',x:'Busca a dos personas y acordad los tres mejores inventos de la historia. La siesta cuenta.'},
-{l:1,tipo:'equipo',x:'Presenta a dos personas que creas que se van a caer bien y diles por qué.'},
-{l:1,tipo:'deducción',tema:'animal',x:'Averigua si alguien es de perros o de gatos sin decir «perro» ni «gato».'},
-{l:1,tipo:'deducción',tema:'comida',x:'Averigua el plato favorito de alguien haciéndole solo preguntas de sí o no.'},
-{l:1,tipo:'deducción',tema:'adivinar',x:'Cuéntale a alguien dos cosas ciertas y una inventada sobre ti. ¿Pilla la inventada?'},
-{l:1,tipo:'deducción',tema:'animal',x:'Pídele a alguien que piense un animal. Adivínalo con diez preguntas de sí o no.'},
-{l:1,tipo:'deducción',tema:'pantalla',x:'Pídele a alguien que te cuente fatal el argumento de una película. Adivina cuál es.'},
-{l:1,tipo:'deducción',tema:'musica',x:'Averigua cuál fue el primer concierto de alguien sin preguntárselo directamente.'},
-{l:1,tipo:'votación',tema:'elegir',x:'Pregunta a tres personas: ¿volar o ser invisible? Cuéntale el resultado a una cuarta.'},
-{l:1,tipo:'votación',tema:'comida',x:'Pregunta a cuatro personas si un perrito caliente es un bocadillo. Busca una mayoría.'},
-{l:1,tipo:'votación',tema:'animal',x:'Pregunta a tres personas qué animal montaría mejor una fiesta. Elige al ganador.'},
-{l:1,tipo:'reto',tema:'aprender',x:'Consigue que alguien te enseñe a hacer algo pequeño: un truco, un gesto o una palabra nueva.'},
-{l:1,tipo:'reto',tema:'broma',x:'Mete la palabra «croqueta» en una conversación sin que a nadie le extrañe.'},
-{l:1,tipo:'reto',tema:'broma',x:'Mete la palabra «submarino» en una conversación con toda naturalidad.'},
-{l:1,tipo:'reto',tema:'baile',x:'Consigue que alguien te enseñe su paso de baile más sencillo y hacedlo a la vez.'},
-/* media con más ritmo */
-{l:2,tipo:'equipo',x:'Monta en un minuto un corrillo de cuatro personas que no hayan hablado juntas.'},
-{l:2,tipo:'equipo',tema:'gesto',x:'Convence a dos personas para inventar entre los tres un saludo propio, sin necesidad de tocaros.'},
-{l:2,tipo:'equipo',x:'Reúne a cuatro personas y encontrad algo que nadie más de la fiesta tenga en común.'},
-{l:2,tipo:'equipo',tema:'futuro',x:'Busca a tres personas y montad el plan perfecto para el día de Reyes.'},
-{l:2,tipo:'equipo',tema:'musica',x:'Junta a gente de tres grupos distintos y poneos de acuerdo en la mejor canción de la noche.'},
-{l:2,tipo:'equipo',tema:'equipo',app:true,x:'Reúne a dos personas de cada equipo y conseguid un acuerdo: ¿cuál es la mejor merienda?'},
-{l:2,tipo:'reto',tema:'broma',x:'Mete la frase «eso mismo me dijo mi abogado» en una conversación sin reírte.'},
-{l:2,tipo:'reto',tema:'broma',x:'Habla un minuto con alguien como si fuerais viejos compañeros de un viaje al espacio.'},
-{l:2,tipo:'reto',tema:'gesto',x:'Consigue que tres personas hagan a la vez el mismo gesto, contigo dentro.'},
-{l:2,tipo:'reto',tema:'broma',x:'Cuenta con alguien hasta diez, un número cada uno, con el tono más dramático que podáis.'},
-{l:2,tipo:'reto',tema:'broma',x:'Busca a alguien y haced a la vez de estatua durante diez segundos.'},
-{l:2,tipo:'reto',tema:'broma',x:'Mete «como decimos en mi pueblo» y un refrán inventado en una conversación.'},
-{l:2,tipo:'conversación',tema:'charla',x:'Pregúntale a alguien qué título tendría la película de su año.'},
-{l:2,tipo:'conversación',x:'Pregúntale a alguien cuál ha sido hasta ahora el mejor momento de la noche.'},
-{l:2,tipo:'conversación',tema:'comida',x:'Consigue que alguien te cuente cómo es su mascota, su planta o su plato favorito como si fuera una celebridad.'},
-{l:2,tipo:'conversación',x:'Dale las gracias a alguien por algo que haya hecho esta noche, por pequeño que sea.'},
-{l:2,tipo:'deducción',tema:'comida',x:'Pregunta a alguien tres cosas y adivina con ellas qué desayuna.'},
-{l:2,tipo:'deducción',tema:'musica',x:'Dile a alguien una sola palabra para describir una canción famosa. ¿Cuántas necesita para acertarla?'},
-{l:2,tipo:'votación',x:'Pregunta a cinco personas qué es más útil: una cuchara gigante o un paraguas diminuto.'},
-{l:2,tipo:'votación',tema:'musica',x:'Pregunta a cuatro personas cuál es la mejor canción que ha sonado hoy. Anuncia el resultado a otra.'},
-/* FUERTE: solo si alguien la pide, el juego nunca la reparte */
-{l:3,tipo:'conversación',x:'Pregúntale a alguien qué ha hecho este año que le haga sentir bien. Escucha sin interrumpir.'},
-{l:3,tipo:'conversación',tema:'aprender',x:'Pregúntale a alguien quién le ha enseñado algo importante y qué fue.'},
-{l:3,tipo:'conversación',x:'Pregúntale a alguien por algo que le daba respeto hacer y al final hizo.'},
-{l:3,tipo:'conversación',x:'Pregúntale a alguien sobre qué ha cambiado de opinión con los años.'},
-{l:3,tipo:'conversación',tema:'aficion',x:'Pregúntale a alguien qué le gustaría que la gente supiera de su afición o de su trabajo.'},
-{l:3,tipo:'conversación',x:'Dile a alguien que acabas de conocer una cualidad que te haya llamado la atención de su forma de ser.'},
-{l:3,tipo:'reto',tema:'musica',x:'Busca a alguien que también quiera y cantad juntos el estribillo de una canción.'},
-{l:3,tipo:'reto',tema:'baile',x:'Busca a alguien que también quiera y sacad a bailar a un grupo entero.'},
-{l:3,tipo:'reto',x:'Improvisa con otra persona un anuncio de treinta segundos de algo que tengáis cerca.'},
-{l:3,tipo:'equipo',x:'Reúne a seis personas dispuestas y organizad una ola que cruce la sala.'},
-{l:3,tipo:'equipo',x:'Propón un brindis corto con las personas que tengas cerca, cada uno con lo que quiera.'},
-{l:3,tipo:'deducción',tema:'conexion',x:'Cuenta con otra persona cómo os conocisteis de verdad y una versión inventada. Que un tercero adivine.'}
+/* gracioso · l:0, llegada y primeros 20 min */
+{l:0,p:0,tipo:'buscar',tema:'excusa',x:'Encuentra a alguien que haya dicho «estoy llegando» sin haber salido de casa.'},
+{l:0,p:0,tipo:'buscar',tema:'mensaje',x:'Encuentra a alguien que tenga más de mil correos sin leer y dale el pésame.'},
+{l:0,p:0,tipo:'buscar',x:'Encuentra a alguien que haya matado una planta y que explique qué pasó.'},
+{l:0,p:0,tipo:'buscar',tema:'animal',x:'Encuentra a alguien que hable con su mascota como si le fuera a contestar.'},
+{l:0,p:0,tipo:'buscar',x:'Encuentra a alguien que sepa decir una palabrota en un idioma que tú no hablas. Apréndela.'},
+{l:0,p:0,tipo:'buscar',x:'Encuentra a alguien que ponga cinco alarmas para despertarse y pregúntale cuál funciona.'},
+{l:0,p:0,tipo:'buscar',tema:'vergüenza',x:'Encuentra a alguien que le ponga a la pizza algo que te parezca un delito.'},
+{l:0,p:0,tipo:'buscar',x:'Encuentra a alguien que haya pagado un gimnasio sin ir. Pregúntale cuántos meses.'},
+{l:0,p:0,tipo:'buscar',x:'Encuentra a alguien que se ría en los momentos menos oportunos y que cuente el peor.'},
+{l:0,p:0,tipo:'buscar',x:'Encuentra a alguien que haya saludado a quien no le saludaba. Consolaos.'},
+{l:0,p:0,tipo:'buscar',x:'Encuentra a alguien que guarde bolsas dentro de otra bolsa y pregúntale para qué.'},
+{l:0,p:0,tipo:'buscar',tema:'vergüenza',x:'Encuentra a alguien que tuviera un apodo ridículo y consigue que te lo cuente.'},
+{l:0,p:0,tipo:'buscar',tema:'pantalla',x:'Encuentra a alguien que haya fingido entender un vino, un cuadro o una peli rara.'},
+{l:0,p:0,tipo:'buscar',tema:'musica',x:'Encuentra a alguien que se sepa entera una canción que no debería saberse.'},
+{l:0,p:0,tipo:'buscar',tema:'pantalla',x:'Encuentra a alguien que haya llorado con una película de dibujos. Queremos el título.'},
+{l:0,p:0,tipo:'buscar',x:'Encuentra a alguien que duerma con calcetines y averigua qué le ha pasado en la vida.'},
+{l:0,p:0,tipo:'buscar',x:'Encuentra a alguien que cumpla años cerca de los tuyos y decidid quién ha salido mejor.'},
+{l:0,p:0,tipo:'buscar',tema:'pantalla',x:'Encuentra a alguien que mire el final de una serie antes de verla. Que se explique.'},
+{l:0,p:0,tipo:'buscar',app:true,x:'Encuentra a alguien del otro equipo y explícale con educación por qué vais a ganar.'},
+{l:0,p:0,tipo:'buscar',app:true,x:'Encuentra a alguien de tu equipo con quien no hayas hablado y buscad vuestro punto débil.'},
+{l:0,p:0,tipo:'conversación',tema:'mentira',x:'Pregúntale a alguien cuál es la mentira que más repite. «Estoy bien» también cuenta.'},
+{l:0,p:0,tipo:'conversación',x:'Pregúntale a alguien por la peor compra que ha hecho a las tres de la mañana.'},
+{l:0,p:0,tipo:'conversación',x:'Pregúntale a alguien qué manía suya volvería loco a un compañero de piso.'},
+{l:0,p:0,tipo:'conversación',x:'Pregúntale a alguien qué haría si le tocara la lotería y no pudiera contárselo a nadie.'},
+{l:0,p:0,tipo:'conversación',x:'Pregúntale a alguien qué discusión absurda ha ganado y sigue celebrando.'},
+{l:0,p:0,tipo:'conversación',tema:'vergüenza',x:'Pregúntale a alguien cuál ha sido su peor corte de pelo y quién fue responsable.'},
+{l:0,p:0,tipo:'conversación',tema:'mensaje',x:'Pregúntale a alguien a quién bloquearía de un grupo de WhatsApp: el de los audios o el de los piolines.'},
+{l:0,p:0,tipo:'conversación',tema:'comida',x:'Pregúntale a alguien qué comida le han servido y se comió por pura educación.'},
+{l:0,p:0,tipo:'conversación',tema:'mentira',x:'Pregúntale a alguien cuál es su placer culpable. Si dice que no tiene, miente.'},
+{l:0,p:0,tipo:'conversación',x:'Pregúntale a alguien qué quería ser de mayor y en qué momento se torció todo.'},
+{l:0,p:0,tipo:'conversación',tema:'mensaje',x:'Pregúntale a alguien cuál es el audio más largo que ha mandado y si se arrepiente.'},
+{l:0,p:0,tipo:'conversación',x:'Pregúntale a alguien qué se le da fatal aunque lo intente con ganas.'},
+{l:0,p:0,tipo:'conversación',x:'Aprende dos nombres nuevos y saluda luego a esas dos personas como si fuerais íntimos.'},
+{l:0,p:0,tipo:'conversación',x:'Pregúntale a alguien qué le diría a la persona que inventó los lunes.'},
+{l:0,p:0,tipo:'equipo',x:'Presenta a dos personas que no se conozcan e invéntate una hazaña de cada una.'},
+{l:0,p:0,tipo:'equipo',x:'Cuélate en un grupo que esté charlando y pregunta: «¿de qué estamos en contra?».'},
+{l:0,p:0,tipo:'equipo',tema:'vergüenza',x:'Busca a dos personas y encontrad algo que os dé vergüenza ajena a los tres.'},
+{l:0,p:0,tipo:'deducción',tema:'mensaje',x:'Adivina qué clase de persona es alguien en un grupo de WhatsApp: ¿lee, contesta o desaparece?'},
+{l:0,p:0,tipo:'deducción',x:'Adivina el signo del zodiaco de alguien con total seguridad. Si fallas, di «ya se te notaba».'},
+{l:0,p:0,tipo:'deducción',tema:'comida',x:'Adivina qué pide siempre alguien en un bar. Tienes tres intentos y mucha cara.'},
+{l:0,p:0,tipo:'deducción',tema:'excusa',x:'Intenta adivinar la excusa favorita de alguien para cancelar un plan.'},
+{l:0,p:0,tipo:'votación',tema:'comida',x:'Pregunta a dos o tres personas: ¿tortilla con cebolla o sin? Trata a quien pierda con compasión.'},
+{l:0,p:0,tipo:'votación',tema:'mensaje',x:'Pregunta a dos o tres personas: ¿es legal contestar a un audio con otro audio más largo?'},
+{l:0,p:0,tipo:'votación',x:'Pregunta a dos o tres personas qué es peor: llegar tarde o avisar de que llegas tarde.'},
+{l:0,p:0,tipo:'votación',tema:'musica',x:'Pregunta a dos o tres personas qué canción debería prohibirse en las fiestas.'},
+{l:0,p:0,tipo:'reto',x:'Saluda de lejos a alguien que no conozcas como si llevaras años buscándole. Luego acércate.'},
+{l:0,p:0,tipo:'reto',x:'Dale las gracias a alguien muy solemnemente por algo que no ha hecho.'},
+/* gracioso · l:1, a partir del minuto 20 */
+{l:1,p:0,tipo:'conversación',tema:'mensaje',x:'Pregúntale a alguien cuál es el mensaje más absurdo que ha mandado a la persona equivocada.'},
+{l:1,p:0,tipo:'conversación',x:'Pregúntale a alguien de qué tema da la chapa sin que nadie se lo pida. Aguanta un minuto.'},
+{l:1,p:0,tipo:'conversación',tema:'vergüenza',x:'Pregúntale a alguien por la vez que más cerca estuvo de liarla de verdad.'},
+{l:1,p:0,tipo:'conversación',x:'Pregúntale a alguien qué haría si fuera invisible durante una hora. Desconfía si dice «nada».'},
+{l:1,p:0,tipo:'conversación',x:'Pregúntale a alguien qué trabajo haría fatal pero con muchísimo estilo.'},
+{l:1,p:0,tipo:'conversación',tema:'vergüenza',x:'Consigue que alguien te cuente su mayor ridículo en público. Ofrece el tuyo a cambio.'},
+{l:1,p:0,tipo:'buscar',x:'Encuentra a alguien que se haya colado en algún sitio y aprende la técnica.'},
+{l:1,p:0,tipo:'buscar',x:'Encuentra a alguien que tenga un talento inútil y exige una descripción completa.'},
+{l:1,p:0,tipo:'buscar',x:'Encuentra a alguien que haya coincidido con una persona famosa y se quedara sin palabras.'},
+{l:1,p:0,tipo:'buscar',x:'Encuentra a alguien que haya dado una dirección falsa sin querer a un turista.'},
+{l:1,p:0,tipo:'equipo',x:'Busca a dos personas y poned a esta fiesta el nombre que tendría en los periódicos mañana.'},
+{l:1,p:0,tipo:'equipo',x:'Busca a dos personas y planead un atraco absurdo. Repartíos los papeles.'},
+{l:1,p:0,tipo:'equipo',tema:'vergüenza',x:'Junta a tres personas y descubrid qué delito menor habéis cometido todos.'},
+{l:1,p:0,tipo:'deducción',tema:'vergüenza',x:'Cuéntale a alguien dos ridículos reales y uno inventado. ¿Pilla el falso?'},
+{l:1,p:0,tipo:'deducción',x:'Averigua si alguien ronca sin usar la palabra «roncar».'},
+{l:1,p:0,tipo:'deducción',tema:'pantalla',x:'Pídele a alguien que te cuente fatal una película. Adivina cuál es.'},
+{l:1,p:0,tipo:'votación',tema:'comida',x:'Pregunta a cuatro personas si un perrito caliente es un bocadillo. Provoca un cisma.'},
+{l:1,p:0,tipo:'reto',tema:'comida',x:'Mete la palabra «croqueta» en una conversación sin que a nadie le extrañe.'},
+{l:1,p:0,tipo:'reto',tema:'mentira',x:'Mete «como decimos en mi pueblo» y un refrán inventado en una conversación.'},
+/* gracioso · l:2, a partir del 45 */
+{l:2,p:0,tipo:'reto',x:'Mete la frase «eso mismo me dijo mi abogado» en una conversación sin reírte.'},
+{l:2,p:0,tipo:'reto',x:'Habla un minuto con alguien como si os hubierais escapado juntos de una boda.'},
+{l:2,p:0,tipo:'reto',tema:'cuerpo',x:'Consigue que tres personas hagan a la vez el mismo gesto, contigo dentro.'},
+{l:2,p:0,tipo:'reto',tema:'musica',x:'Busca a alguien que también quiera y cantad el estribillo más hortera que sepáis.'},
+{l:2,p:0,tipo:'equipo',x:'Reúne a tres personas y fundad un sindicato de lo que sea. Primera reivindicación, ya.'},
+{l:2,p:0,tipo:'equipo',tema:'musica',x:'Junta a gente de tres grupos distintos y elegid la peor canción de la noche.'},
+{l:2,p:0,tipo:'equipo',x:'Monta un corrillo de cuatro personas que no hayan hablado juntas y saca un tema prohibido: la cebolla.'},
+{l:2,p:0,tipo:'conversación',tema:'pantalla',x:'Pregúntale a alguien qué título tendría la película de su año y quién haría de malo.'},
+{l:2,p:0,tipo:'conversación',tema:'mentira',x:'Cuéntale a alguien un cotilleo inofensivo y completamente inventado sobre ti.'},
+{l:2,p:0,tipo:'deducción',x:'Dile a alguien tres datos absurdos sobre ti. Que apueste cuál es verdad.'},
+{l:2,p:0,tipo:'votación',tema:'ligue',x:'Pregunta a cinco personas quién paga la cena en una primera cita. Prepárate para el debate.'},
+/* picante · l:1, a partir del minuto 20 */
+{l:1,p:1,tipo:'conversación',tema:'ligue',x:'Pregúntale a alguien por la peor frase para ligar que ha oído, o que ha dicho.'},
+{l:1,p:1,tipo:'conversación',tema:'ligue',x:'Pregúntale a alguien por su cita más desastrosa, sin dar nombres. La tuya va después.'},
+{l:1,p:1,tipo:'conversación',tema:'ligue',x:'Pregúntale a alguien qué tontería le hace perder el interés en una cita al instante.'},
+{l:1,p:1,tipo:'conversación',tema:'ligue',x:'Pregúntale a alguien qué famoso le gustaba de adolescente y ahora no confesaría.'},
+{l:1,p:1,tipo:'conversación',tema:'ligue',x:'Pregúntale a alguien cuál ha sido su táctica para ligar menos efectiva.'},
+{l:1,p:1,tipo:'conversación',tema:'ligue',x:'Pregúntale a alguien qué detalle sin importancia le parece irresistible.'},
+{l:1,p:1,tipo:'conversación',x:'Pregúntale a alguien qué foto suya no debería ver nunca nadie. Que la describa, no que la enseñe.'},
+{l:1,p:1,tipo:'buscar',x:'Encuentra a alguien que haya escrito a quien no debía de madrugada y pregúntale por las consecuencias.'},
+{l:1,p:1,tipo:'buscar',x:'Encuentra a alguien que haya dado «me gusta» a una foto antiquísima sin querer. Minuto de silencio.'},
+{l:1,p:1,tipo:'buscar',tema:'ligue',x:'Encuentra a alguien que haya fingido una llamada para huir de una cita.'},
+{l:1,p:1,tipo:'buscar',tema:'vergüenza',x:'Encuentra a alguien que haya tropezado, derramado algo o hecho el ridículo por impresionar.'},
+{l:1,p:1,tipo:'buscar',tema:'ligue',x:'Encuentra a alguien que se haya enamorado en el metro y nunca más haya sabido nada.'},
+{l:1,p:1,tipo:'deducción',tema:'ligue',x:'Adivina si alguien es más de dar el primer paso o de esperar señales hasta jubilarse.'},
+{l:1,p:1,tipo:'deducción',tema:'ligue',x:'Adivina qué emoji usa alguien cuando intenta ligar. Que confirme o que huya.'},
+{l:1,p:1,tipo:'votación',tema:'mensaje',x:'Pregunta a tres personas: ¿cuánto hay que esperar para contestar un mensaje si te gusta alguien?'},
+{l:1,p:1,tipo:'votación',tema:'ligue',x:'Pregunta a tres personas qué es peor en una primera cita: hablar de tu ex o mirar el móvil.'},
+{l:1,p:1,tipo:'equipo',tema:'ligue',x:'Busca a dos personas y escribid entre los tres el peor perfil de ligar del mundo.'},
+/* picante · l:2, a partir del 45 */
+{l:2,p:1,tipo:'conversación',tema:'ligue',x:'Pregúntale a alguien qué ha hecho por amor que hoy le daría para un documental.'},
+{l:2,p:1,tipo:'conversación',tema:'excusa',x:'Pregúntale a alguien por la excusa más cutre que ha puesto para no quedar otra vez.'},
+{l:2,p:1,tipo:'conversación',tema:'ligue',x:'Pregúntale a alguien cuál es su mayor bandera roja. La suya, no la de los demás.'},
+{l:2,p:1,tipo:'conversación',tema:'ligue',x:'Pregúntale a alguien por la vez que más le costó disimular que alguien le gustaba.'},
+{l:2,p:1,tipo:'conversación',tema:'musica',x:'Pregúntale a alguien qué canción pondría para crear ambiente y júzgala con severidad.'},
+{l:2,p:1,tipo:'buscar',x:'Encuentra a alguien que haya salido de una casa de puntillas. No preguntes de más.'},
+{l:2,p:1,tipo:'buscar',tema:'mentira',x:'Encuentra a alguien que haya guardado un contacto con un nombre falso. ¿Cuál era?'},
+{l:2,p:1,tipo:'deducción',tema:'ligue',x:'Cuéntale a alguien tres historias de citas, una inventada. Que descubra cuál.'},
+{l:2,p:1,tipo:'votación',tema:'ligue',x:'Pregunta a cuatro personas si se puede ser amigo de un ex. Anuncia el veredicto a otra.'},
+{l:2,p:1,tipo:'equipo',tema:'ligue',x:'Reúne a tres personas y redactad las tres normas de oro de una primera cita.'},
+{l:2,p:1,tipo:'reto',tema:'ligue',x:'Lee en voz alta a alguien la lista de la compra con la voz más seductora que tengas. Si no hay, invéntala.'},
+{l:2,p:1,tipo:'reto',tema:'ligue',x:'Representa con alguien que quiera la peor primera cita del mundo. Treinta segundos.'},
+/* MUY PICANTE: solo para quien lo elija · l:3, nunca sola */
+{l:3,p:2,tipo:'conversación',tema:'ligue',x:'Cuéntale a alguien tu beso más desastroso y pregúntale si se atreve con el suyo.'},
+{l:3,p:2,tipo:'conversación',x:'Cuéntale a alguien tu peor pillada in fraganti, sin detalles de más. ¿Tiene una mejor?'},
+{l:3,p:2,tipo:'conversación',x:'Dile a alguien qué te parece más atractivo en una persona y pregúntale si está de acuerdo.'},
+{l:3,p:2,tipo:'conversación',tema:'ligue',x:'Cuéntale a alguien el sitio más raro en el que has besado a alguien y pregúntale por el suyo.'},
+{l:3,p:2,tipo:'conversación',x:'Confiésale a alguien tu rollo más inexplicable, sin nombres. Pregúntale si tiene uno peor.'},
+{l:3,p:2,tipo:'conversación',x:'Cuéntale a alguien qué te pone de los nervios en la cama. Quitar la manta cuenta.'},
+{l:3,p:2,tipo:'conversación',tema:'mensaje',x:'Cuéntale a alguien el mensaje más subido de tono que mandaste a destiempo. Resúmelo, por favor.'},
+{l:3,p:2,tipo:'conversación',x:'Dile a alguien qué es lo primero en lo que te fijas y pregúntale por su respuesta sincera.'},
+{l:3,p:2,tipo:'buscar',tema:'ligue',x:'Busca a alguien con ganas de confesar y cambiad un secreto picante por otro. Se queda ahí.'},
+{l:3,p:2,tipo:'buscar',x:'Encuentra a alguien que haya repetido con quien juró no repetir. Daos la razón.'},
+{l:3,p:2,tipo:'buscar',tema:'ligue',x:'Busca a alguien que se apunte y contad vuestra decisión amorosa que peor ha envejecido.'},
+{l:3,p:2,tipo:'deducción',tema:'ligue',x:'Cuéntale a alguien dos aventuras picantes, una real y una inventada. Que elija.'},
+{l:3,p:2,tipo:'deducción',tema:'ligue',x:'Reta a alguien a adivinar tu tipo con tres preguntas. Después cambiad, si quiere.'},
+{l:3,p:2,tipo:'votación',x:'Pregunta a tres personas con ganas de jugar: ¿luz encendida o apagada? Sin pedir explicaciones.'},
+{l:3,p:2,tipo:'votación',tema:'ligue',x:'Pregunta a tres personas con ganas de jugar: ¿beso malo o conversación mala? ¿Qué se perdona antes?'},
+{l:3,p:2,tipo:'equipo',tema:'ligue',x:'Reúne a dos personas que se apunten y puntuad del 1 al 10 vuestro peor ligue. Sin nombres.'},
+{l:3,p:2,tipo:'equipo',tema:'ligue',x:'Reúne a dos personas que se apunten y escribid el anuncio de contactos más descarado posible.'},
+{l:3,p:2,tipo:'reto',tema:'comida',x:'Busca a alguien que se apunte y describid una croqueta como si fuera una noche de pasión.'},
+{l:3,p:2,tipo:'reto',tema:'ligue',x:'Busca a alguien que se apunte y decíos la peor frase para ligar, mirándoos sin reír.'}
 ];
 /* RETOS. k: grupo (3 a 5) · duelo (2 o 3) · equipo (gente del mismo color) */
 var RETOS=[
-/* suave */
-{id:'g1',k:'grupo',l:0,tipo:'conversación',tema:'comun',t:'Tres en común',x:'Decid vuestros nombres y encontrad tres cosas que tengáis todos en común. Lo obvio no vale.'},
-{id:'g2',k:'grupo',l:0,tipo:'conversación',tema:'origen',t:'De más lejos a más cerca',x:'Poneos en orden según desde dónde ha venido hoy cada uno. Por el camino, aprended los nombres.'},
-{id:'g3',k:'grupo',l:0,tipo:'conversación',tema:'conexion',t:'¿Quién te ha traído?',x:'Contad cómo habéis acabado en esta fiesta y a quién conocéis. Buscad la conexión más curiosa.'},
-{id:'g4',k:'grupo',l:0,tipo:'equipo',tema:'cumple',t:'El calendario',x:'Colocaos por orden de cumpleaños, de enero a diciembre. ¿Quiénes están más cerca?'},
-{id:'g5',k:'grupo',l:0,tipo:'equipo',tema:'musica',t:'La canción del grupo',x:'Encontrad una canción que os guste a todos. No vale rendirse a la primera.'},
-{id:'g6',k:'grupo',l:0,tipo:'conversación',tema:'nombre',t:'El origen del nombre',x:'Cada uno dice su nombre y si sabe por qué se lo pusieron. Después intentad repetir todos los nombres.'},
-{id:'g7',k:'grupo',l:0,tipo:'equipo',tema:'comida',t:'El menú perfecto',x:'Acordad un menú con primero, segundo y postre que os guste a todos.'},
-{id:'g8',k:'grupo',l:0,tipo:'equipo',tema:'origen',t:'El viaje',x:'Encontrad un lugar en el que ninguno haya estado y al que todos querríais ir.'},
-{id:'g9',k:'grupo',l:0,tipo:'votación',tema:'elegir',t:'Esto o aquello',x:'¿Playa o montaña? ¿Dulce o salado? ¿Libro o serie? Seguid hasta encontrar tres respuestas iguales.'},
-{id:'g10',k:'grupo',l:0,tipo:'conversación',tema:'comun',t:'La rareza compartida',x:'Encontrad una manía o costumbre pequeña que compartáis al menos dos de vosotros.'},
-{id:'g22',k:'grupo',l:0,tipo:'votación',tema:'elegir',t:'Dedos a la vez',x:'A la de tres, mostrad con los dedos del 0 al 5 cuánto os gusta madrugar. Seguid con otros tres temas.'},
-{id:'g23',k:'grupo',l:0,tipo:'votación',tema:'elegir',t:'Polos opuestos',x:'¿Ducha o baño? ¿Mensaje o llamada? ¿Campo o ciudad? Contestad todos a la vez y buscad en cuál coincidís.'},
-{id:'g24',k:'grupo',l:0,tipo:'conversación',tema:'origen',t:'El mapa del grupo',x:'Decid cada uno un lugar que os guste mucho. Montad con todos ellos un viaje que tenga sentido.'},
-{id:'g25',k:'grupo',l:0,tipo:'equipo',tema:'comida',t:'La merienda',x:'Cada uno aporta un ingrediente que le encante. Inventad un bocadillo que lleve todos y ponedle nombre.'},
-{id:'g26',k:'grupo',l:0,tipo:'conversación',tema:'charla',t:'Una buena y corta',x:'Contad cada uno algo bueno de esta semana. Quien escucha hace una pregunta más.'},
-{id:'g27',k:'grupo',l:0,tipo:'deducción',tema:'comida',t:'¿De quién es?',x:'Pensad cada uno vuestra comida favorita. Antes de decirla, los demás tienen un intento para adivinarla.'},
-{id:'g28',k:'grupo',l:0,tipo:'equipo',tema:'nombre',t:'Sumamos',x:'¿Cuántas letras suman vuestros nombres? ¿Y cuántas ciudades habéis pisado entre todos?'},
-{id:'g29',k:'grupo',l:0,tipo:'equipo',tema:'nombre',t:'La letra común',x:'Encontrad una letra que esté en todos vuestros nombres. Si no la hay, mezcladlos en un nombre de grupo.'},
-{id:'g30',k:'grupo',l:0,tipo:'conversación',tema:'recomendar',t:'Tres recomendaciones',x:'Recomendad cada uno una cosa: algo para ver, para escuchar o para comer. Elegid cuál probaréis todos.'},
-{id:'g31',k:'grupo',l:0,tipo:'conversación',tema:'inventar',t:'El primer trabajo soñado',x:'¿Qué queríais ser de mayores? Inventad una empresa en la que cupieran todos esos oficios.'},
-{id:'g32',k:'grupo',l:0,tipo:'votación',tema:'comida',t:'El dulce definitivo',x:'Turrón, polvorón, mazapán o roscón. Tenéis que quedaros solo con uno, y entre todos.'},
-{id:'g33',k:'grupo',l:0,tipo:'equipo',t:'Ni uno solo',x:'Encontrad tres cosas que ninguno de vosotros haya hecho nunca. Cuanto más normales, mejor.'},
-{id:'g34',k:'grupo',l:0,tipo:'reto',tema:'gesto',t:'Saludo de grupo',x:'Inventad un saludo sencillo a distancia. Haced una ronda diciendo el nombre de la persona a la que saludáis.'},
-{id:'g35',k:'grupo',l:0,tipo:'conversación',tema:'musica',t:'La banda sonora',x:'¿Qué canción pondríais para cocinar, para viajar y para limpiar? Montad la lista del grupo.'},
-/* media */
-{id:'g11',k:'grupo',l:1,tipo:'equipo',tema:'inventar',t:'La gran mentira',x:'Inventad cómo os conocisteis. Tiene que salir un país, un animal y un paraguas.'},
-{id:'g12',k:'grupo',l:1,tipo:'equipo',t:'La isla desierta',x:'Os lleváis solo tres objetos para todos. Tenéis que poneros de acuerdo.'},
-{id:'g13',k:'grupo',l:1,tipo:'deducción',tema:'inventar',t:'Dos verdades y un invento',x:'Cada uno cuenta tres cosas ligeras sobre sí mismo: dos son ciertas y una no. El resto adivina.'},
-{id:'g14',k:'grupo',l:1,tipo:'equipo',tema:'inventar',t:'El negocio absurdo',x:'Inventad entre todos una empresa inútil: nombre, producto y eslogan.'},
-{id:'g15',k:'grupo',l:1,tipo:'equipo',tema:'inventar',t:'La historia encadenada',x:'Contad una historia diciendo una frase cada uno. Empieza así: «La puerta del sótano no abría…».'},
-{id:'g16',k:'grupo',l:1,tipo:'equipo',tema:'futuro',t:'El planazo',x:'Organizad un plan para un domingo con diez euros por cabeza. Tiene que apeteceros a todos.'},
-{id:'g17',k:'grupo',l:1,tipo:'conversación',tema:'aficion',t:'Expertos en nada',x:'Buscad algo de lo que cada uno sepa mucho, aunque sea una tontería. Explicadlo en veinte segundos.'},
-{id:'g36',k:'grupo',l:1,tipo:'deducción',tema:'mente',t:'Orden sin pistas',x:'Pensad cada uno un número del 1 al 100. Sin decirlo ni hacer señas, soltadlos en orden de menor a mayor.'},
-{id:'g37',k:'grupo',l:1,tipo:'deducción',tema:'mente',t:'Palabra única',x:'Elegid un tema. A la de tres, cada uno dice una palabra relacionada. Las repetidas no valen. ¿Cuántas salvamos?'},
-{id:'g38',k:'grupo',l:1,tipo:'deducción',tema:'adivinar',t:'¿Dónde estamos?',x:'Quien quiera adivina. Los demás eligen un lugar en voz baja y contestan sus preguntas como si estuvieran allí.'},
-{id:'g39',k:'grupo',l:1,tipo:'deducción',tema:'pantalla',t:'Películas mal contadas',x:'Contad por turnos el argumento de una película famosa de la peor manera posible. El resto adivina.'},
-{id:'g40',k:'grupo',l:1,tipo:'deducción',tema:'adivinar',t:'Una pista que une',x:'Alguien elige dos objetos que vea y dice una sola palabra que los una. El resto adivina cuáles son.'},
-{id:'g41',k:'grupo',l:1,tipo:'deducción',tema:'mente',t:'Del 1 al 10',x:'Alguien piensa un número del 1 al 10 y nombra una comida así de rica. El resto debate y adivina el número.'},
-{id:'g42',k:'grupo',l:1,tipo:'deducción',tema:'adivinar',t:'El animal secreto',x:'Entre todos menos uno, elegid un animal. Quien falta pregunta y el grupo contesta solo sí o no. Id cambiando.'},
-{id:'g43',k:'grupo',l:1,tipo:'votación',tema:'comida',t:'Tribunal de tonterías',x:'¿El cereal con leche es una sopa? Debatid un minuto y votad. Después proponed otro caso.'},
-{id:'g44',k:'grupo',l:1,tipo:'votación',tema:'comida',t:'Salvamos una',x:'Pizza, tortilla, croquetas y paella. Solo puede quedar una en el mundo. Debatid y votad a la de tres.'},
-{id:'g45',k:'grupo',l:1,tipo:'equipo',tema:'inventar',t:'El superhéroe a medias',x:'Cada uno aporta un poder inútil. Juntadlos en un solo personaje, con nombre y archienemigo.'},
-{id:'g46',k:'grupo',l:1,tipo:'equipo',t:'La cápsula del tiempo',x:'Elegid tres cosas de esta noche para que alguien las encuentre dentro de cien años.'},
-{id:'g47',k:'grupo',l:1,tipo:'equipo',tema:'inventar',t:'Sí, y además',x:'Planead una excursión absurda. Cada frase empieza por «sí, y además…». Dos vueltas completas.'},
-{id:'g48',k:'grupo',l:1,tipo:'conversación',t:'Defensa imposible',x:'Elegid algo que a nadie le guste, como los lunes. Encontrad entre todos cinco cosas buenas.'},
-{id:'g49',k:'grupo',l:1,tipo:'reto',t:'Uno, dos, tres',x:'Contad del uno al tres por turnos sin parar. Cuando salga bien, cambiad el dos por un chasquido.'},
-{id:'g50',k:'grupo',l:1,tipo:'reto',tema:'gesto',t:'El gesto viajero',x:'Alguien hace un gesto. El siguiente lo repite y añade otro. ¿A cuántos llegáis entre todos?'},
-{id:'g51',k:'grupo',l:1,tipo:'conversación',tema:'aprender',t:'Quién lo diría',x:'Contad cada uno un dato sorprendente que sepáis de cualquier tema. Quedaos con el mejor para presumir mañana.'},
-/* media con más ritmo */
-{id:'g18',k:'grupo',l:2,tipo:'equipo',tema:'actuar',t:'Tráiler de película',x:'Preparad entre todos el tráiler de una película sobre esta fiesta, con efectos de sonido.'},
-{id:'g19',k:'grupo',l:2,tipo:'reto',tema:'musica',t:'La orquesta',x:'Cada uno hace un sonido distinto. Juntadlos hasta que parezca una canción.'},
-{id:'g20',k:'grupo',l:2,tipo:'equipo',tema:'inventar',t:'El club secreto',x:'Fundad un club: nombre, saludo y una norma absurda. Usad el saludo cada vez que os crucéis.'},
-{id:'g21',k:'grupo',l:2,tipo:'reto',tema:'cuerpo',t:'La foto imposible',x:'Recread juntos la portada de un disco y aguantad tres segundos. No hace falta foto.'},
-{id:'g52',k:'grupo',l:2,tipo:'equipo',tema:'actuar',t:'Noticia de última hora',x:'Contad esta fiesta como un telediario: titulares, tiempo y deportes. Repartíos las secciones.'},
-{id:'g53',k:'grupo',l:2,tipo:'reto',tema:'mente',t:'Aplauso perfecto',x:'Conseguid dar una sola palmada todos a la vez, sin contar y sin avisar. Tres seguidas y sois leyenda.'},
-{id:'g54',k:'grupo',l:2,tipo:'equipo',tema:'actuar',t:'El invento del siglo',x:'Coged el objeto más normal que veáis e inventadle tres usos nuevos. Vendédselo a quien pase.'},
-{id:'g55',k:'grupo',l:2,tipo:'deducción',tema:'musica',t:'Adivina la canción',x:'Tararead entre todos una canción, todos a la vez. Que la acierte alguien que pase cerca.'},
-{id:'g56',k:'grupo',l:2,tipo:'reto',tema:'cuerpo',t:'Cámara lenta',x:'Haced juntos la llegada a meta de una carrera, a cámara muy lenta. Ganáis todos a la vez.'},
-{id:'g57',k:'grupo',l:2,tipo:'votación',tema:'inventar',t:'Los premios de la noche',x:'Inventad tres premios amables para cosas de la fiesta: mejor canción, mejor tentempié y mejor momento.'},
-{id:'g58',k:'grupo',l:2,tipo:'equipo',tema:'pantalla',t:'Final alternativo',x:'Coged una película que conozcáis todos y cambiadle el final. Tiene que salir una croqueta.'},
-/* FUERTE: solo si alguien la pide, el juego nunca la reparte */
-{id:'g59',k:'grupo',l:3,tipo:'equipo',tema:'musica',t:'Musical exprés',x:'Convertid lo que habéis hecho hoy en el estribillo de un musical. Lo cantáis todos a la vez.'},
-{id:'g60',k:'grupo',l:3,tipo:'conversación',tema:'aprender',t:'Lo que me llevo',x:'Contad cada uno algo que hayáis aprendido este año. Los demás solo escuchan y preguntan.'},
-{id:'g61',k:'grupo',l:3,tipo:'reto',tema:'baile',t:'Coreografía de cuatro pasos',x:'Cada uno pone un paso sencillo. Juntadlos y bailadlos dos veces seguidas, todos a la vez.'},
-/* media */
-{id:'d1',k:'duelo',l:1,tipo:'conversación',tema:'comun',t:'Coincidencias a contrarreloj',x:'Tenéis dos minutos. ¿Cuántas cosas en común encontráis? Intentad llegar a siete.'},
-{id:'d2',k:'duelo',l:1,tipo:'reto',t:'Prohibido decir sí ni no',x:'Haceos preguntas sin parar. Si se escapa un «sí» o un «no», cambia el turno.'},
-{id:'d3',k:'duelo',l:1,tipo:'deducción',tema:'elegir',t:'Adivina, adivina',x:'Antes de preguntar: ¿es de mar o de montaña? ¿De madrugar o de trasnochar? Comprobad cuánto habéis acertado.'},
-{id:'d4',k:'duelo',l:1,tipo:'reto',t:'Piedra, papel, pregunta',x:'Jugad a piedra, papel o tijera. Quien gane hace una pregunta fácil. Cinco rondas.'},
-{id:'d5',k:'duelo',l:1,tipo:'conversación',tema:'recomendar',t:'Recomendación cruzada',x:'Recomendaos una serie, una canción y un sitio para comer. Quedaos con una de las tres.'},
-{id:'d6',k:'duelo',l:1,tipo:'deducción',tema:'mente',t:'Mentes conectadas',x:'Contad hasta tres y decid una palabra a la vez. Repetid buscando el punto medio hasta decir la misma.'},
-{id:'d7',k:'duelo',l:1,tipo:'conversación',tema:'comida',t:'El debate más tonto',x:'¿Tortilla con o sin cebolla? Que cada uno defienda lo contrario de lo que piensa.'},
-{id:'d12',k:'duelo',l:1,tipo:'deducción',tema:'adivinar',t:'Tres intentos',x:'Cada uno piensa una comida, un animal y un color. ¿Cuántos se aciertan a la primera?'},
-{id:'d13',k:'duelo',l:1,tipo:'votación',tema:'elegir',t:'A la de tres',x:'Decid a la vez vuestra respuesta: ¿mejor estación?, ¿mejor fruta?, ¿mejor día? Buscad tres coincidencias.'},
-{id:'d14',k:'duelo',l:1,tipo:'conversación',tema:'charla',t:'Pregunta y repregunta',x:'Haced una pregunta y luego otra sobre la respuesta. Tres seguidas sin cambiar de tema. Después, al revés.'},
-{id:'d15',k:'duelo',l:1,tipo:'conversación',tema:'comida',t:'Más raro todavía',x:'Contad por turnos la comida más rara que habéis probado. Ganáis si alguna os sorprende.'},
-{id:'d16',k:'duelo',l:1,tipo:'deducción',tema:'adivinar',t:'Del 0 al 10',x:'Decid cuánto creéis que le gusta a la otra persona el picante, el frío y bailar. ¿Os habéis acercado?'},
-{id:'d17',k:'duelo',l:1,tipo:'equipo',tema:'comida',t:'El mejor sándwich',x:'Diseñad un sándwich turnándoos: un ingrediente cada uno. Parad cuando ya dé miedo.'},
-{id:'d18',k:'duelo',l:1,tipo:'equipo',tema:'inventar',t:'Palabra a palabra',x:'Contad una historia diciendo una sola palabra cada vez. Tiene que acabar en «y nadie volvió a hablar del pato».'},
-{id:'d19',k:'duelo',l:1,tipo:'conversación',tema:'aprender',t:'El intercambio',x:'Enseñaos una cosa que sepáis: una palabra en otro idioma, un truco de cocina o un dato inútil.'},
-{id:'d20',k:'duelo',l:1,tipo:'deducción',tema:'adivinar',t:'Veinte preguntas',x:'Alguien piensa un personaje conocido y contesta solo sí o no. Después cambiad.'},
-{id:'d21',k:'duelo',l:1,tipo:'reto',t:'Sin repetir',x:'Decid por turnos cosas que se pueden encontrar en un sótano. Sin repetir ninguna. ¿Llegáis a veinte?'},
-{id:'d22',k:'duelo',l:1,tipo:'conversación',tema:'comun',t:'Viejos amigos',x:'Buscad un recuerdo parecido que tengáis todos: un verano, un juego o una serie de la infancia.'},
-{id:'d23',k:'duelo',l:1,tipo:'votación',tema:'elegir',t:'¿Qué prefieres?',x:'¿Hablar con los animales o saber todos los idiomas? Elegid a la vez y defendedlo. Inventad dos más.'},
-{id:'d24',k:'duelo',l:1,tipo:'equipo',tema:'futuro',t:'El plan de rescate',x:'Se acaba el hielo de la fiesta. Trazad un plan heroico para salvar la noche en un minuto.'},
-/* media con más ritmo */
-{id:'d8',k:'duelo',l:2,tipo:'equipo',tema:'inventar',t:'La excusa perfecta',x:'Inventad por turnos excusas para no ir a trabajar el lunes. Elegid juntos la mejor.'},
-{id:'d9',k:'duelo',l:2,tipo:'reto',tema:'inventar',t:'Cara de póker',x:'Decid por turnos frases absurdas sin reíros. Si os reís los dos, prueba superada.'},
-{id:'d10',k:'duelo',l:2,tipo:'reto',tema:'cuerpo',t:'El espejo',x:'Uno se mueve despacio y el otro lo imita como un espejo. Cambiad cuando queráis.'},
-{id:'d11',k:'duelo',l:2,tipo:'deducción',tema:'mente',t:'Contad hasta veinte',x:'Contad entre los dos hasta veinte sin acordar turnos. Si habláis a la vez, volvéis a empezar.'},
-{id:'d25',k:'duelo',l:2,tipo:'reto',tema:'musica',t:'Sigue el ritmo',x:'Alguien marca un ritmo con palmas y el resto lo repite. Complicadlo poco a poco hasta fallar.'},
-{id:'d26',k:'duelo',l:2,tipo:'equipo',tema:'actuar',t:'Locutores',x:'Comentad lo que pasa en la sala como un partido, sin decir nombres y con cariño.'},
-{id:'d27',k:'duelo',l:2,tipo:'equipo',tema:'actuar',t:'Vendedores natos',x:'Elegid un objeto que tengáis cerca y vendedlo como si costara un millón. Turnaos las frases.'},
-{id:'d28',k:'duelo',l:2,tipo:'deducción',tema:'adivinar',t:'Mímica en equipo',x:'Pensad una profesión y representadla a la vez. Que la adivine alguien que pase cerca.'},
-{id:'d29',k:'duelo',l:2,tipo:'conversación',tema:'charla',t:'El tráiler del año',x:'Contaos vuestro año en tres palabras. Podéis hacer una pregunta sobre cada una.'},
-/* FUERTE: solo si alguien la pide, el juego nunca la reparte */
-{id:'d30',k:'duelo',l:3,tipo:'conversación',t:'Tres preguntas buenas',x:'Algo que os ilusione, algo que os haya costado y algo que recomendaríais. Contad solo lo que os apetezca.'},
-{id:'d31',k:'duelo',l:3,tipo:'reto',tema:'musica',t:'Dueto',x:'Elegid una canción que os sepáis y cantad juntos el estribillo, bajito o a pleno pulmón.'},
-/* media */
-{id:'e1',k:'equipo',l:1,tipo:'equipo',tema:'inventar',app:true,t:'El grito del equipo',x:'Inventad un lema corto para vuestro color. Probadlo juntos, al volumen que queráis.'},
-{id:'e2',k:'equipo',l:1,tipo:'equipo',tema:'buscar',app:true,t:'Caza de objetos',x:'Encontrad entre todos algo redondo, algo que brille, algo con letras y algo de vuestro color.'},
-{id:'e3',k:'equipo',l:1,tipo:'equipo',tema:'comida',app:true,t:'El abecedario',x:'Nombrad entre todos una comida con cada letra, de la A a la M. Sin móviles.'},
-{id:'e4',k:'equipo',l:1,tipo:'equipo',app:true,t:'La torre',x:'Construid la torre más alta que podáis con cosas que no se rompan. Tiene que aguantar diez segundos.'},
-{id:'e5',k:'equipo',l:1,tipo:'equipo',tema:'origen',app:true,t:'El récord',x:'Sumad los países o ciudades que habéis visitado entre todos. ¿Pasáis de veinte?'},
-{id:'e10',k:'equipo',l:1,tipo:'equipo',tema:'nombre',app:true,t:'Todos los nombres',x:'Decid cada uno vuestro nombre dos veces. Luego repetid juntos la lista entera, cada vez más rápido.'},
-{id:'e11',k:'equipo',l:1,tipo:'equipo',tema:'equipo',app:true,t:'El fichaje',x:'Buscad a alguien más de vuestro color, presentaos y averiguad en qué se le da mejor ayudar al equipo.'},
-{id:'e12',k:'equipo',l:1,tipo:'equipo',tema:'buscar',app:true,t:'Diez de diez',x:'Encontrad diez cosas que empiecen por la primera letra de vuestro color. En un minuto y en voz alta.'},
-{id:'e13',k:'equipo',l:1,tipo:'equipo',tema:'inventar',app:true,t:'La mascota',x:'Elegid un animal para vuestro equipo, ponedle nombre e inventad qué come.'},
-{id:'e14',k:'equipo',l:1,tipo:'votación',tema:'elegir',app:true,t:'Unanimidad',x:'¿Dulce o salado? ¿Mar o montaña? ¿Cine o sofá? Votad a la vez hasta que salgan tres unanimidades.'},
-{id:'e15',k:'equipo',l:1,tipo:'deducción',tema:'mente',app:true,t:'Mente de equipo',x:'Alguien dice una categoría. A la de tres, decid todos un ejemplo. ¿Cuántos coincidís? Haced cinco rondas.'},
-{id:'e16',k:'equipo',l:1,tipo:'reto',tema:'gesto',app:true,t:'El saludo oficial',x:'Inventad un gesto de equipo. Hacédselo de lejos a alguien de vuestro color y conseguid que os lo devuelva.'},
-{id:'e17',k:'equipo',l:1,tipo:'conversación',app:true,t:'Superpoderes reales',x:'Decid cada uno algo práctico que se os dé bien. ¿Qué problema podríais resolver juntos?'},
-{id:'e18',k:'equipo',l:1,tipo:'equipo',tema:'equipo',app:true,t:'Embajadores',x:'Buscad a alguien del otro color y averiguad entre todos tres cosas que le gusten.'},
-/* media con más ritmo */
-{id:'e6',k:'equipo',l:2,tipo:'reto',tema:'cuerpo',app:true,t:'Letra humana',x:'Formad entre todos la primera letra de vuestro color. Que se lea desde lejos.'},
-{id:'e7',k:'equipo',l:2,tipo:'reto',tema:'cuerpo',app:true,t:'La máquina',x:'Convertíos en una máquina: cada uno hace una pieza con su movimiento y su sonido, todos a la vez.'},
-{id:'e8',k:'equipo',l:2,tipo:'reto',app:true,t:'La ola',x:'Haced la ola tres veces seguidas y conseguid que alguien de fuera se sume.'},
-{id:'e9',k:'equipo',l:2,tipo:'deducción',tema:'cumple',app:true,t:'Silencio total',x:'Sin hablar, ordenaos por mes de cumpleaños y luego por la inicial del nombre. Al acabar, comprobadlo.'},
-{id:'e19',k:'equipo',l:2,tipo:'equipo',tema:'musica',app:true,t:'El himno',x:'Coged una melodía que os sepáis y cambiadle una frase para que hable de vuestro color. Todos a la vez.'},
-{id:'e20',k:'equipo',l:2,tipo:'reto',tema:'cuerpo',app:true,t:'Estatuas',x:'Formad un monumento a vuestro equipo y aguantad diez segundos. Ponedle un título muy solemne.'},
-{id:'e21',k:'equipo',l:2,tipo:'equipo',tema:'equipo',app:true,t:'Tratado de paz',x:'Buscad a alguien del otro color y acordad una norma absurda que cumpláis todos el resto de la noche.'},
-{id:'e22',k:'equipo',l:2,tipo:'deducción',tema:'inventar',app:true,t:'El código secreto',x:'Inventad una palabra clave y su respuesta. Probadla cada vez que os crucéis.'},
-/* FUERTE: solo si alguien la pide, el juego nunca la reparte */
-{id:'e23',k:'equipo',l:3,tipo:'reto',tema:'cuerpo',app:true,t:'La entrada triunfal',x:'Preparad una entrada de equipo como en una final: paso, gesto y sonido. Hacedla todos juntos.'}
+/* gracioso · l:0, llegada y primeros 20 min */
+{id:'g1',k:'grupo',l:0,p:0,tipo:'conversación',tema:'vergüenza',t:'Tres en común',x:'Encontrad tres cosas que tengáis todos en común. Lo obvio no vale; una vergüenza compartida cuenta doble en honor.'},
+{id:'g2',k:'grupo',l:0,p:0,tipo:'conversación',t:'De más lejos a más cerca',x:'Ordenaos según desde dónde ha venido hoy cada uno. Quien viva más cerca, que explique por qué ha llegado tarde.'},
+{id:'g3',k:'grupo',l:0,p:0,tipo:'conversación',t:'¿Quién te ha traído?',x:'Contad quién tiene la culpa de que estéis aquí. Buscad la conexión más retorcida entre vosotros.'},
+{id:'g4',k:'grupo',l:0,p:0,tipo:'equipo',t:'El calendario',x:'Colocaos por orden de cumpleaños y decidid qué signo del zodiaco tiene peor fama. Que se defienda.'},
+{id:'g5',k:'grupo',l:0,p:0,tipo:'equipo',tema:'vergüenza',t:'La canción del grupo',x:'Encontrad una canción que os dé vergüenza saberos a todos. Prohibido hacerse los interesantes.'},
+{id:'g6',k:'grupo',l:0,p:0,tipo:'conversación',t:'El origen del nombre',x:'Cada uno dice su nombre y el nombre que se pondría para huir de la justicia. Repetidlos todos.'},
+{id:'g7',k:'grupo',l:0,p:0,tipo:'equipo',tema:'comida',t:'El menú perfecto',x:'Acordad el menú de la última cena antes del fin del mundo. Primero, segundo y postre. Sin peleas.'},
+{id:'g8',k:'grupo',l:0,p:0,tipo:'equipo',t:'El viaje',x:'Elegid un lugar para desaparecer juntos una temporada. Tiene que gustaros a todos y no hacer preguntas.'},
+{id:'g9',k:'grupo',l:0,p:0,tipo:'votación',tema:'mensaje',t:'Esto o aquello',x:'¿Llegar pronto o tarde? ¿Audio o texto? ¿Siesta o vermú? Contestad a la vez hasta coincidir en tres.'},
+{id:'g10',k:'grupo',l:0,p:0,tipo:'conversación',t:'La rareza compartida',x:'Encontrad una manía inconfesable que compartáis al menos dos. El resto juzga en silencio.'},
+{id:'g22',k:'grupo',l:0,p:0,tipo:'votación',tema:'cuerpo',t:'Dedos a la vez',x:'A la de tres, mostrad con los dedos del 0 al 5 cuánto os gusta madrugar, bailar y mentir. Defendeos.'},
+{id:'g23',k:'grupo',l:0,p:0,tipo:'votación',t:'Polos opuestos',x:'¿Pedir perdón o pedir permiso? ¿Ducha o baño? ¿Llamar o escribir? Contestad todos a la vez.'},
+{id:'g24',k:'grupo',l:0,p:0,tipo:'conversación',t:'El mapa del grupo',x:'Decid cada uno el peor sitio en el que habéis dormido. Montad con todos ellos un viaje de lujo.'},
+{id:'g25',k:'grupo',l:0,p:0,tipo:'equipo',tema:'mentira',t:'La merienda',x:'Cada uno aporta un ingrediente. Inventad un bocadillo que lleve todos y ponedle nombre de telenovela.'},
+{id:'g26',k:'grupo',l:0,p:0,tipo:'conversación',tema:'vergüenza',t:'Una buena y una tonta',x:'Contad cada uno algo bueno y algo ridículo que os haya pasado esta semana. Gana la más ridícula.'},
+{id:'g27',k:'grupo',l:0,p:0,tipo:'deducción',t:'¿De quién es?',x:'Pensad cada uno una manía vuestra. Decid cada una en voz alta sin confesar y adivinad de quién es.'},
+{id:'g28',k:'grupo',l:0,p:0,tipo:'equipo',t:'Sumamos',x:'Sumad cuántas veces habéis dicho esta semana «ya te llamo» sin llamar. Pedid perdón a la vez.'},
+{id:'g29',k:'grupo',l:0,p:0,tipo:'equipo',t:'La letra común',x:'Mezclad vuestros nombres en uno solo. Decidid si suena a perfume caro o a medicamento.'},
+{id:'g30',k:'grupo',l:0,p:0,tipo:'conversación',tema:'pantalla',t:'Tres antirrecomendaciones',x:'Decid cada uno una peli, un plan o una comida que no recomendaríais ni a un enemigo. Elegid la peor.'},
+{id:'g31',k:'grupo',l:0,p:0,tipo:'conversación',t:'El primer trabajo soñado',x:'¿Qué queríais ser de mayores? Montad con todos esos oficios una empresa condenada al fracaso.'},
+{id:'g32',k:'grupo',l:0,p:0,tipo:'votación',t:'El dulce definitivo',x:'Turrón, polvorón, mazapán o roscón. Solo puede quedar uno. Quien pierda, que lo acepte con madurez.'},
+{id:'g33',k:'grupo',l:0,p:0,tipo:'equipo',t:'Ni uno solo',x:'Encontrad tres cosas que haga todo el mundo menos vosotros. Cuanto más os extrañe, mejor.'},
+{id:'g34',k:'grupo',l:0,p:0,tipo:'reto',tema:'mentira',t:'Saludo de grupo',x:'Inventad un saludo de lejos digno de una secta simpática. Haced una ronda diciendo los nombres.'},
+{id:'g35',k:'grupo',l:0,p:0,tipo:'conversación',tema:'musica',t:'La banda sonora',x:'¿Qué canción pondríais para limpiar, para llorar y para una venganza? Montad la lista del grupo.'},
+{id:'g62',k:'grupo',l:0,p:0,tipo:'votación',t:'Yo nunca, para empezar',x:'Yo nunca he fingido leer las condiciones. Quien sí, que levante la mano. Seguid por turnos con pecados pequeños.'},
+{id:'g63',k:'grupo',l:0,p:0,tipo:'votación',t:'La minoría se explica',x:'¿El papel higiénico, por delante o por detrás? Votad a la de tres. La minoría se defiende diez segundos.'},
+{id:'g64',k:'grupo',l:0,p:0,tipo:'deducción',tema:'mentira',t:'Verdad sospechosa',x:'Contad cada uno un dato vuestro que parezca mentira. El grupo decide si os cree.'},
+{id:'g65',k:'grupo',l:0,p:0,tipo:'conversación',tema:'vergüenza',t:'Pequeños delitos',x:'Confesad cada uno un delito diminuto: colarse, llevarse un boli… El grupo dicta una condena ridícula.'},
+/* gracioso · l:1, a partir del minuto 20 */
+{id:'g11',k:'grupo',l:1,p:0,tipo:'equipo',tema:'inventar',t:'La gran mentira',x:'Inventad cómo os conocisteis. Tiene que salir un país, un animal y un paraguas.'},
+{id:'g12',k:'grupo',l:1,p:0,tipo:'equipo',t:'La isla desierta',x:'Os lleváis solo tres objetos para todos. Tenéis que poneros de acuerdo.'},
+{id:'g13',k:'grupo',l:1,p:0,tipo:'deducción',tema:'inventar',t:'Dos verdades y un invento',x:'Cada uno cuenta tres cosas ligeras sobre sí mismo: dos son ciertas y una no. El resto adivina.'},
+{id:'g14',k:'grupo',l:1,p:0,tipo:'equipo',tema:'inventar',t:'El negocio absurdo',x:'Inventad entre todos una empresa inútil: nombre, producto y eslogan.'},
+{id:'g15',k:'grupo',l:1,p:0,tipo:'equipo',tema:'inventar',t:'La historia encadenada',x:'Contad una historia diciendo una frase cada uno. Empieza así: «La puerta del sótano no abría…».'},
+{id:'g16',k:'grupo',l:1,p:0,tipo:'equipo',tema:'futuro',t:'El planazo',x:'Organizad un plan para un domingo con diez euros por cabeza. Tiene que apeteceros a todos.'},
+{id:'g17',k:'grupo',l:1,p:0,tipo:'conversación',tema:'aficion',t:'Expertos en nada',x:'Buscad algo de lo que cada uno sepa mucho, aunque sea una tontería. Explicadlo en veinte segundos.'},
+{id:'g36',k:'grupo',l:1,p:0,tipo:'deducción',tema:'mente',t:'Orden sin pistas',x:'Pensad cada uno un número del 1 al 100. Sin decirlo ni hacer señas, soltadlos en orden de menor a mayor.'},
+{id:'g37',k:'grupo',l:1,p:0,tipo:'deducción',tema:'mente',t:'Palabra única',x:'Elegid un tema. A la de tres, cada uno dice una palabra relacionada. Las repetidas no valen. ¿Cuántas salvamos?'},
+{id:'g38',k:'grupo',l:1,p:0,tipo:'deducción',tema:'adivinar',t:'¿Dónde estamos?',x:'Quien quiera adivina. Los demás eligen un lugar en voz baja y contestan sus preguntas como si estuvieran allí.'},
+{id:'g39',k:'grupo',l:1,p:0,tipo:'deducción',tema:'pantalla',t:'Películas mal contadas',x:'Contad por turnos el argumento de una película famosa de la peor manera posible. El resto adivina.'},
+{id:'g40',k:'grupo',l:1,p:0,tipo:'deducción',tema:'adivinar',t:'Una pista que une',x:'Alguien elige dos objetos que vea y dice una sola palabra que los una. El resto adivina cuáles son.'},
+{id:'g41',k:'grupo',l:1,p:0,tipo:'deducción',tema:'mente',t:'Del 1 al 10',x:'Alguien piensa un número del 1 al 10 y nombra una comida así de rica. El resto debate y adivina el número.'},
+{id:'g42',k:'grupo',l:1,p:0,tipo:'deducción',tema:'adivinar',t:'El animal secreto',x:'Entre todos menos uno, elegid un animal. Quien falta pregunta y el grupo contesta solo sí o no. Id cambiando.'},
+{id:'g43',k:'grupo',l:1,p:0,tipo:'votación',tema:'comida',t:'Tribunal de tonterías',x:'¿El cereal con leche es una sopa? Debatid un minuto y votad. Después proponed otro caso.'},
+{id:'g44',k:'grupo',l:1,p:0,tipo:'votación',tema:'comida',t:'Salvamos una',x:'Pizza, tortilla, croquetas y paella. Solo puede quedar una en el mundo. Debatid y votad a la de tres.'},
+{id:'g45',k:'grupo',l:1,p:0,tipo:'equipo',tema:'inventar',t:'El superhéroe a medias',x:'Cada uno aporta un poder inútil. Juntadlos en un solo personaje, con nombre y archienemigo.'},
+{id:'g46',k:'grupo',l:1,p:0,tipo:'equipo',t:'La cápsula del tiempo',x:'Elegid tres cosas de esta noche para que alguien las encuentre dentro de cien años.'},
+{id:'g47',k:'grupo',l:1,p:0,tipo:'equipo',tema:'inventar',t:'Sí, y además',x:'Planead una excursión absurda. Cada frase empieza por «sí, y además…». Dos vueltas completas.'},
+{id:'g48',k:'grupo',l:1,p:0,tipo:'conversación',t:'Defensa imposible',x:'Elegid algo que a nadie le guste, como los lunes. Encontrad entre todos cinco cosas buenas.'},
+{id:'g49',k:'grupo',l:1,p:0,tipo:'reto',t:'Uno, dos, tres',x:'Contad del uno al tres por turnos sin parar. Cuando salga bien, cambiad el dos por un chasquido.'},
+{id:'g50',k:'grupo',l:1,p:0,tipo:'reto',tema:'gesto',t:'El gesto viajero',x:'Alguien hace un gesto. El siguiente lo repite y añade otro. ¿A cuántos llegáis entre todos?'},
+{id:'g51',k:'grupo',l:1,p:0,tipo:'conversación',tema:'aprender',t:'Quién lo diría',x:'Contad cada uno un dato sorprendente que sepáis de cualquier tema. Quedaos con el mejor para presumir mañana.'},
+{id:'g60',k:'grupo',l:1,p:0,tipo:'conversación',t:'Lo que me llevo',x:'Contad cada uno una lección que aprendisteis a base de tortazos. Cuanto más tonta, mejor.'},
+{id:'g66',k:'grupo',l:1,p:0,tipo:'equipo',t:'Ocho segundos',x:'Por turnos y deprisa: cosas que nunca hay que decir en una boda. Quien se quede en blanco propone el tema siguiente.'},
+{id:'g67',k:'grupo',l:1,p:0,tipo:'votación',tema:'mensaje',t:'Culpable o inocente',x:'Leer un mensaje y contestar a los tres días. ¿Culpable? Montad el juicio, con abogado defensor.'},
+/* gracioso · l:2, a partir del 45 */
+{id:'g18',k:'grupo',l:2,p:0,tipo:'equipo',tema:'actuar',t:'Tráiler de película',x:'Preparad entre todos el tráiler de una película sobre esta fiesta, con efectos de sonido.'},
+{id:'g19',k:'grupo',l:2,p:0,tipo:'reto',tema:'musica',t:'La orquesta',x:'Cada uno hace un sonido distinto. Juntadlos hasta que parezca una canción.'},
+{id:'g20',k:'grupo',l:2,p:0,tipo:'equipo',tema:'inventar',t:'El club secreto',x:'Fundad un club: nombre, saludo y una norma absurda. Usad el saludo cada vez que os crucéis.'},
+{id:'g21',k:'grupo',l:2,p:0,tipo:'reto',tema:'cuerpo',t:'La foto imposible',x:'Recread juntos la portada de un disco y aguantad tres segundos. No hace falta foto.'},
+{id:'g52',k:'grupo',l:2,p:0,tipo:'equipo',tema:'actuar',t:'Noticia de última hora',x:'Contad esta fiesta como un telediario: titulares, tiempo y deportes. Repartíos las secciones.'},
+{id:'g53',k:'grupo',l:2,p:0,tipo:'reto',tema:'mente',t:'Aplauso perfecto',x:'Conseguid dar una sola palmada todos a la vez, sin contar y sin avisar. Tres seguidas y sois leyenda.'},
+{id:'g54',k:'grupo',l:2,p:0,tipo:'equipo',tema:'actuar',t:'El invento del siglo',x:'Coged el objeto más normal que veáis e inventadle tres usos nuevos. Vendédselo a quien pase.'},
+{id:'g55',k:'grupo',l:2,p:0,tipo:'deducción',tema:'musica',t:'Adivina la canción',x:'Tararead entre todos una canción, todos a la vez. Que la acierte alguien que pase cerca.'},
+{id:'g56',k:'grupo',l:2,p:0,tipo:'reto',tema:'cuerpo',t:'Cámara lenta',x:'Haced juntos la llegada a meta de una carrera, a cámara muy lenta. Ganáis todos a la vez.'},
+{id:'g57',k:'grupo',l:2,p:0,tipo:'votación',tema:'inventar',t:'Los premios de la noche',x:'Inventad tres premios amables para cosas de la fiesta: mejor canción, mejor tentempié y mejor momento.'},
+{id:'g58',k:'grupo',l:2,p:0,tipo:'equipo',tema:'pantalla',t:'Final alternativo',x:'Coged una película que conozcáis todos y cambiadle el final. Tiene que salir una croqueta.'},
+{id:'g59',k:'grupo',l:2,p:0,tipo:'equipo',tema:'musica',t:'Musical exprés',x:'Convertid lo que habéis hecho hoy en el estribillo de un musical. Lo cantáis todos a la vez.'},
+{id:'g61',k:'grupo',l:2,p:0,tipo:'reto',tema:'baile',t:'Coreografía de cuatro pasos',x:'Cada uno pone un paso sencillo. Juntadlos y bailadlos dos veces seguidas, todos a la vez.'},
+/* picante · l:1, a partir del minuto 20 */
+{id:'g68',k:'grupo',l:1,p:1,tipo:'votación',tema:'ligue',t:'Yo nunca, con chispa',x:'Yo nunca he escrito a un ex de madrugada. Levantad la mano, si queréis. Seguid con citas y excusas.'},
+{id:'g69',k:'grupo',l:1,p:1,tipo:'conversación',tema:'ligue',t:'La peor cita del mundo',x:'Contad cada uno vuestra peor cita, o la de «una amiga». Sin nombres. El grupo elige la más trágica.'},
+{id:'g70',k:'grupo',l:1,p:1,tipo:'votación',tema:'ligue',t:'Banderas rojas',x:'Aplaude al terminar el avión, no le gustan los perros, llama a su madre cada hora. ¿Seguís o huis? Votad a la vez.'},
+{id:'g71',k:'grupo',l:1,p:1,tipo:'equipo',tema:'ligue',t:'El peor perfil',x:'Escribid entre todos el perfil de ligar más desastroso: foto, frase y afición. Tiene que dar un poco de miedo.'},
+{id:'g72',k:'grupo',l:1,p:1,tipo:'equipo',tema:'ligue',t:'Ocho segundos de excusas',x:'Por turnos y deprisa: excusas para no tener una segunda cita. No vale repetir ni matar a la abuela.'},
+{id:'g73',k:'grupo',l:1,p:1,tipo:'votación',tema:'comida',t:'¿Aceptable?',x:'Contestar solo «jaja». Mirar el móvil cenando. Stalkear hasta 2014. Votad cada caso del 0 al 5 con los dedos.'},
+{id:'g74',k:'grupo',l:1,p:1,tipo:'deducción',tema:'ligue',t:'Dos verdades de amor',x:'Contad cada uno dos meteduras de pata ligando y una inventada. El resto busca la falsa.'},
+{id:'g75',k:'grupo',l:1,p:1,tipo:'equipo',tema:'mensaje',t:'Traductor de mensajes',x:'¿Qué quiere decir «ya si eso hablamos»? ¿Y «eres genial, pero»? Traducidlos. Inventad tres más.'},
+/* picante · l:2, a partir del 45 */
+{id:'g76',k:'grupo',l:2,p:1,tipo:'equipo',tema:'ligue',t:'Consultorio sentimental',x:'Alguien plantea un drama amoroso inventado. El resto da los peores consejos posibles. Id cambiando.'},
+{id:'g77',k:'grupo',l:2,p:1,tipo:'equipo',tema:'comida',t:'Telenovela',x:'Improvisad una escena entre todos: una boda, un gemelo malvado y alguien que vuelve de entre los muertos.'},
+{id:'g78',k:'grupo',l:2,p:1,tipo:'votación',t:'¿Qué es peor?',x:'¿Decir el nombre equivocado o que te lo digan? Votad a la vez, discutid y proponed otra igual de incómoda.'},
+{id:'g79',k:'grupo',l:2,p:1,tipo:'conversación',t:'Lo que hice por gustar',x:'Contad cada uno la mayor tontería que habéis hecho para impresionar a alguien. Ovación para la peor.'},
+{id:'g80',k:'grupo',l:2,p:1,tipo:'deducción',t:'¿De quién es la confesión?',x:'Contad cada uno una confesión divertida, vuestra o prestada. El grupo adivina cuáles son robadas.'},
+{id:'g81',k:'grupo',l:2,p:1,tipo:'equipo',tema:'ligue',t:'Reglas de la primera cita',x:'Redactad los cinco mandamientos de una primera cita. Uno tiene que ser sobre el ajo.'},
+/* MUY PICANTE: solo para quien lo elija · l:3, nunca sola */
+{id:'g82',k:'grupo',l:3,p:2,tipo:'votación',t:'Yo nunca, noche larga',x:'Yo nunca he salido de una casa con los zapatos en la mano. Levantad la mano si queréis. Seguid sin nombres.'},
+{id:'g83',k:'grupo',l:3,p:2,tipo:'votación',tema:'musica',t:'A la de tres',x:'¿Luz encendida o apagada? ¿Mañana o noche? ¿Música o silencio? Votad a la vez. Explicaciones, solo quien quiera.'},
+{id:'g84',k:'grupo',l:3,p:2,tipo:'conversación',tema:'ligue',t:'Besos para olvidar',x:'Contad cada uno el beso más desastroso de vuestra vida. Sin nombres. El grupo pone banda sonora.'},
+{id:'g85',k:'grupo',l:3,p:2,tipo:'deducción',tema:'mentira',t:'Pillada real o inventada',x:'Contad cada uno una pillada en mal momento, cierta o falsa. El grupo vota si se la cree.'},
+{id:'g86',k:'grupo',l:3,p:2,tipo:'equipo',t:'Doble sentido',x:'Por turnos, frases de cocina que suenen fatal fuera de ella. Quien se ría primero elige el tema siguiente.'},
+{id:'g87',k:'grupo',l:3,p:2,tipo:'votación',tema:'ligue',t:'Del 0 al 5',x:'Con los dedos y a la vez: importancia de los besos, de la risa y de que haya desayuno. Debatid lo que sorprenda.'},
+{id:'g88',k:'grupo',l:3,p:2,tipo:'conversación',tema:'ligue',t:'Lo irresistible',x:'Decid cada uno algo nada sexy que os parece muy sexy. El grupo decide cuál es más preocupante.'},
+{id:'g89',k:'grupo',l:3,p:2,tipo:'conversación',tema:'ligue',t:'El anuncio',x:'Escribid cada uno un anuncio de contactos de una frase, sincero y descarado. El grupo elige a cuál contestaría.'},
+{id:'g90',k:'grupo',l:3,p:2,tipo:'equipo',tema:'ligue',t:'Novela subida de tono',x:'Contad entre todos una escena romántica en una ferretería. Una frase cada uno, y todo con doble sentido.'},
+{id:'g91',k:'grupo',l:3,p:2,tipo:'conversación',t:'Sin nombres',x:'Contad cada uno el rollo que peor sabéis explicar. Quien prefiera, inventa uno y nadie sabrá la diferencia.'},
+{id:'g92',k:'grupo',l:3,p:2,tipo:'votación',tema:'ligue',t:'Pecado o anécdota',x:'¿Repetir con quien juraste no repetir? ¿Contestar a un ex en Navidad? Votad a la vez: pecado o anécdota.'},
+/* gracioso · l:1, a partir del minuto 20 */
+{id:'d1',k:'duelo',l:1,p:0,tipo:'conversación',t:'Coincidencias a contrarreloj',x:'Tenéis dos minutos. Encontrad siete cosas en común. Las vergonzosas cuentan el doble.'},
+{id:'d2',k:'duelo',l:1,p:0,tipo:'reto',t:'Prohibido decir sí ni no',x:'Haceos preguntas sin parar. Si se escapa un «sí» o un «no», cambia el turno.'},
+{id:'d3',k:'duelo',l:1,p:0,tipo:'deducción',tema:'cuerpo',t:'Adivina, adivina',x:'Antes de preguntar: ¿de los que llegan tarde o de los que esperan? ¿De bailar o de mirar? Comprobadlo.'},
+{id:'d4',k:'duelo',l:1,p:0,tipo:'reto',t:'Piedra, papel, pregunta',x:'Jugad a piedra, papel o tijera. Quien gane hace una pregunta fácil. Cinco rondas.'},
+{id:'d5',k:'duelo',l:1,p:0,tipo:'conversación',tema:'musica',t:'Recomendación cruzada',x:'Recomendaos la peor serie que os haya encantado. Hay que defenderla con orgullo.'},
+{id:'d6',k:'duelo',l:1,p:0,tipo:'deducción',tema:'mente',t:'Mentes conectadas',x:'Contad hasta tres y decid una palabra a la vez. Repetid buscando el punto medio hasta decir la misma.'},
+{id:'d7',k:'duelo',l:1,p:0,tipo:'conversación',tema:'comida',t:'El debate más tonto',x:'¿Tortilla con o sin cebolla? Que cada uno defienda lo contrario de lo que piensa.'},
+{id:'d12',k:'duelo',l:1,p:0,tipo:'deducción',t:'Tres intentos',x:'Cada uno piensa su peor defecto de convivencia. Tres intentos para adivinar el de enfrente.'},
+{id:'d13',k:'duelo',l:1,p:0,tipo:'votación',tema:'excusa',t:'A la de tres',x:'Decid a la vez: ¿peor día de la semana?, ¿peor canción?, ¿peor excusa? Buscad tres coincidencias.'},
+{id:'d14',k:'duelo',l:1,p:0,tipo:'conversación',t:'Pregunta y repregunta',x:'Haced una pregunta y luego otra sobre la respuesta, como en una entrevista incómoda. Después, al revés.'},
+{id:'d15',k:'duelo',l:1,p:0,tipo:'conversación',t:'Más raro todavía',x:'Contad por turnos lo más raro que habéis comido. Y lo más raro que habéis comido a las cinco de la mañana.'},
+{id:'d16',k:'duelo',l:1,p:0,tipo:'deducción',tema:'cuerpo',t:'Del 0 al 10',x:'Adivinad del 0 al 10 lo que la otra persona sabe bailar, cocinar y mentir. Después, la verdad.'},
+{id:'d17',k:'duelo',l:1,p:0,tipo:'equipo',tema:'comida',t:'El mejor sándwich',x:'Diseñad un sándwich turnándoos: un ingrediente cada uno. Parad cuando ya dé miedo.'},
+{id:'d18',k:'duelo',l:1,p:0,tipo:'equipo',tema:'inventar',t:'Palabra a palabra',x:'Contad una historia diciendo una sola palabra cada vez. Tiene que acabar en «y nadie volvió a hablar del pato».'},
+{id:'d19',k:'duelo',l:1,p:0,tipo:'conversación',t:'El intercambio',x:'Enseñaos algo inútil: una palabrota en otro idioma, un truco o un dato que nadie ha pedido.'},
+{id:'d20',k:'duelo',l:1,p:0,tipo:'deducción',tema:'adivinar',t:'Veinte preguntas',x:'Alguien piensa un personaje conocido y contesta solo sí o no. Después cambiad.'},
+{id:'d21',k:'duelo',l:1,p:0,tipo:'reto',t:'Sin repetir',x:'Decid por turnos cosas que se pueden encontrar en un sótano. Sin repetir ninguna. ¿Llegáis a veinte?'},
+{id:'d22',k:'duelo',l:1,p:0,tipo:'conversación',tema:'vergüenza',t:'Viejos amigos',x:'Buscad una vergüenza de la adolescencia que compartáis todos: un peinado, una moda o un ídolo.'},
+{id:'d23',k:'duelo',l:1,p:0,tipo:'votación',tema:'mentira',t:'¿Qué prefieres?',x:'¿Que se lea en alto tu historial o tus notas de voz? Elegid a la vez y defendedlo. Inventad dos peores.'},
+{id:'d24',k:'duelo',l:1,p:0,tipo:'equipo',tema:'futuro',t:'El plan de rescate',x:'Se acaba el hielo de la fiesta. Trazad un plan heroico para salvar la noche en un minuto.'},
+{id:'d30',k:'duelo',l:1,p:0,tipo:'conversación',tema:'vergüenza',t:'Tres preguntas buenas',x:'Un orgullo, un ridículo y un plan que siempre dejáis para mañana. Contad solo lo que os apetezca.'},
+/* gracioso · l:2, a partir del 45 */
+{id:'d8',k:'duelo',l:2,p:0,tipo:'equipo',tema:'inventar',t:'La excusa perfecta',x:'Inventad por turnos excusas para no ir a trabajar el lunes. Elegid juntos la mejor.'},
+{id:'d9',k:'duelo',l:2,p:0,tipo:'reto',tema:'inventar',t:'Cara de póker',x:'Decid por turnos frases absurdas sin reíros. Si os reís los dos, prueba superada.'},
+{id:'d10',k:'duelo',l:2,p:0,tipo:'reto',tema:'cuerpo',t:'El espejo',x:'Uno se mueve despacio y el otro lo imita como un espejo. Cambiad cuando queráis.'},
+{id:'d11',k:'duelo',l:2,p:0,tipo:'deducción',tema:'mente',t:'Contad hasta veinte',x:'Contad entre los dos hasta veinte sin acordar turnos. Si habláis a la vez, volvéis a empezar.'},
+{id:'d25',k:'duelo',l:2,p:0,tipo:'reto',tema:'musica',t:'Sigue el ritmo',x:'Alguien marca un ritmo con palmas y el resto lo repite. Complicadlo poco a poco hasta fallar.'},
+{id:'d26',k:'duelo',l:2,p:0,tipo:'equipo',tema:'actuar',t:'Locutores',x:'Comentad lo que pasa en la sala como un partido, sin decir nombres y con cariño.'},
+{id:'d27',k:'duelo',l:2,p:0,tipo:'equipo',tema:'actuar',t:'Vendedores natos',x:'Elegid un objeto que tengáis cerca y vendedlo como si costara un millón. Turnaos las frases.'},
+{id:'d28',k:'duelo',l:2,p:0,tipo:'deducción',tema:'adivinar',t:'Mímica en equipo',x:'Pensad una profesión y representadla a la vez. Que la adivine alguien que pase cerca.'},
+{id:'d29',k:'duelo',l:2,p:0,tipo:'conversación',t:'El tráiler del año',x:'Contaos vuestro año en tres palabras. Una de ellas tiene que necesitar explicación.'},
+{id:'d31',k:'duelo',l:2,p:0,tipo:'reto',tema:'musica',t:'Dueto',x:'Elegid una canción que os sepáis y cantad juntos el estribillo, bajito o a pleno pulmón.'},
+/* picante · l:1, a partir del minuto 20 */
+{id:'d32',k:'duelo',l:1,p:1,tipo:'conversación',tema:'ligue',t:'Cambio de citas',x:'Contaos cada uno vuestra peor cita, sin nombres. Decidid cuál merecía una indemnización.'},
+{id:'d33',k:'duelo',l:1,p:1,tipo:'deducción',tema:'ligue',t:'Primer paso',x:'Adivinad si la otra persona da el primer paso, espera señales o no se entera de nada. Después, la verdad.'},
+{id:'d34',k:'duelo',l:1,p:1,tipo:'equipo',tema:'ligue',t:'Ping-pong de frases',x:'Frases para ligar malísimas, por turnos y dichas al aire. La primera que haga reír gana un hueco en la historia.'},
+{id:'d35',k:'duelo',l:1,p:1,tipo:'votación',tema:'ligue',t:'¿Segunda cita?',x:'Alguien describe un desastre de cita inventado. Contestad a la vez: ¿habría segunda? Cinco rondas.'},
+{id:'d36',k:'duelo',l:1,p:1,tipo:'conversación',t:'Ídolos inconfesables',x:'Confesad qué famoso os volvía locos con quince años. Prohibido decir «eran otros tiempos».'},
+/* picante · l:2, a partir del 45 */
+{id:'d37',k:'duelo',l:2,p:1,tipo:'deducción',tema:'ligue',t:'Tres historias',x:'Contad cada uno tres historias amorosas de una frase. Una es mentira. Cazadla.'},
+{id:'d38',k:'duelo',l:2,p:1,tipo:'equipo',t:'Ruptura absurda',x:'Representad una ruptura entre una persona y su manta. Tiene que haber reproches y un final abierto.'},
+{id:'d39',k:'duelo',l:2,p:1,tipo:'conversación',tema:'ligue',t:'Autobiografía',x:'Poned título al libro de vuestra vida amorosa. Después, que cada uno explique solo el primer capítulo.'},
+{id:'d40',k:'duelo',l:2,p:1,tipo:'votación',tema:'mentira',t:'Trato o huida',x:'Ronca. Colecciona muñecos. Pone los pies en la mesa. ¿Trato o huida? Contestad a la vez e inventad más.'},
+/* MUY PICANTE: solo para quien lo elija · l:3, nunca sola */
+{id:'d41',k:'duelo',l:3,p:2,tipo:'conversación',tema:'ligue',t:'Secreto por secreto',x:'Cambiad una confesión picante por otra. Cada uno decide cuánto cuenta. Lo del sótano se queda en el sótano.'},
+{id:'d42',k:'duelo',l:3,p:2,tipo:'deducción',tema:'ligue',t:'Tu tipo',x:'Tres preguntas de sí o no para adivinar qué le atrae a la otra persona. Las respuestas, con humor.'},
+{id:'d43',k:'duelo',l:3,p:2,tipo:'votación',tema:'ligue',t:'Rápidas y sin pensar',x:'¿Besos o caricias? ¿Hablar o callar? ¿Quedarse a dormir o huir? Contestad a la vez. Paso libre en todas.'},
+{id:'d44',k:'duelo',l:3,p:2,tipo:'equipo',tema:'comida',t:'Croqueta apasionada',x:'Describid una croqueta por turnos, como si fuera una noche inolvidable. Quien se ría, empieza de nuevo.'},
+{id:'d45',k:'duelo',l:3,p:2,tipo:'conversación',tema:'ligue',t:'La puntuación',x:'Ponedle nota a vuestro peor ligue, del 1 al 10 y sin nombres. Una virtud, un defecto y un titular.'},
+{id:'d46',k:'duelo',l:3,p:2,tipo:'conversación',t:'En mal momento',x:'Contad la interrupción más inoportuna que habéis vivido o que os han contado. Nadie tiene por qué aclarar cuál es.'},
+/* gracioso · l:1, a partir del minuto 20 */
+{id:'e1',k:'equipo',l:1,p:0,tipo:'equipo',tema:'inventar',app:true,t:'El grito del equipo',x:'Inventad un lema corto para vuestro color. Probadlo juntos, al volumen que queráis.'},
+{id:'e2',k:'equipo',l:1,p:0,tipo:'equipo',tema:'buscar',app:true,t:'Caza de objetos',x:'Encontrad entre todos algo redondo, algo que brille, algo con letras y algo de vuestro color.'},
+{id:'e3',k:'equipo',l:1,p:0,tipo:'equipo',tema:'comida',app:true,t:'El abecedario',x:'Nombrad entre todos una comida con cada letra, de la A a la M. Sin móviles.'},
+{id:'e4',k:'equipo',l:1,p:0,tipo:'equipo',app:true,t:'La torre',x:'Construid la torre más alta que podáis con cosas que no se rompan. Tiene que aguantar diez segundos.'},
+{id:'e5',k:'equipo',l:1,p:0,tipo:'equipo',app:true,t:'El récord',x:'Sumad entre todos los trabajos, mudanzas y planes de gimnasio que habéis abandonado. ¿Pasáis de veinte?'},
+{id:'e10',k:'equipo',l:1,p:0,tipo:'equipo',tema:'nombre',app:true,t:'Todos los nombres',x:'Decid cada uno vuestro nombre dos veces. Luego repetid juntos la lista entera, cada vez más rápido.'},
+{id:'e11',k:'equipo',l:1,p:0,tipo:'equipo',app:true,t:'El fichaje',x:'Buscad a alguien más de vuestro color, presentaos y averiguad qué talento inútil aporta al equipo.'},
+{id:'e12',k:'equipo',l:1,p:0,tipo:'equipo',tema:'buscar',app:true,t:'Diez de diez',x:'Encontrad diez cosas que empiecen por la primera letra de vuestro color. En un minuto y en voz alta.'},
+{id:'e13',k:'equipo',l:1,p:0,tipo:'equipo',tema:'animal',app:true,t:'La mascota',x:'Elegid un animal para vuestro equipo, ponedle nombre y un vicio inconfesable.'},
+{id:'e14',k:'equipo',l:1,p:0,tipo:'votación',app:true,t:'Unanimidad',x:'¿Dulce o salado? ¿Siesta o fiesta? ¿Perdonar o apuntarlo? Votad a la vez hasta que salgan tres unanimidades.'},
+{id:'e15',k:'equipo',l:1,p:0,tipo:'deducción',tema:'mente',app:true,t:'Mente de equipo',x:'Alguien dice una categoría. A la de tres, decid todos un ejemplo. ¿Cuántos coincidís? Haced cinco rondas.'},
+{id:'e16',k:'equipo',l:1,p:0,tipo:'reto',tema:'gesto',app:true,t:'El saludo oficial',x:'Inventad un gesto de equipo. Hacédselo de lejos a alguien de vuestro color y conseguid que os lo devuelva.'},
+{id:'e17',k:'equipo',l:1,p:0,tipo:'conversación',app:true,t:'Superpoderes reales',x:'Decid cada uno vuestro talento más inútil. ¿Qué crimen perfecto podríais cometer juntos?'},
+{id:'e18',k:'equipo',l:1,p:0,tipo:'equipo',tema:'mentira',app:true,t:'Embajadores',x:'Buscad a alguien del otro color y sacadle tres secretos de su equipo. Los inventados valen.'},
+/* gracioso · l:2, a partir del 45 */
+{id:'e6',k:'equipo',l:2,p:0,tipo:'reto',tema:'cuerpo',app:true,t:'Letra humana',x:'Formad entre todos la primera letra de vuestro color. Que se lea desde lejos.'},
+{id:'e7',k:'equipo',l:2,p:0,tipo:'reto',tema:'cuerpo',app:true,t:'La máquina',x:'Convertíos en una máquina: cada uno hace una pieza con su movimiento y su sonido, todos a la vez.'},
+{id:'e8',k:'equipo',l:2,p:0,tipo:'reto',app:true,t:'La ola',x:'Haced la ola tres veces seguidas y conseguid que alguien de fuera se sume.'},
+{id:'e9',k:'equipo',l:2,p:0,tipo:'deducción',tema:'cumple',app:true,t:'Silencio total',x:'Sin hablar, ordenaos por mes de cumpleaños y luego por la inicial del nombre. Al acabar, comprobadlo.'},
+{id:'e19',k:'equipo',l:2,p:0,tipo:'equipo',tema:'musica',app:true,t:'El himno',x:'Coged una melodía que os sepáis y cambiadle una frase para que hable de vuestro color. Todos a la vez.'},
+{id:'e20',k:'equipo',l:2,p:0,tipo:'reto',tema:'cuerpo',app:true,t:'Estatuas',x:'Formad un monumento a vuestro equipo y aguantad diez segundos. Ponedle un título muy solemne.'},
+{id:'e21',k:'equipo',l:2,p:0,tipo:'equipo',tema:'equipo',app:true,t:'Tratado de paz',x:'Buscad a alguien del otro color y acordad una norma absurda que cumpláis todos el resto de la noche.'},
+{id:'e22',k:'equipo',l:2,p:0,tipo:'deducción',tema:'inventar',app:true,t:'El código secreto',x:'Inventad una palabra clave y su respuesta. Probadla cada vez que os crucéis.'},
+{id:'e23',k:'equipo',l:2,p:0,tipo:'reto',tema:'cuerpo',app:true,t:'La entrada triunfal',x:'Preparad una entrada de equipo como en una final: paso, gesto y sonido. Hacedla todos juntos.'},
+/* picante · l:1, a partir del minuto 20 */
+{id:'e24',k:'equipo',l:1,p:1,tipo:'equipo',tema:'ligue',app:true,t:'Agencia de citas',x:'Inventad el eslogan de vuestro equipo para ligar. Que dé un poco de vergüenza y mucho orgullo.'},
+{id:'e25',k:'equipo',l:1,p:1,tipo:'votación',tema:'ligue',app:true,t:'Expertos en el amor',x:'A la de tres: ¿mensaje o llamada? ¿Flores o croquetas? ¿Cine o cena? Sacad la cita perfecta del equipo.'},
+/* picante · l:2, a partir del 45 */
+{id:'e26',k:'equipo',l:2,p:1,tipo:'equipo',tema:'musica',app:true,t:'La serenata',x:'Coged una canción conocida y cambiad una frase para declararos a un electrodoméstico. Todos a la vez.'},
+{id:'e27',k:'equipo',l:2,p:1,tipo:'deducción',tema:'ligue',app:true,t:'Archivo secreto',x:'Encontrad una metedura de pata amorosa que tengáis en común al menos dos. Sin nombres, con dignidad.'},
+/* MUY PICANTE: solo para quien lo elija · l:3, nunca sola */
+{id:'e28',k:'equipo',l:3,p:2,tipo:'equipo',tema:'ligue',app:true,t:'Tráiler prohibido',x:'Preparad entre todos el tráiler de la película romántica más hortera y descarada de la historia. Solo insinuad.'},
+{id:'e29',k:'equipo',l:3,p:2,tipo:'votación',tema:'ligue',app:true,t:'Encuesta de medianoche',x:'¿Beso largo o muchos cortos? ¿Mirada o risa? ¿Verano o invierno? Votad a la vez y sacad el perfil del equipo.'}
 ];
 /* GUSTOS del cuestionario. t: texto del botón · f: cómo suena en «A Jules le gusta …». Los id no se cambian: se guardan en el perfil */
 var GUSTOS=[
@@ -417,133 +476,193 @@ var GUSTOS=[
    g: solo si ESA persona marcó el gusto · h: lo que tienen que aceptar LOS DOS ('bailar' o 'retos'). Sin h, solo es charlar.
    Sin suponer el género de nadie. */
 var PERSONALES=[
-{id:'p_todos1',l:0,x:'Busca a {n} y averigua qué canción pondría ahora mismo.'},
-{id:'p_todos2',l:0,x:'Pregúntale a {n} qué es lo mejor que ha comido estos días.'},
-{id:'p_todos3',l:0,x:'Busca a {n} y descubrid una serie o película que os guste a los dos.'},
-{id:'p_todos4',l:0,x:'Pregúntale a {n} si es más de playa o de montaña, y dile qué eliges tú.'},
-{id:'p_todos5',l:0,x:'Busca a {n} y encontrad una comida que no os guste a ninguno de los dos.'},
-{id:'p_todos6',l:0,x:'Pregúntale a {n} cuál es su plan perfecto para un domingo.'},
-{id:'p_todos7',l:0,x:'Busca a {n} y descubrid tres cosas que tengáis en común. Las fáciles también valen.'},
-{id:'p_todos8',l:0,x:'Pregúntale a {n} qué sitio de la ciudad le recomendaría a alguien que viene por primera vez.'},
-{id:'p_todos9',l:0,x:'Busca a {n} y averigua si es más de dulce o de salado. Intenta acertarlo antes.'},
-{id:'p_todos10',l:0,x:'Pregúntale a {n} qué le hizo reír hace poco.'},
-{id:'p_todos11',l:0,x:'Busca a {n} y averigua si es más de madrugar o de trasnochar.'},
-{id:'p_todos12',l:0,x:'Pregúntale a {n} qué bar o cafetería recomienda y qué hay que pedir allí.'},
-{id:'p_todos13',l:0,x:'Busca a {n} y descubrid algo que hayáis hecho los dos esta semana.'},
-{id:'p_todos14',l:0,x:'Pregúntale a {n} cuál es la última cosa que le han recomendado y si acertaron.'},
-{id:'p_todos15',l:0,x:'Busca a {n} y votad a la vez, a la de tres: ¿tortilla con cebolla o sin cebolla?'},
-{id:'p_todos16',l:0,x:'Pregúntale a {n} qué estación del año prefiere y por qué.'},
-{id:'p_todos17',l:0,x:'Busca a {n} y encontrad una canción que os sepáis los dos.'},
-{id:'p_todos18',l:0,x:'Pregúntale a {n} qué dulce de Navidad salvaría si solo pudiera quedar uno.'},
-{id:'p_todos19',l:0,x:'Busca a {n} y averiguad quién de los dos ha madrugado más hoy.'},
-{id:'p_todos20',l:0,x:'Pregúntale a {n} qué le apetece hacer el año que viene.'},
-{id:'p_todos21',l:0,x:'Busca a {n} y recomendaos una cosa cada uno: algo que ver, escuchar o comer.'},
-{id:'p_todos22',l:0,x:'Pregúntale a {n} qué cosa pequeña le alegra el día.'},
-{id:'p_todos23',l:0,x:'Busca a {n} y encontrad un sitio al que os gustaría ir a los dos.'},
-{id:'p_todos24',l:0,x:'Pregúntale a {n} qué le pone a una pizza perfecta. ¿La compartirías?'},
-{id:'p_todos25',l:0,x:'Busca a {n} y averigua qué superpoder elegiría.'},
-{id:'p_todos26',l:0,x:'Pregúntale a {n} cómo ha venido hasta aquí y cuéntale cómo has venido tú.'},
-{id:'p_todos27',l:0,x:'Busca a {n} y elegid entre los dos la canción que mejor describe esta fiesta.'},
-{id:'p_todos28',l:0,x:'Pregúntale a {n} qué se le da bien, aunque sea una tontería. Dile tú otra cosa.'},
-{id:'p_todos29',l:1,x:'Averigua el plato favorito de {n} haciendo solo preguntas de sí o no.'},
-{id:'p_todos30',l:1,x:'Pídele a {n} que piense un animal y adivínalo con diez preguntas de sí o no.'},
-{id:'p_todos31',l:1,x:'Cuéntale a {n} dos cosas ciertas y una inventada sobre ti. ¿Pilla la inventada?'},
-{id:'p_todos32',l:1,x:'Pregúntale a {n} qué haría con un año entero libre.'},
-{id:'p_todos33',l:1,x:'Busca a {n} y discutid algo sin importancia, como si el cereal con leche es una sopa.'},
-{id:'p_todos34',l:1,x:'Pregúntale a {n} de qué tema podría hablar una hora. Escucha el primer minuto.'},
-{id:'p_todos35',l:1,x:'Busca a {n} y pensad juntos un negocio absurdo, con nombre y eslogan.'},
-{id:'p_todos36',l:1,x:'Pregúntale a {n} cuál es la compra más absurda que ha hecho y cuéntale la tuya.'},
-{id:'p_todos37',l:1,x:'Busca a {n} y enseñaos algo pequeño: una palabra, un truco o un dato inútil.'},
-{id:'p_todos38',l:1,x:'Pregúntale a {n} qué invento le parece magia aunque se lo expliquen.'},
-{id:'p_todos39',l:1,x:'Busca a {n} y decid una palabra a la vez, a la de tres. Repetid hasta coincidir.'},
-{id:'p_todos40',l:1,x:'Pídele a {n} que te cuente fatal el argumento de una película. Adivina cuál es.'},
-{id:'p_todos41',l:1,x:'Busca a {n} y acordad qué tres objetos os llevaríais a una isla desierta.'},
-{id:'p_todos42',l:1,x:'Pregúntale a {n} qué norma pondría si mandara en el mundo un solo día.'},
-{id:'p_todos43',l:1,x:'Busca a {n} y presentaos a otra persona entre los dos.'},
-{id:'p_todos44',l:1,x:'Pregúntale a {n} qué quería ser de mayor. Dile qué querías ser tú.'},
-{id:'p_todos45',l:1,x:'Busca a {n} y encontrad algo en lo que no estéis de acuerdo. Defended lo contrario de lo que pensáis.'},
-{id:'p_todos46',l:2,x:'Busca a {n} e inventad cómo os conocisteis. Tiene que salir un país y un paraguas.'},
-{id:'p_todos47',l:2,x:'Pregúntale a {n} qué título tendría la película de su año.'},
-{id:'p_todos48',l:2,x:'Busca a {n} y contad una historia diciendo una palabra cada vez. Que acabe con un pato.'},
-{id:'p_todos49',l:2,x:'Pregúntale a {n} cuál ha sido su mejor momento de la noche y cuéntale el tuyo.'},
-{id:'p_todos50',l:2,x:'Busca a {n} y decid por turnos frases absurdas sin reíros. Si os reís, también vale.'},
-{id:'p_todos51',l:2,x:'Busca a {n} y comentad la fiesta como si fuera un partido, sin nombrar a nadie.'},
-{id:'p_todos52',l:2,x:'Dile a {n} algo que te haya gustado de charlar esta noche.'},
-{id:'p_todos53',l:2,x:'Busca a {n} y vended entre los dos un objeto cualquiera como si costara un millón.'},
-{id:'p_todos54',l:2,x:'Busca a {n} e inventad un club secreto: nombre y una norma absurda.'},
-{id:'p_todos55',l:2,x:'Pregúntale a {n} qué le diría a su yo de hace diez años. Una frase basta.'},
-{id:'p_musica1',l:0,g:'musica',x:'A {n} le gusta la música: pregúntale por el mejor concierto al que ha ido.'},
-{id:'p_musica2',l:0,g:'musica',x:'A {n} le gusta la música: pídele una canción para escuchar mañana.'},
-{id:'p_musica3',l:0,g:'musica',x:'A {n} le gusta la música: descubrid un grupo o artista que os guste a los dos.'},
-{id:'p_musica4',l:1,g:'musica',x:'A {n} le gusta la música: describe una canción con tres palabras, a ver si la adivina.'},
-{id:'p_musica5',l:2,g:'musica',x:'A {n} le gusta la música: elegid juntos las tres canciones que cerrarían esta fiesta.'},
-{id:'p_pelis1',l:0,g:'pelis',x:'A {n} le gustan las pelis y las series: pregúntale cuál vería otra vez desde cero.'},
-{id:'p_pelis2',l:0,g:'pelis',x:'A {n} le gustan las pelis y las series: pídele una recomendación para este fin de semana.'},
-{id:'p_pelis3',l:0,g:'pelis',x:'A {n} le gustan las pelis y las series: encontrad una que hayáis visto los dos.'},
-{id:'p_pelis4',l:1,g:'pelis',x:'A {n} le gustan las pelis y las series: cuéntale mal el argumento de una, a ver si la adivina.'},
-{id:'p_pelis5',l:2,g:'pelis',x:'A {n} le gustan las pelis y las series: cambiad juntos el final de una famosa.'},
-{id:'p_viajar1',l:0,g:'viajar',x:'A {n} le gusta viajar: pregúntale a qué sitio volvería mañana mismo.'},
-{id:'p_viajar2',l:0,g:'viajar',x:'A {n} le gusta viajar: pídele un consejo para tu próxima escapada.'},
-{id:'p_viajar3',l:0,g:'viajar',x:'A {n} le gusta viajar: encontrad un lugar en el que hayáis estado los dos.'},
-{id:'p_viajar4',l:1,g:'viajar',x:'A {n} le gusta viajar: pregúntale qué es lo más raro que ha comido fuera de casa.'},
-{id:'p_viajar5',l:2,g:'viajar',x:'A {n} le gusta viajar: planead en un minuto el viaje más absurdo posible.'},
-{id:'p_cocina1',l:0,g:'cocina',x:'A {n} le gusta cocinar: pregúntale qué plato le sale mejor.'},
-{id:'p_cocina2',l:0,g:'cocina',x:'A {n} le gusta cocinar: pídele un truco fácil para tu cocina.'},
-{id:'p_cocina3',l:0,g:'cocina',x:'A {n} le gusta cocinar: pregúntale qué haría para cenar con tres ingredientes.'},
-{id:'p_cocina4',l:1,g:'cocina',x:'A {n} le gusta cocinar: pregúntale por su mayor desastre en la cocina y cuéntale uno tuyo.'},
-{id:'p_cocina5',l:2,g:'cocina',x:'A {n} le gusta cocinar: inventad un plato con el nombre de esta fiesta.'},
-{id:'p_comer1',l:0,g:'comer',x:'A {n} le gusta salir a comer: pregúntale cuál es su sitio de confianza.'},
-{id:'p_comer2',l:0,g:'comer',x:'A {n} le gusta salir a comer: averigua qué tapa pide siempre.'},
-{id:'p_comer3',l:0,g:'comer',x:'A {n} le gusta salir a comer: encontrad un sitio que os guste a los dos.'},
-{id:'p_comer4',l:1,g:'comer',x:'A {n} le gusta salir a comer: acordad un menú perfecto con primero, segundo y postre.'},
-{id:'p_comer5',l:2,g:'comer',x:'A {n} le gusta salir a comer: haced la crítica más solemne del mundo a unas patatas fritas.'},
-{id:'p_mesa1',l:0,g:'mesa',x:'A {n} le gustan los juegos de mesa: pregúntale cuál recomienda para empezar.'},
-{id:'p_mesa2',l:0,g:'mesa',x:'A {n} le gustan los juegos de mesa: averigua a cuál no hay quien le gane.'},
-{id:'p_mesa3',l:0,g:'mesa',x:'A {n} le gustan los juegos de mesa: descubrid uno al que hayáis jugado los dos.'},
-{id:'p_mesa4',l:1,g:'mesa',x:'A {n} le gustan los juegos de mesa: jugad a piedra, papel o tijera al mejor de cinco.'},
-{id:'p_mesa5',l:2,g:'mesa',x:'A {n} le gustan los juegos de mesa: inventad uno que se juegue solo con zapatos.'},
-{id:'p_videojuegos1',l:0,g:'videojuegos',x:'A {n} le gustan los videojuegos: pregúntale a cuál ha dedicado más horas.'},
-{id:'p_videojuegos2',l:0,g:'videojuegos',x:'A {n} le gustan los videojuegos: pídele uno para alguien que no juega nunca.'},
-{id:'p_videojuegos3',l:0,g:'videojuegos',x:'A {n} le gustan los videojuegos: pregúntale cuál fue el primero que le enganchó.'},
-{id:'p_videojuegos4',l:1,g:'videojuegos',x:'A {n} le gustan los videojuegos: averigua con qué personaje se iría de fiesta.'},
-{id:'p_videojuegos5',l:2,g:'videojuegos',x:'A {n} le gustan los videojuegos: inventad cómo sería el videojuego de esta fiesta.'},
-{id:'p_deporte1',l:0,g:'deporte',x:'A {n} le gusta el deporte: pregúntale cuál practica o cuál prefiere ver.'},
-{id:'p_deporte2',l:0,g:'deporte',x:'A {n} le gusta el deporte: averigua cuál le gustaría probar.'},
-{id:'p_deporte3',l:0,g:'deporte',x:'A {n} le gusta el deporte: pregúntale por un partido o una carrera que recuerde bien.'},
-{id:'p_deporte4',l:1,g:'deporte',x:'A {n} le gusta el deporte: acordad qué cosa cotidiana debería ser olímpica.'},
-{id:'p_deporte5',l:2,g:'deporte',x:'A {n} le gusta el deporte: retransmitid durante medio minuto cómo alguien elige un canapé.'},
-{id:'p_animales1',l:0,g:'animales',x:'A {n} le gustan los animales: pregúntale cuál es su favorito y por qué.'},
-{id:'p_animales2',l:0,g:'animales',x:'A {n} le gustan los animales: averigua qué nombre le pondría a una tortuga.'},
-{id:'p_animales3',l:0,g:'animales',x:'A {n} le gustan los animales: contaos cada uno una anécdota con un animal.'},
-{id:'p_animales4',l:1,g:'animales',x:'A {n} le gustan los animales: acordad cuál sería el peor compañero de piso.'},
-{id:'p_animales5',l:2,g:'animales',x:'A {n} le gustan los animales: decidid qué animal sería cada uno en esta fiesta.'},
-{id:'p_leer1',l:0,g:'leer',x:'A {n} le gusta leer: pídele un libro que enganche desde la primera página.'},
-{id:'p_leer2',l:0,g:'leer',x:'A {n} le gusta leer: averigua dónde y cuándo lee más a gusto.'},
-{id:'p_leer3',l:0,g:'leer',x:'A {n} le gusta leer: pregúntale qué historia le habría gustado escribir.'},
-{id:'p_leer4',l:1,g:'leer',x:'A {n} le gusta leer: pregúntale a qué personaje invitaría a esta fiesta.'},
-{id:'p_leer5',l:2,g:'leer',x:'A {n} le gusta leer: inventad la primera frase de una novela que empiece en un sótano.'},
-{id:'p_naturaleza1',l:0,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: pregúntale por un sitio que merezca la pena.'},
-{id:'p_naturaleza2',l:0,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: averigua qué no falta nunca en su mochila.'},
-{id:'p_naturaleza3',l:0,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: encontrad un lugar que conozcáis los dos.'},
-{id:'p_naturaleza4',l:1,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: planead una excursión barata que os apetezca a los dos.'},
-{id:'p_naturaleza5',l:2,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: inventad un consejo de supervivencia inútil para este sótano.'},
-{id:'p_crear1',l:0,g:'crear',x:'A {n} le gusta crear cosas: pregúntale qué es lo último que ha hecho.'},
-{id:'p_crear2',l:0,g:'crear',x:'A {n} le gusta crear cosas: averigua cómo empezó.'},
-{id:'p_crear3',l:0,g:'crear',x:'A {n} le gusta crear cosas: pregúntale qué le gustaría aprender a hacer.'},
-{id:'p_crear4',l:1,g:'crear',x:'A {n} le gusta crear cosas: imaginad juntos el cartel de esta fiesta.'},
-{id:'p_crear5',l:2,g:'crear',x:'A {n} le gusta crear cosas: inventad una obra de arte con lo que tengáis delante y ponedle título.'},
-{id:'p_bailar1',l:0,h:'bailar',x:'Busca a {n} y averiguad con qué canción salís a bailar siempre. Un paso cada uno basta.'},
-{id:'p_bailar2',l:1,h:'bailar',x:'Busca a {n} y enseñaos un paso de baile sencillo.'},
-{id:'p_bailar3',l:1,h:'bailar',x:'Busca a {n} y bailad juntos medio estribillo, cada uno a su manera.'},
-{id:'p_bailar4',l:2,h:'bailar',x:'Busca a {n} e inventad un baile de cuatro pasos. Repetidlo dos veces.'},
-{id:'p_bailar5',l:2,h:'bailar',x:'Busca a {n} y bailad diez segundos a cámara lenta, suene lo que suene.'},
-{id:'p_retos1',l:0,h:'retos',x:'Busca a {n} e inventad un saludo a distancia para el resto de la noche.'},
-{id:'p_retos2',l:1,h:'retos',x:'Busca a {n} y haced de espejo: tú te mueves despacio y la otra persona te copia. Luego cambiad.'},
-{id:'p_retos3',l:1,h:'retos',x:'Busca a {n} y seguid un ritmo con palmas. Complicadlo hasta fallar.'},
-{id:'p_retos4',l:1,h:'retos',x:'Busca a {n} y dad una palmada a la vez sin avisar. Tres seguidas y sois leyenda.'},
-{id:'p_retos5',l:2,h:'retos',x:'Busca a {n} y haced de estatua diez segundos. Ponedle un título muy solemne.'},
-{id:'p_retos6',l:2,h:'retos',x:'Busca a {n} y cruzad juntos la meta de una carrera a cámara lenta.'},
-{id:'p_retos7',l:2,h:'retos',x:'Busca a {n} y representad una profesión sin hablar, hasta que alguien la adivine.'}
+/* gracioso · l:0, llegada y primeros 20 min */
+{id:'p_todos1',l:0,p:0,x:'Busca a {n} y averigua qué canción le avergüenza saberse entera.'},
+{id:'p_todos2',l:0,p:0,x:'Pregúntale a {n} qué excusa usa siempre para irse pronto de los sitios.'},
+{id:'p_todos3',l:0,p:0,x:'Busca a {n} y confesad cada uno qué serie mala os tiene enganchados.'},
+{id:'p_todos4',l:0,p:0,x:'Pregúntale a {n} cuántas alarmas pone por la mañana y cuántas ignora.'},
+{id:'p_todos5',l:0,p:0,x:'Busca a {n} y encontrad una comida que odiéis los dos. Une muchísimo.'},
+{id:'p_todos6',l:0,p:0,x:'Pregúntale a {n} cuál es su placer culpable. Si dice que no tiene, miente.'},
+{id:'p_todos7',l:0,p:0,x:'Busca a {n} y descubrid una manía absurda que tengáis los dos.'},
+{id:'p_todos8',l:0,p:0,x:'Pregúntale a {n} qué se le da fatal aunque lo intente con ganas.'},
+{id:'p_todos9',l:0,p:0,x:'Busca a {n} y averigua si es más de liarla o de mirar cómo la lían.'},
+{id:'p_todos10',l:0,p:0,x:'Pregúntale a {n} qué le hizo reír cuando no debía.'},
+{id:'p_todos11',l:0,p:0,x:'Busca a {n} y averigua si cuando dice «estoy llegando» ha salido ya de casa.'},
+{id:'p_todos12',l:0,p:0,x:'Pregúntale a {n} por la peor compra que ha hecho de madrugada.'},
+{id:'p_todos13',l:0,p:0,x:'Busca a {n} y confesad los dos la última vez que cancelasteis un plan por el sofá.'},
+{id:'p_todos14',l:0,p:0,x:'Pregúntale a {n} cuál es la mentira piadosa que más repite.'},
+{id:'p_todos15',l:0,p:0,x:'Busca a {n} y votad a la vez: ¿tortilla con cebolla o sin? Si no coincidís, negociad.'},
+{id:'p_todos16',l:0,p:0,x:'Pregúntale a {n} qué quería ser de mayor y en qué momento se torció todo.'},
+{id:'p_todos17',l:0,p:0,x:'Busca a {n} y cantad bajito medio estribillo de algo muy hortera.'},
+{id:'p_todos18',l:0,p:0,x:'Pregúntale a {n} qué canción prohibiría en todas las fiestas.'},
+{id:'p_todos19',l:0,p:0,x:'Busca a {n} y decidid cuál de los dos sobreviviría menos en una isla.'},
+{id:'p_todos20',l:0,p:0,x:'Pregúntale a {n} qué haría con un millón de euros que hubiera que gastar esta noche.'},
+{id:'p_todos21',l:0,p:0,x:'Busca a {n} y presentaos otra vez, pero con una profesión inventada.'},
+{id:'p_todos22',l:0,p:0,x:'Pregúntale a {n} si alguna vez ha saludado a quien no le saludaba. Que lo reviva.'},
+{id:'p_todos23',l:0,p:0,x:'Busca a {n} y encontrad algo que os dé vergüenza ajena a los dos.'},
+{id:'p_todos24',l:0,p:0,x:'Pregúntale a {n} qué le pone a la pizza. Si es piña, mantén la calma.'},
+{id:'p_todos25',l:0,p:0,x:'Busca a {n} y averigua para qué usaría la invisibilidad durante diez minutos.'},
+{id:'p_todos26',l:0,p:0,x:'Pregúntale a {n} qué clase de persona es en un grupo de WhatsApp.'},
+{id:'p_todos27',l:0,p:0,x:'Busca a {n} y elegid la canción que sonaría si esta fiesta fuera una película mala.'},
+{id:'p_todos28',l:0,p:0,x:'Pregúntale a {n} cuál es su talento más inútil. Contesta con el tuyo.'},
+{id:'p_todos29',l:0,p:0,x:'Busca a {n} e intenta adivinar su signo del zodiaco con una seguridad insultante.'},
+{id:'p_todos30',l:0,p:0,x:'Pregúntale a {n} cuál ha sido su peor corte de pelo.'},
+{id:'p_musica1',l:0,p:0,g:'musica',x:'A {n} le gusta la música: pregúntale qué canción negaría tener en su lista.'},
+{id:'p_musica2',l:0,p:0,g:'musica',x:'A {n} le gusta la música: averigua a qué concierto iría gratis y a cuál ni pagándole.'},
+{id:'p_musica3',l:0,p:0,g:'musica',x:'A {n} le gusta la música: confesad cada uno el primer artista que os volvió locos.'},
+{id:'p_pelis1',l:0,p:0,g:'pelis',x:'A {n} le gustan las pelis y las series: averigua cuál finge haber visto.'},
+{id:'p_pelis2',l:0,p:0,g:'pelis',x:'A {n} le gustan las pelis y las series: pregúntale con cuál lloró y no lo contó.'},
+{id:'p_pelis3',l:0,p:0,g:'pelis',x:'A {n} le gustan las pelis y las series: encontrad una mala que defendáis los dos.'},
+{id:'p_viajar1',l:0,p:0,g:'viajar',x:'A {n} le gusta viajar: pregúntale por el viaje en el que salió todo mal.'},
+{id:'p_viajar2',l:0,p:0,g:'viajar',x:'A {n} le gusta viajar: averigua qué mete en la maleta y nunca usa.'},
+{id:'p_viajar3',l:0,p:0,g:'viajar',x:'A {n} le gusta viajar: pregúntale en qué idioma ha hecho más el ridículo.'},
+{id:'p_cocina1',l:0,p:0,g:'cocina',x:'A {n} le gusta cocinar: pregúntale qué plato ha arruinado con más dignidad.'},
+{id:'p_cocina2',l:0,p:0,g:'cocina',x:'A {n} le gusta cocinar: averigua qué hace en la cocina que horrorizaría a una abuela.'},
+{id:'p_cocina3',l:0,p:0,g:'cocina',x:'A {n} le gusta cocinar: pregúntale con qué plato conquistaría a un jurado.'},
+{id:'p_comer1',l:0,p:0,g:'comer',x:'A {n} le gusta salir a comer: pregúntale si comparte el postre o si hay que preocuparse.'},
+{id:'p_comer2',l:0,p:0,g:'comer',x:'A {n} le gusta salir a comer: averigua qué hace cuando queda la última croqueta.'},
+{id:'p_comer3',l:0,p:0,g:'comer',x:'A {n} le gusta salir a comer: pregúntale por la peor cena que ha pagado.'},
+{id:'p_mesa1',l:0,p:0,g:'mesa',x:'A {n} le gustan los juegos de mesa: averigua si hace trampas. Lo negará.'},
+{id:'p_mesa2',l:0,p:0,g:'mesa',x:'A {n} le gustan los juegos de mesa: pregúntale por la partida que acabó peor.'},
+{id:'p_mesa3',l:0,p:0,g:'mesa',x:'A {n} le gustan los juegos de mesa: averigua cómo de mal lleva perder, del 1 al 10.'},
+{id:'p_videojuegos1',l:0,p:0,g:'videojuegos',x:'A {n} le gustan los videojuegos: pregúntale cuántas horas confesaría y cuántas son de verdad.'},
+{id:'p_videojuegos2',l:0,p:0,g:'videojuegos',x:'A {n} le gustan los videojuegos: averigua con cuál ha gritado más a la pantalla.'},
+{id:'p_videojuegos3',l:0,p:0,g:'videojuegos',x:'A {n} le gustan los videojuegos: pregúntale qué excusa pone cuando pierde.'},
+{id:'p_deporte1',l:0,p:0,g:'deporte',x:'A {n} le gusta el deporte: averigua cuál ha abandonado más deprisa.'},
+{id:'p_deporte2',l:0,p:0,g:'deporte',x:'A {n} le gusta el deporte: pregúntale por su lesión más ridícula.'},
+{id:'p_deporte3',l:0,p:0,g:'deporte',x:'A {n} le gusta el deporte: averigua si es más de sudar o de opinar desde el sofá.'},
+{id:'p_animales1',l:0,p:0,g:'animales',x:'A {n} le gustan los animales: pregúntale a cuál tiene manía sin motivo.'},
+{id:'p_animales2',l:0,p:0,g:'animales',x:'A {n} le gustan los animales: averigua si les pone voces cuando nadie mira.'},
+{id:'p_animales3',l:0,p:0,g:'animales',x:'A {n} le gustan los animales: pregúntale qué animal le ha hecho pasar más vergüenza.'},
+{id:'p_leer1',l:0,p:0,g:'leer',x:'A {n} le gusta leer: averigua qué libro dice que ha leído y no pasó de la página diez.'},
+{id:'p_leer2',l:0,p:0,g:'leer',x:'A {n} le gusta leer: pregúntale qué libro tiraría por la ventana.'},
+{id:'p_leer3',l:0,p:0,g:'leer',x:'A {n} le gusta leer: averigua si dobla las esquinas de las páginas. Júzgalo.'},
+{id:'p_naturaleza1',l:0,p:0,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: pregúntale por la excursión que casi acaba mal.'},
+{id:'p_naturaleza2',l:0,p:0,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: averigua si es de tortilla o de barrita energética.'},
+{id:'p_naturaleza3',l:0,p:0,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: pregúntale qué bicho puede con su dignidad.'},
+{id:'p_crear1',l:0,p:0,g:'crear',x:'A {n} le gusta crear cosas: pregúntale por su obra más fea.'},
+{id:'p_crear2',l:0,p:0,g:'crear',x:'A {n} le gusta crear cosas: averigua cuántos proyectos tiene empezados y sin acabar.'},
+{id:'p_crear3',l:0,p:0,g:'crear',x:'A {n} le gusta crear cosas: pregúntale qué regalo hecho a mano acabó en un cajón.'},
+{id:'p_bailar1',l:0,p:0,h:'bailar',x:'Busca a {n} y enseñaos vuestro paso de baile de emergencia.'},
+{id:'p_retos1',l:0,p:0,h:'retos',x:'Busca a {n} e inventad un saludo de lejos que os dé un poco de vergüenza.'},
+/* gracioso · l:1, a partir del minuto 20 */
+{id:'p_todos31',l:1,p:0,x:'Averigua si {n} ronca sin decir la palabra «roncar».'},
+{id:'p_todos32',l:1,p:0,x:'Cuéntale a {n} dos ridículos reales y uno inventado. ¿Pilla el falso?'},
+{id:'p_todos33',l:1,p:0,x:'Pregúntale a {n} por el mensaje que mandó a la persona equivocada.'},
+{id:'p_todos34',l:1,p:0,x:'Busca a {n} y planead un atraco absurdo: botín, disfraces y huida.'},
+{id:'p_todos35',l:1,p:0,x:'Pregúntale a {n} de qué tema da la chapa sin que nadie se lo pida. Aguanta un minuto.'},
+{id:'p_todos36',l:1,p:0,x:'Busca a {n} y decid una palabra a la vez, a la de tres. Repetid hasta coincidir.'},
+{id:'p_todos37',l:1,p:0,x:'Pídele a {n} que te cuente fatal una película. Adivina cuál es.'},
+{id:'p_todos38',l:1,p:0,x:'Pregúntale a {n} por la vez que estuvo más cerca de liarla de verdad.'},
+{id:'p_todos39',l:1,p:0,x:'Busca a {n} y montad el negocio más inútil del mundo, con nombre y eslogan.'},
+{id:'p_todos40',l:1,p:0,x:'Pregúntale a {n} qué ley absurda aprobaría si mandara un solo día.'},
+{id:'p_todos41',l:1,p:0,x:'Busca a {n} y defended cada uno algo indefendible, como la pasta con kétchup.'},
+{id:'p_todos42',l:1,p:0,x:'Cuéntale a {n} tu mayor ridículo en público y pregúntale por el suyo.'},
+{id:'p_musica4',l:1,p:0,g:'musica',x:'A {n} le gusta la música: describe una canción con tres palabras, a ver si la adivina.'},
+{id:'p_pelis4',l:1,p:0,g:'pelis',x:'A {n} le gustan las pelis y las series: cuéntale fatal una, a ver si la adivina.'},
+{id:'p_viajar4',l:1,p:0,g:'viajar',x:'A {n} le gusta viajar: pregúntale qué es lo más raro que ha comido fuera de casa.'},
+{id:'p_cocina4',l:1,p:0,g:'cocina',x:'A {n} le gusta cocinar: pregúntale si alguna vez coló comida comprada como propia.'},
+{id:'p_comer4',l:1,p:0,g:'comer',x:'A {n} le gusta salir a comer: decidid cómo se divide la cuenta cuando alguien pide langosta.'},
+{id:'p_mesa4',l:1,p:0,g:'mesa',x:'A {n} le gustan los juegos de mesa: jugaos el honor a piedra, papel o tijera. Al mejor de cinco.'},
+{id:'p_videojuegos4',l:1,p:0,g:'videojuegos',x:'A {n} le gustan los videojuegos: averigua con qué personaje se iría de fiesta y con cuál jamás.'},
+{id:'p_deporte4',l:1,p:0,g:'deporte',x:'A {n} le gusta el deporte: decidid qué cosa cotidiana ganaríais en unas olimpiadas.'},
+{id:'p_animales4',l:1,p:0,g:'animales',x:'A {n} le gustan los animales: decidid cuál sería el peor compañero de piso.'},
+{id:'p_leer4',l:1,p:0,g:'leer',x:'A {n} le gusta leer: pregúntale con qué personaje se iría de fiesta y a cuál dejaría en la puerta.'},
+{id:'p_naturaleza4',l:1,p:0,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: decidid quién de los dos se perdería antes.'},
+{id:'p_crear4',l:1,p:0,g:'crear',x:'A {n} le gusta crear cosas: imaginad el cartel de esta fiesta si la prohibieran.'},
+{id:'p_bailar2',l:1,p:0,h:'bailar',x:'Busca a {n} y bailad medio estribillo como lo haría un padre en una boda.'},
+{id:'p_bailar3',l:1,p:0,h:'bailar',x:'Busca a {n} y bailad diez segundos a cámara lenta, suene lo que suene.'},
+{id:'p_retos2',l:1,p:0,h:'retos',x:'Busca a {n} y haced de espejo: tú te mueves despacio y la otra persona te copia. Luego cambiad.'},
+{id:'p_retos3',l:1,p:0,h:'retos',x:'Busca a {n} y dad una palmada a la vez sin avisar. Tres seguidas y sois leyenda.'},
+/* gracioso · l:2, a partir del 45 */
+{id:'p_todos43',l:2,p:0,x:'Busca a {n} e inventad cómo os conocisteis. Tiene que salir un país y un burro.'},
+{id:'p_todos44',l:2,p:0,x:'Busca a {n} y decid por turnos frases absurdas muy en serio. Pierde quien se ría.'},
+{id:'p_todos45',l:2,p:0,x:'Pregúntale a {n} qué título tendría la película de su año y quién haría de malo.'},
+{id:'p_todos46',l:2,p:0,x:'Busca a {n} y vended entre los dos un objeto cualquiera como si costara un millón.'},
+{id:'p_todos47',l:2,p:0,x:'Busca a {n} y narrad vuestra propia charla como un documental de animales.'},
+{id:'p_todos48',l:2,p:0,x:'Busca a {n} e inventad un club secreto con una norma vergonzosa.'},
+{id:'p_todos49',l:2,p:0,x:'Busca a {n} y representad una discusión de pareja por un yogur caducado.'},
+{id:'p_todos50',l:2,p:0,x:'Dile a {n} algo que te haya hecho gracia de vuestra charla. Con todos los honores.'},
+{id:'p_musica5',l:2,p:0,g:'musica',x:'A {n} le gusta la música: traducid al español muy serio una letra absurda.'},
+{id:'p_pelis5',l:2,p:0,g:'pelis',x:'A {n} le gustan las pelis y las series: cambiad el final de una famosa. Tiene que salir una cabra.'},
+{id:'p_viajar5',l:2,p:0,g:'viajar',x:'A {n} le gusta viajar: planead la escapada más absurda posible con veinte euros.'},
+{id:'p_cocina5',l:2,p:0,g:'cocina',x:'A {n} le gusta cocinar: inventad el plato más pretencioso del mundo, con espuma incluida.'},
+{id:'p_comer5',l:2,p:0,g:'comer',x:'A {n} le gusta salir a comer: haced una crítica pedantísima de unas patatas fritas.'},
+{id:'p_mesa5',l:2,p:0,g:'mesa',x:'A {n} le gustan los juegos de mesa: inventad uno con tres normas injustas.'},
+{id:'p_videojuegos5',l:2,p:0,g:'videojuegos',x:'A {n} le gustan los videojuegos: inventad el videojuego de esta fiesta y su jefe final.'},
+{id:'p_deporte5',l:2,p:0,g:'deporte',x:'A {n} le gusta el deporte: retransmitid una siesta como si fuera una final.'},
+{id:'p_animales5',l:2,p:0,g:'animales',x:'A {n} le gustan los animales: decidid qué animal es cada uno después de medianoche.'},
+{id:'p_leer5',l:2,p:0,g:'leer',x:'A {n} le gusta leer: inventad la primera frase de una novela romántica malísima.'},
+{id:'p_naturaleza5',l:2,p:0,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: redactad una guía de supervivencia para este sótano.'},
+{id:'p_crear5',l:2,p:0,g:'crear',x:'A {n} le gusta crear cosas: convertid lo que tengáis delante en arte moderno, con precio y todo.'},
+{id:'p_bailar4',l:2,p:0,h:'bailar',x:'Busca a {n} e inventad un baile de cuatro pasos con nombre ridículo.'},
+{id:'p_retos4',l:2,p:0,h:'retos',x:'Busca a {n} y haced de estatua diez segundos. Título de la obra: «El lunes».'},
+{id:'p_retos5',l:2,p:0,h:'retos',x:'Busca a {n} y representad una profesión sin hablar, hasta que alguien la adivine.'},
+/* picante · l:1, a partir del minuto 20 */
+{id:'p_todos51',l:1,p:1,x:'Pregúntale a {n} por su cita más desastrosa, sin nombres. Tú cuentas la tuya.'},
+{id:'p_todos52',l:1,p:1,x:'Pregúntale a {n} cuál es la peor frase para ligar que ha oído, o que ha dicho.'},
+{id:'p_todos53',l:1,p:1,x:'Averigua si {n} es de dar el primer paso o de esperar señales hasta jubilarse.'},
+{id:'p_todos54',l:1,p:1,x:'Pregúntale a {n} qué famoso le gustaba de adolescente y ahora no confesaría.'},
+{id:'p_todos55',l:1,p:1,x:'Pregúntale a {n} qué tontería le quita las ganas en una primera cita.'},
+{id:'p_todos56',l:1,p:1,x:'Busca a {n} y jugad a yo nunca con tres rondas de mensajes, citas y meteduras de pata.'},
+{id:'p_todos57',l:1,p:1,x:'Pregúntale a {n} qué detalle sin importancia le parece irresistible en alguien.'},
+{id:'p_todos58',l:1,p:1,x:'Busca a {n} y confesad el peor mensaje que habéis mandado de madrugada. Resumid.'},
+{id:'p_todos59',l:1,p:1,x:'Pregúntale a {n} si ha huido alguna vez de una cita y con qué excusa.'},
+{id:'p_todos60',l:1,p:1,x:'Busca a {n} y escribid el peor perfil de ligar del mundo. Tiene que salir un pez.'},
+{id:'p_todos61',l:1,p:1,x:'Pregúntale a {n} cuánto tarda en contestar un mensaje cuando alguien le gusta. Y cuánto disimula.'},
+{id:'p_todos62',l:1,p:1,x:'Busca a {n} y decidid qué es peor: un beso con ajo o un audio de cinco minutos.'},
+{id:'p_musica6',l:1,p:1,g:'musica',x:'A {n} le gusta la música: pregúntale qué canción pondría en una cita y cuál la arruinaría.'},
+{id:'p_pelis6',l:1,p:1,g:'pelis',x:'A {n} le gustan las pelis y las series: averigua qué personaje le parecía irresistible.'},
+{id:'p_viajar6',l:1,p:1,g:'viajar',x:'A {n} le gusta viajar: pregúntale por un flechazo, propio o ajeno, lejos de casa.'},
+{id:'p_cocina6',l:1,p:1,g:'cocina',x:'A {n} le gusta cocinar: pregúntale qué prepararía para impresionar en una cita, y qué jamás.'},
+{id:'p_comer6',l:1,p:1,g:'comer',x:'A {n} le gusta salir a comer: acordad qué no se pide nunca en una primera cita.'},
+{id:'p_mesa6',l:1,p:1,g:'mesa',x:'A {n} le gustan los juegos de mesa: pregúntale si dejaría ganar a alguien que le gustara.'},
+{id:'p_videojuegos6',l:1,p:1,g:'videojuegos',x:'A {n} le gustan los videojuegos: pregúntale si pausaría la partida por una cita. Que sea sincero el silencio.'},
+{id:'p_deporte6',l:1,p:1,g:'deporte',x:'A {n} le gusta el deporte: pregúntale qué deporte fingió que le gustaba para impresionar.'},
+{id:'p_animales6',l:1,p:1,g:'animales',x:'A {n} le gustan los animales: averigua si plantaría a alguien que no gustara a su mascota.'},
+{id:'p_leer6',l:1,p:1,g:'leer',x:'A {n} le gusta leer: pregúntale qué personaje de novela le robó el corazón.'},
+{id:'p_naturaleza6',l:1,p:1,g:'naturaleza',x:'A {n} le gusta ir al monte y a la playa: pregúntale cuál es peor sitio para una primera cita.'},
+{id:'p_crear6',l:1,p:1,g:'crear',x:'A {n} le gusta crear cosas: pregúntale qué hizo una vez para impresionar a alguien.'},
+/* picante · l:2, a partir del 45 */
+{id:'p_retos6',l:2,p:1,h:'retos',x:'Busca a {n} y representad la peor primera cita del mundo en treinta segundos.'},
+{id:'p_todos63',l:2,p:1,x:'Pregúntale a {n} qué ha hecho por amor que hoy daría para un documental.'},
+{id:'p_todos64',l:2,p:1,x:'Pregúntale a {n} cuál es su bandera roja. La suya, no la de los demás.'},
+{id:'p_todos65',l:2,p:1,x:'Busca a {n} y contad tres historias de citas, una falsa. Que la otra persona la descubra.'},
+{id:'p_todos66',l:2,p:1,x:'Pregúntale a {n} si ha guardado algún contacto con nombre falso. ¿Cuál era?'},
+{id:'p_todos67',l:2,p:1,x:'Busca a {n} y redactad las tres normas de oro de una primera cita.'},
+{id:'p_todos68',l:2,p:1,x:'Pregúntale a {n} por la vez que más le costó disimular que alguien le gustaba.'},
+{id:'p_todos69',l:2,p:1,x:'Busca a {n} y decid por turnos frases para ligar malísimas, como si se las dijerais a una farola.'},
+{id:'p_todos70',l:2,p:1,x:'Pregúntale a {n} qué canción pondría para crear ambiente. Tienes derecho a reírte.'},
+{id:'p_todos71',l:2,p:1,x:'Busca a {n} y votad a la vez: ¿se puede ser amigo de un ex? Después, defendeos.'},
+{id:'p_todos72',l:2,p:1,x:'Pregúntale a {n} si ha vuelto alguna vez con quien juró no volver. Sin nombres.'},
+{id:'p_todos73',l:2,p:1,x:'Pregúntale a {n} cuál ha sido su plan romántico más ruinoso.'},
+{id:'p_todos74',l:2,p:1,x:'Busca a {n} y leed una lista de la compra con voz seductora. La lechuga, con cuidado.'},
+/* MUY PICANTE: solo para quien lo elija · l:3, nunca sola */
+{id:'p_bailar5',l:3,p:2,h:'bailar',x:'Busca a {n} y marcaos un baile exageradamente sensual con una silla o una chaqueta. Sin tocaros.'},
+{id:'p_todos75',l:3,p:2,x:'Pregúntale a {n} por su beso más desastroso. Tú pones el tuyo encima de la mesa.'},
+{id:'p_todos76',l:3,p:2,x:'Pregúntale a {n} cuál es el sitio más raro en el que ha besado a alguien.'},
+{id:'p_todos77',l:3,p:2,x:'Pregúntale a {n} en qué se fija primero cuando alguien le gusta. La respuesta sincera.'},
+{id:'p_todos78',l:3,p:2,x:'Busca a {n} y jugad a yo nunca, versión noche larga: cuatro rondas, sin nombres.'},
+{id:'p_todos79',l:3,p:2,x:'Pregúntale a {n} si alguien le pilló alguna vez en mal momento. Con saber quién abrió la puerta, basta.'},
+{id:'p_todos80',l:3,p:2,x:'Busca a {n} y confesad vuestro rollo más inexplicable. Sin nombres y con humildad.'},
+{id:'p_todos81',l:3,p:2,x:'Pregúntale a {n} qué le parece más sexy: una voz, una risa, unas manos o que friegue los platos.'},
+{id:'p_todos82',l:3,p:2,x:'Busca a {n} y votad a la vez: ¿luz encendida, apagada o depende? Sin explicaciones.'},
+{id:'p_todos83',l:3,p:2,x:'Pregúntale a {n} qué es lo más atrevido que ha hecho para ligar.'},
+{id:'p_todos84',l:3,p:2,x:'Busca a {n} y contad dos aventuras picantes, una real y una inventada. A ver quién miente mejor.'},
+{id:'p_todos85',l:3,p:2,x:'Pregúntale a {n} qué mensaje subido de tono acabó en el chat equivocado, o casi.'},
+{id:'p_todos86',l:3,p:2,x:'Busca a {n} y puntuad del 1 al 10 vuestro peor ligue. Sin nombres, con argumentos.'},
+{id:'p_todos87',l:3,p:2,x:'Pregúntale a {n} si ha repetido con quien juró no repetir. Y si mereció la pena.'},
+{id:'p_todos88',l:3,p:2,x:'Pregúntale a {n} qué se perdona antes: besar mal o hablar mal. Pide pruebas, no demostraciones.'},
+{id:'p_todos89',l:3,p:2,x:'Busca a {n} y adivinad el tipo de cada uno con tres preguntas de sí o no.'},
+{id:'p_todos90',l:3,p:2,x:'Pregúntale a {n} qué canción no volvería a poner nunca en un momento íntimo.'},
+{id:'p_todos91',l:3,p:2,x:'Busca a {n} y escribid el anuncio de contactos más descarado que se os ocurra.'},
+{id:'p_todos92',l:3,p:2,x:'Pregúntale a {n} qué cosa muy poco sexy le resulta sospechosamente sexy.'},
+{id:'p_todos93',l:3,p:2,x:'Busca a {n} y decid a la vez, a la de tres: ¿mañana o noche? Interpretadlo como queráis.'},
+{id:'p_todos94',l:3,p:2,x:'Pregúntale a {n} cuál ha sido su salida de puntillas más memorable.'},
+{id:'p_todos95',l:3,p:2,x:'Busca a {n} y describid una croqueta como si fuera una noche de pasión. Por turnos.'},
+{id:'p_todos96',l:3,p:2,x:'Pregúntale a {n} qué cosa se le da muy bien y no pondría en el currículum.'},
+{id:'p_todos97',l:3,p:2,x:'Busca a {n} y cambiad un secreto picante por otro. Lo que se dice en el sótano se queda en el sótano.'},
+{id:'p_todos98',l:3,p:2,x:'Pregúntale a {n} cuál es la frase para ligar más mala con la que ha picado.'}
 ];
 /* PREGUNTAS sueltas para arrancar una charla. El juego todavía no las usa. */
 var PREGUNTAS=[
@@ -608,7 +727,13 @@ var SABOTAJES=[
 'Consigue que un grupo brinde por algo que hayas propuesto tú, con lo que tenga en la mano.',
 'Tócate la barbilla mientras escuchas hasta que alguien te imite.',
 'Convence a alguien de que hoy es un día perfecto para hablar de quesos.',
-'Consigue que alguien te enseñe un paso de baile.'
+'Consigue que alguien te enseñe un paso de baile.',
+{p:1,x:'Consigue que dos personas acaben hablando de citas sin sacar tú el tema.'},
+{p:1,x:'Consigue que alguien te cuente su peor cita sin preguntárselo directamente.'},
+'Convence a alguien de que existe el Día Mundial de la Croqueta y es hoy.',
+'Consigue que tres personas te digan «no me digas».',
+'Consigue que alguien cante el estribillo de una canción hortera.',
+'Cuela un refrán inventado en tres conversaciones.'
 ];
 var CARTAS={
 doble:{n:'Doble',d:'Lo próximo que consigas en grupo te vale el doble.'},
@@ -634,7 +759,7 @@ if(!PERSONAS){PTS.bien=10;PTS.mision=5}   /* sin misiones con nombre, puntos com
 /* NOMBRE Y LOGO: solo se cambian aquí. LOGO es un <svg viewBox="…"> en una línea, sin comillas simples; vacío, no sale nada */
 var JUEGO='Corrillo', LOGO='<svg class="marca" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="60.7" cy="78.1" r="12"/><circle cx="35.3" cy="85.1" r="12"/><circle cx="15.0" cy="65.6" r="12"/><circle cx="15.0" cy="34.4" r="12"/><circle cx="35.3" cy="14.9" r="12"/><circle cx="60.7" cy="21.9" r="12"/><circle cx="87" cy="50" r="12"/></svg>';
 var MARCA=LOGO+JUEGO;
-var VER=6;   /* versión publicada: subirla aquí y en sw.js cada vez que se publique */
+var VER=8;   /* versión publicada: subirla aquí y en sw.js cada vez que se publique */
 /* #t=<id>.<nombre>: tarjeta personal. El nombre no puede confundirse con las demás palabras del enlace */
 var HASH=location.hash.slice(1), CARTA=(HASH.match(/(?:^|&)t=([a-z0-9]{6,16}\.[^&]+)/)||[])[1], MODO=HASH.replace(/(^|&)t=[^&]*/,''), DEMO=/demo/.test(MODO), PUERTA=/puerta/.test(MODO), PANEL=/anfitrion/.test(MODO);
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -727,6 +852,12 @@ var visitable=function(u){var h=perfil(u).h;return !observa(u)&&!(P[u]||{}).duda
 var conoce=function(a,b){return !!((perfil(a).c||{})[b]||(perfil(b).c||{})[a])};                 /* basta con que lo marque uno */
 var pideDe=function(r){return r.h||(r.tema==='baile'?'bailar':r.tipo==='reto'?'retos':'')};
 var apto=function(r,us){var k=pideDe(r);return !k||us.every(function(u){var h=perfil(u).h;return !keys(h).length||!!h[k]})};
+/* PICANTE: 0 gracioso, 1 picante, 2 muy picante. Manda quien menos ha pedido, y al principio de la noche no hay nada picante */
+var pide=function(u){return observa(u)?0:Math.max(0,Math.min(2,+perfil(u).p||0))};
+var picor=function(us){return !G.t0||minutos()<SUAVE?0:us.reduce(function(n,u){return Math.min(n,P[u]?pide(u):0)},2)};
+var cabe=function(o,n){return (o.p||0)<=n};
+/* cuándo sale: l según lo que lleve la noche. Lo muy picante (l:3, p:2) sale desde el minuto 20, solo entre quienes lo han pedido */
+var sale=function(o,lv){return o.l<=lv||o.l===3&&o.p===2&&lv>0};
 function mediana(a){if(!a.length)return 0;a=a.slice().sort(function(x,y){return x-y});return a[Math.floor((a.length-1)/2)]}
 function marcador(c){var m=gente().filter(function(u){return P[u].team===c}),e=(G.eq||{})[c]||{};var s=m.reduce(function(s,u){return s+total(u)},0),x=keys(e).reduce(function(s,k){return s+(+e[k]||0)},0);var j=m.filter(function(u){return total(u)>0}).length;return m.length?Math.max(0,Math.round(s/(j||1))+x):0}   /* media de quienes han jugado: pasar de todo no perjudica a tu equipo */
 
@@ -851,7 +982,7 @@ function mover(id,n){ /* corregir quién soy sin perder lo jugado */
   mote(n,1,G.id,id).then(function(x){
     moviendo=false;if(PID!==de||!P[de])return;
     var up={},p=traslado(de,id,x,ME.cur,ME.inv,ME.ch,up,ME.pide);p.dev=DEVI;if(x!==n)p.num=true;
-    if(QZ.n){QZ.n=norma(n);if(QZ.para===de)QZ.para=id;qGuarda()}   /* es la misma persona: sus respuestas van con ella */
+    if(QZ.n){QZ.n=norma(n);if(QZ.para===de+'|'+G.id)QZ.para=id+'|'+G.id;qGuarda()}   /* es la misma persona: sus respuestas van con ella */
     PID=id;mem('pid',id);QUIEN=null;guardar(up);seguirme();aviso('Listo. Ahora eres '+x+'.');window.scrollTo(0,0);pintar();
   },function(){moviendo=false;aviso('No se ha podido cambiar. Prueba otra vez.')});
 }
@@ -997,6 +1128,7 @@ function grupos(ids,size){ /* junta a quien menos ha coincidido y procura un mó
   var n=Math.max(1,Math.floor(ids.length/size)),best=null,bc=1e9,met=E.hist.met||{};
   function pena(m){ /* repetir compañía, conocerse de antes y, sobre todo, que alguien no tenga a nadie nuevo en su grupo */
     var c=0;m.forEach(function(a,i){var nuevo=false;m.forEach(function(b,j){if(i===j)return;var s=conoce(a,b);if(!s)nuevo=true;if(j>i)c+=(met[pk(a,b)]||0)*10+(s?6:0)});if(!nuevo)c+=40});
+    if(minutos()>=SUAVE){var ps=m.map(pide);c+=(Math.max.apply(null,ps)-Math.min.apply(null,ps))*3}   /* mejor juntos quienes han pedido lo mismo, pero antes va no repetir compañía */
     if(!m.some(function(u){return ahora()-(P[u].seen||0)<120000}))c+=4;return c}
   for(var t=0;t<6&&bc>0;t++){
     var g=[],i;for(i=0;i<n;i++)g.push([]);shuffle(ids).forEach(function(u,i){g[i%n].push(u)});
@@ -1012,9 +1144,9 @@ function grupos(ids,size){ /* junta a quien menos ha coincidido y procura un mó
 }
 function elegir(k,m,used,no){
   if(k==='final')return ULTIMA;
-  var lv=nivel(m),seen=E.hist.seen||{},n=k==='duelo'&&lv<1?'grupo':k;if(n==='equipo'&&lv<1)n='grupo';
-  var o=RETOS.filter(function(r){return r.k===n&&r.l<=lv&&r.id!==no&&apto(r,m)});if(!o.length)o=RETOS.filter(function(r){return r.k==='grupo'&&!r.l&&!pideDe(r)});
-  return shuffle(o).map(function(r){var c=(used[r.id]||0)*2+(lv-r.l);m.forEach(function(u){c+=((seen[u]||{})[r.id]||0)*4});return [c,r]}).sort(function(a,b){return a[0]-b[0]})[0][1];
+  var lv=nivel(m),pm=picor(m),seen=E.hist.seen||{},n=k==='duelo'&&lv<1?'grupo':k;if(n==='equipo'&&lv<1)n='grupo';
+  var o=RETOS.filter(function(r){return r.k===n&&sale(r,lv)&&r.id!==no&&cabe(r,pm)&&apto(r,m)});if(!o.length)o=RETOS.filter(function(r){return r.k==='grupo'&&!r.l&&!r.p&&!pideDe(r)});
+  return shuffle(o).map(function(r){var c=(used[r.id]||0)*2+(pm?(pm-(r.p||0))*3+Math.max(0,lv-r.l):lv-r.l);m.forEach(function(u){c+=((seen[u]||{})[r.id]||0)*4});return [c,r]}).sort(function(a,b){return a[0]-b[0]})[0][1];
 }
 function repartir(kind,up){
   var ids=activos().filter(function(u){return !observa(u)}),nuevos=ids.filter(function(u){return ahora()-P[u].ts<60000}),used={},emo=shuffle(EMOS),n=0,vistos=E.hist.seen||{},met=E.hist.met||{};
@@ -1038,23 +1170,24 @@ function repartir(kind,up){
     var r=elegir(tipo[q],m,used),id=newId(),mm={};used[r.id]=(used[r.id]||0)+1;
     m.forEach(function(u){mm[u]=true;up['cur/'+u+'/ch']=id;up['hist/seen/'+u+'/'+r.id]=((vistos[u]||{})[r.id]||0)+1});
     for(var i=0;i<m.length;i++)for(var j=i+1;j<m.length;j++){var k=pk(m[i],m[j]);up['hist/met/'+k]=(met[k]||0)+1}
-    up['ch/'+id]={k:r.k,cid:r.id,t:r.t,x:r.x,members:mm,team:r.k==='equipo'?P[m[0]].team:null,emo:emo[n%emo.length],col:n%FONDOS.length,ts:ahora()};n++;
+    up['ch/'+id]={k:r.k,cid:r.id,t:r.t,x:r.x,members:mm,p:r.p||null,team:r.k==='equipo'?P[m[0]].team:null,emo:emo[n%emo.length],col:n%FONDOS.length,ts:ahora()};n++;
   });
   up['game/ronda']={id:newId(),n:((G.ronda||{}).n||0)+1};
   DB.multi(up);
 }
 /* --- traidor --- */
 function candidatos(){var r=E.role||{};return activos().filter(function(u){return !observa(u)&&lleva(u)>=SUAVE&&ahora()-(P[u].seen||0)<15*60000&&!r[u]})}
+var travesura=function(u){var n=picor([u]),t=rnd(SABOTAJES.filter(function(o){return cabe(o,n)}));return t.x||t};
 function nuevoTraidor(up){
   var ya=E.hist.tr||{};E.role={};var c=candidatos();if(c.length<(G.fast?3:5))return;
   var n=c.length>=14?2:1,id=newId(),o=shuffle(c).sort(function(a,b){return (ya[a]||0)-(ya[b]||0)}).slice(0,n);up.role={};
-  o.forEach(function(u){up.role[u]={id:id,text:rnd(SABOTAJES)};up['hist/tr/'+u]=(ya[u]||0)+1});
+  o.forEach(function(u){up.role[u]={id:id,text:travesura(u)};up['hist/tr/'+u]=(ya[u]||0)+1});
   up['game/traidor']={id:id,n:n,ts:ahora()};up['game/veredicto']=null;up.tv=null;
 }
 function relevoTraidor(){ /* si alguien prefiere no serlo, le toca a otra persona sin decir nada */
   var r=E.role,hay=keys(r).filter(function(u){return r[u].text&&P[u]}).length;if(hay>=G.traidor.n)return;
   var c=candidatos();
-  if(c.length){var u=rnd(c);E.role[u]={id:G.traidor.id,text:rnd(SABOTAJES)};DB.set('role/'+u,E.role[u])}
+  if(c.length){var u=rnd(c);E.role[u]={id:G.traidor.id,text:travesura(u)};DB.set('role/'+u,E.role[u])}
   else if(!hay)DB.multi({'game/traidor':null,role:null});
 }
 var vota=function(u){return G.traidor&&P[u]&&P[u].ts<G.traidor.ts};
@@ -1080,8 +1213,8 @@ function espias(){keys(E.spy).forEach(function(u){
 /* Cada móvil recuerda todo lo que ya le ha salido, también lo que se pasó y los retos en grupo.
    Primero sale lo no visto y de otro tema; si se acaba, lo que hace más tiempo que salió. */
 var TEMAS={cumple:/cumplea|cumpla|nacido el mismo mes/i,origen:/lejos|ciudad|naci[óe]/i,musica:/canci[óo]n|m[úu]sica|instrumento/i,comida:/comida|comer|men[úu]/i,pantalla:/serie|pel[íi]cula/i,nombre:/nombre/i,mascota:/mascota/i,viaje:/viaje|lugar/i};
-var FACILES=['Esta es fácil: acércate al corrillo que tengas más cerca y di tu nombre.','Esta es fácil: pregúntale a quien tengas al lado qué tal va la noche.','Esta es fácil: saluda a la primera persona que te mire.'],
-OBSERVAR=['Fíjate en quién se ríe con más ganas esta noche.','Busca con la mirada tres cosas de color rojo.','Adivina en silencio qué canción va a animar más a la gente.','Cuenta cuántas personas llevan algo que brille.','Encuentra el mejor sitio de la sala para verlo todo.','Elige en secreto tu banda sonora para este momento.','Fíjate en qué grupo parece llevar la conversación más divertida.','Busca el objeto más raro de la sala.','Piensa qué título le pondrías a esta fiesta.','Descubre qué rincón se llena antes.','Fíjate en quién presenta a más gente.','Encuentra algo que nadie más haya visto todavía.'];
+var FACILES=['Esta es fácil: acércate al corrillo más cercano y asiente como si llevaras allí toda la noche. Luego di tu nombre.','Esta es fácil: pregúntale a quien tengas al lado qué tal, y no aceptes «bien» como respuesta.','Esta es fácil: saluda a la primera persona que te mire como si fuera famosa.'],
+OBSERVAR=['Averigua, sin preguntar, qué canción vacía el sofá y cuál lo llena.','Busca tres cosas rojas. Es una tapadera estupenda para mirarlo todo.','Ponle a este momento la voz de un documental de animales. Solo en tu cabeza.','Encuentra el mejor sitio de la sala para verlo todo. Es tu despacho.','Elige en secreto la canción que sonaría si ahora entrara el malo de la película.','Busca el objeto más raro de la sala e invéntale un pasado criminal.','Piensa el titular que tendría esta fiesta en el periódico de mañana.','Descubre qué rincón se llena antes. Suele haber comida cerca.','Encuentra algo que nadie más haya visto todavía. Guárdate el secreto.','Planea en silencio cómo robarías el altavoz. No lo hagas.','Decide qué tres objetos de esta sala salvarías de un apocalipsis.','Cuenta cuántas veces alguien dice «temazo» en los próximos diez minutos.'];
 function tema(o){if(o.tema)return o.tema;var t=o.x||o;return keys(TEMAS).filter(function(k){return TEMAS[k].test(t)})[0]||''}
 function visto(x){var v=(memo('vistas')||[]).filter(function(y){return y!==x});v.push(x);mem('vistas',JSON.stringify(v.slice(-300)))}
 function escoge(lista,no){ /* lista de textos o de fichas con x; devuelve una, o undefined si no hay ninguna */
@@ -1090,9 +1223,14 @@ function escoge(lista,no){ /* lista de textos o de fichas con x; devuelve una, o
   var r=d.length?rnd(d):n.length?rnd(n):o.sort(function(a,b){return v.indexOf(tx(a))-v.indexOf(tx(b))})[0];
   if(r)visto(tx(r));return r;
 }
+/* de lo que cabe, casi siempre lo más picante que quede sin ver, para que se note */
+function sabor(lista,n){lista=lista.filter(function(o){return cabe(o,n)});var v=memo('vistas')||[];
+  for(var k=n;k>0;k--){var a=lista.filter(function(o){return o.p===k&&v.indexOf(o.x)<0});if(a.length&&Math.random()<.85)return a}
+  return lista}
+var picaDe=function(x){return (MISIONES.filter(function(m){return m.x===x})[0]||{}).p||0};
 function otraMision(no){var lv=PID&&P[PID]?nivel([PID]):0,con=activos().length>=5;
   if(PID&&observa(PID))return escoge(OBSERVAR,no);
-  return escoge(MISIONES.filter(function(m){return m.l<=lv&&(!m.app||con)&&(!PID||apto(m,[PID]))}),no).x}
+  return escoge(sabor(MISIONES.filter(function(m){return sale(m,lv)&&(!m.app||con)&&(!PID||apto(m,[PID]))}),PID?picor([PID]):0),no).x}
 /* --- misiones con una persona concreta ---
    CITAS = quién va a quién: {a, b, ts, ok}. ok es la hora en que a dijo «Ya está». De aquí salen el reparto de visitas,
    la última persona y el límite de tiempo. Una cita sin ok deja de contar a los 10 minutos. */
@@ -1106,7 +1244,7 @@ function parejas(a,todas){ /* con quién mandar a esta persona, de mejor a peor.
     if(c.a===a)veces[c.b]=(veces[c.b]||0)+1;if(c.b===a)veces[c.a]=(veces[c.a]||0)+1});
   return todos.filter(function(b){return b!==a&&!conoce(a,b)&&b!==ul&&ultima(b)!==a&&(veces[b]||0)<PAREJA&&(todas||!fue[b]||t-fue[b]>=RESPIRO*60000/vel())}).map(function(b){
     var solo=(t-Math.max(con[b]||0,P[b].ts||0))/60000*vel(),nuevos=todos.filter(function(x){return x!==b&&!conoce(x,b)}).length;
-    return [(v[b]||0)*6+(pend[b]||0)*10+(MET[pk(a,b)]||0)*8+(veces[b]||0)*30-Math.min(solo,45)/2.5   /* quien lleva rato sin nadie, antes */
+    return [(v[b]||0)*6+(pend[b]||0)*10+(MET[pk(a,b)]||0)*8+(minutos()>=SUAVE?Math.abs(pide(a)-pide(b))*3:0)+(veces[b]||0)*30-Math.min(solo,45)/2.5   /* quien lleva rato sin nadie, antes */
       +nuevos/Math.max(1,todos.length)*12                    /* a quien casi todos conocen le quedan pocas visitas posibles: se le reservan */
       +(t-(P[b].seen||0)>900000?12:0)+(t-P[b].ts<90000?15:0)+(t-ya[b]<300000?60:0)+Math.random()*4,b]}).sort(function(x,y){return x[0]-y[0]}).map(function(x){return x[1]});
 }
@@ -1115,9 +1253,9 @@ function misionPersonal(a){ /* {id,text,con,v,w} o null si ahora no hay nadie ad
   var ps=parejas(a);
   for(var i=0;i<ps.length;i++){
     var b=ps[i],lv=nivel([a,b]),h=[perfil(a).h||{},perfil(b).h||{}],g=perfil(b).g||{};
-    var o=PERSONALES.filter(function(m){return m.l<=lv&&(!m.g||g[m.g])&&(!m.h||h[0][m.h]&&h[1][m.h])}),c=o.filter(function(m){return m.g});
+    var o=sabor(PERSONALES.filter(function(m){return sale(m,lv)&&(!m.g||g[m.g])&&(!m.h||h[0][m.h]&&h[1][m.h])}),picor([a,b])),c=o.filter(function(m){return m.g});
     var m=escoge(c.length&&Math.random()<.6?c:o);
-    if(m)return {id:newId(),text:m.x.split('{n}').join(nom(b)),con:b,v:valor('personal'),w:PTS.confirma};
+    if(m)return {id:newId(),text:m.x.split('{n}').join(nom(b)),con:b,p:m.p||null,v:valor('personal'),w:PTS.confirma};
   }
   return null;
 }
@@ -1151,7 +1289,10 @@ function cobrar(){ /* la otra persona ya lo ha confirmado: se dice, y la misión
   if(!PID||!P[PID])return;var l=P[PID].l||{},m=ME.cur.mi,up={};
   keys(PEDIDAS).forEach(function(id){var e=PEDIDAS[id];if(l[e.k+id]!=null){apunta(id,null);aviso('¡Confirmado! '+puntos(l[e.k+id])+' para ti.'+(e.k==='c'?premio(up):''))}else if((ME.pide||{})[id])ACC.csi(id)});   /* los dos habían dicho «Ya está» */
   if(m&&m.con&&l['p'+m.id]!=null)up['cur/'+PID+'/mi']=null;
+  else if(m&&m.con&&!m.pide&&(m.p||0)>picor([PID,m.con]))da(up,otraMi(m.text));   /* alguien ha bajado su nivel */
   else if(m&&m.con&&CON&&vivo.players&&vivo.game&&(!P[m.con]||!m.pide&&!m.al&&(conoce(PID,m.con)||!visitable(m.con)||!visitable(PID))))da(up,otraMi(m.text));   /* ya no está, o acaba de contestar que os conocéis: otra misión, sin contar como cambio */
+  else if(m&&!m.con&&m.p>picor([PID]))da(up,otraMi(m.text));
+  if(ME.inv&&ME.inv.rec&&picaDe(ME.inv.rec)>picor([PID]))up['inv/'+PID+'/rec']=null;
   if(keys(up).length)guardar(up);
 }
 var vivoCh=function(){var c=ME.ch;return c&&c.members&&c.members[PID]&&!c.done?c:null};
@@ -1212,34 +1353,41 @@ function vReto(c){
   return pan((c.sw?'<p class="nuevo">La baraja ha sacado otra carta para vosotros.</p>':'')+'<button class="busca" data-a="cartel" style="background:'+FONDOS[c.col||0]+'"><i>'+c.emo+'</i><span>Busca a '+l+'.<small>Toca aquí y levanta el móvil: verán este dibujo.</small></span></button>'+
     naipe(c.k==='duelo'?'espadas':c.k==='equipo'?'bastos':'oros',rot,c.t,c.x,'<p class="libre">'+(VERIFICAR?'Al acabar, uno pulsa «Ya está» y otro lo confirma en su móvil. Sumáis todos.':'Con que uno pulse «Hecho», sumáis todos. Pasar es gratis.')+'</p>',valor(c.k)),bt('hecho',VERIFICAR?'Ya está':'Hecho')+lk('pasar','Cambiar por otro'));
 }
-/* ===== CUESTIONARIO ===== cuatro preguntas de un toque. Se guarda en el móvil a cada paso y se envía al terminar:
+/* ===== CUESTIONARIO ===== cinco preguntas de un toque. Se guarda en el móvil a cada paso y se envía al terminar:
    funciona sin red, se retoma tras una recarga y se puede saltar. Nada de esto se enseña a nadie, salvo los gustos en las misiones. */
-var EDADES=[['a','Menos de 25'],['b','25 a 34'],['c','35 a 44'],['d','45 o más']];
+var EDADES=[['m22','Menos de 22'],['22','22 a 25'],['26','26 a 29'],['30','30 a 34'],['35','35 o más']];   /* las letras de antes ya no están: quien contestó con ellas no tiene ninguna marcada */
+var PICA=[['0','Suave','Para reírse sin sonrojarse.'],['1','Picante','Con picardía.'],['2','Muy picante','Sin filtro.']];
 var HACER=[['hablar','Hablar con desconocidos'],['bailar','Bailar'],['retos','Mini-retos físicos suaves'],['observar','Solo observar','Tendrás misiones a tu aire. Nadie irá a buscarte y no entrarás en grupos.']];
-var QZ=memo('quiz')||{}, QV=0;           /* {n: de quién es, p: paso, g, e, h, c, fin, para: PID al que ya se envió} */
+var QZ=memo('quiz')||{}, QV=0;           /* {n: de quién es, p: paso, g, e, h, s: picante, c, fin, para: persona y partida a las que ya se envió} */
+var qYo=function(){return PID+'|'+G.id};   /* con «Borrar todo» la partida cambia y las respuestas se vuelven a enviar solas */
 var qGuarda=function(){mem('quiz',JSON.stringify(QZ))};
 function qMio(){ /* las respuestas son de una persona: si en este móvil entra otra, se empieza de cero */
   var n=PEND?PEND.n:P[PID]?P[PID].name:'';if(!n)return false;
-  if(PID&&P[PID]&&QZ.para===PID)return true;
+  if(PID&&P[PID]&&P[PID].perfil&&QZ.para===PID)QZ.para=qYo();   /* así se apuntaba en la versión 6 */
+  if(PID&&P[PID]&&QZ.para===qYo())return true;
   if(!QZ.n||norma(n).replace(/ \d+$/,'')!==QZ.n){QZ={n:norma(n).replace(/ \d+$/,''),p:0,t:Date.now()};qGuarda()}
   return true}
+function qCarga(f){f=JSON.parse(JSON.stringify(f||{}));QZ={n:norma(nom(PID)).replace(/ \d+$/,''),g:f.g,e:f.e,h:f.h,s:f.p,c:f.c,p:0,t:Date.now()}}
 function tocaQuiz(){
   if(!CUESTIONARIO||!PEND&&!P[PID]||G.fin&&!PEND)return false;
-  if(P[PID]&&!PEND&&P[PID].perfil&&!QV)return false;   /* ya contestó, quizá en otro móvil */
+  var f=P[PID]&&!PEND&&P[PID].perfil;
+  if(f&&f.p==null&&(f.g||f.e||f.h)&&!observa(PID)&&!QV&&!vivoCh()){qCarga(f);QZ.p=3;QZ.solo=1;QV=1;qGuarda()}   /* contestó antes de que existiera el picante: solo se le pregunta eso */
+  if(f&&!QV)return false;   /* ya contestó, quizá en otro móvil */
   if(!qMio())return false;
   if(QZ.fin)return false;
   if(PEND&&!CON&&!QZ.g)return false;   /* sin red al entrar: primero la misión, y las preguntas cuando ya esté dentro */
   return !((vivoCh()||VERIFICAR&&porConfirmar())&&Date.now()-QZ.t>90000)}           /* se lo dejó a medias y ha salido un reto: primero la gente */
 function qEnvia(){ /* cuando ya hay sitio en la partida, se guarda el perfil. Repetirlo no pasa nada */
-  if(!CUESTIONARIO||!QZ.fin||PEND||!PID||!P[PID]||QZ.para===PID||!qMio()||!QZ.fin)return;
+  if(!CUESTIONARIO||!QZ.fin||PEND||!PID||!P[PID]||QZ.para===qYo()||!qMio()||!QZ.fin)return;
   var f={},u={};['g','h','c'].forEach(function(k){if(keys(QZ[k]).length)f[k]=QZ[k]});if(QZ.e)f.e=QZ.e;
-  QZ.para=PID;QV=0;qGuarda();if(f.c)delete f.c[PID];
+  if(QZ.s!=null&&!(QZ.h||{}).observar)f.p=+QZ.s;
+  QZ.para=qYo();QV=0;qGuarda();if(f.c)delete f.c[PID];
   if(!keys(f).length){if(!P[PID].perfil)return;f=null}
-  u['players/'+PID+'/perfil']=f;guardar(u)}
+  u['players/'+PID+'/perfil']=f;guardar(u);cobrar()}
 var qGente=function(){return conocidos().filter(function(x){return !PEND||x.id!==PEND.id})};
 function vQuiz(){
   var p=QZ.p||0,op=function(a,v,t,on,s){return '<button class="op'+(on?' on':'')+'" data-a="'+a+'" data-v="'+esc(v)+'" aria-pressed="'+!!on+'">'+esc(t)+(s?'<small>'+s+'</small>':'')+'</button>'};
-  var top='<div class="top"><strong data-panel>'+MARCA+'</strong><span>'+(p?bt('qatras','Atrás','lnk'):'')+'Pregunta '+(p+1)+' de 4</span></div>';
+  var top='<div class="top"><strong data-panel>'+MARCA+'</strong><span>'+(p&&!QZ.solo?bt('qatras','Atrás','lnk'):'')+(QZ.solo?'':'Pregunta '+(p+1)+' de 5')+'</span></div>';
   var h,pie,n;
   if(p===0){n=keys(QZ.g).length;
     h='<h1>¿Qué te gusta?</h1><p class="lema">Elige 3. Saldrán en las misiones de otros, para que tengan de qué hablarte.</p><div class="chips">'+GUSTOS.map(function(g){return op('qg',g.id,g.t,(QZ.g||{})[g.id])}).join('')+'</div>';
@@ -1250,6 +1398,9 @@ function vQuiz(){
   else if(p===2){n=keys(QZ.h).length;
     h='<h1>¿Qué te apetece hoy?</h1><p class="lema">Solo te pediremos lo que marques. Nadie ve tu respuesta.</p><div class="lista">'+HACER.map(function(e){return op('qh',e[0],e[1],(QZ.h||{})[e[0]],e[2])}).join('')+'</div>';
     pie=n?bt('qsig','Siguiente'):lk('qsig','Prefiero no decirlo')}
+  else if(p===3){var s=QZ.s==null?1:+QZ.s;   /* «Picante» sale marcado, pero no se guarda hasta que lo confirma con el botón */
+    h='<h1>¿Cuánto picante?</h1><p class="lema">En cada misión o grupo manda quien pide menos, y no se dice quién. Al empezar la noche, todo es suave.</p><div class="lista">'+PICA.map(function(e){return op('qp',e[0],e[1],s===+e[0],e[2])}).join('')+'</div>';
+    pie=QZ.solo?bt('qfin','Listo'):bt('qsig','Siguiente')}
   else{n=keys(QZ.c).length;
     h='<h1>¿A quién conoces ya?</h1><p class="lema">Así te mandamos con gente nueva. Nadie sabrá a quién marcas.</p><div class="chips gente">'+qGente().map(function(x){return op('qc',x.id,x.n,(QZ.c||{})[x.id])}).join('')+'</div>';
     pie=bt('qfin',n?'Listo, conozco a '+n:'No conozco a nadie')}
@@ -1398,7 +1549,7 @@ function pintar(){
   },16);
 }
 function seguro(k){if(conf===k){conf=null;return true}conf=k;setTimeout(function(){if(conf===k){conf=null;pintar()}},3500);pintar();return false}
-function nuevaMision(x){return {id:newId(),text:x}}
+function nuevaMision(x){return {id:newId(),text:x,p:picaDe(x)||null}}
 var ACC={
   entrar:function(){entrar($('#in').value)},
   reintenta:function(){DB?DB.despertar():location.reload();unir()},
@@ -1429,11 +1580,13 @@ var ACC={
   qg:function(v){var g=QZ.g=QZ.g||{};if(g[v])delete g[v];else if(keys(g).length>=3)return aviso('Ya tienes 3. Quita uno para cambiarlo.');else g[v]=true;qGuarda();pintar()},
   qe:function(v){QZ.e=v;QZ.p=2;qGuarda();window.scrollTo(0,0);pintar()},
   qh:function(v){var h=QZ.h=QZ.h||{};if(v==='observar')QZ.h=h[v]?{}:{observar:true};else if(h[v]){delete h[v];if(v==='hablar')QZ.h={}}else{delete h.observar;h.hablar=h[v]=true}   /* bailar y los retos son siempre con alguien */qGuarda();pintar()},
+  qp:function(v){QZ.s=+v;qGuarda();pintar()},
   qc:function(v){var c=QZ.c=QZ.c||{};if(c[v])delete c[v];else c[v]=true;qGuarda();pintar()},
-  qsig:function(){if(!QZ.p&&!keys(QZ.g).length)return aviso('Elige lo que te guste, o salta las preguntas.');if(QZ.p===2&&!qGente().length)return ACC.qfin();QZ.p=(QZ.p||0)+1;$('#aviso').className='';qGuarda();window.scrollTo(0,0);pintar()},
-  qatras:function(){QZ.p=Math.max(0,(QZ.p||0)-1);qGuarda();window.scrollTo(0,0);pintar()},
-  qfin:function(){QZ.fin=1;QZ.para=null;QV=0;qGuarda();window.scrollTo(0,0);pintar()},
-  qabre:function(){var f=P[PID].perfil;if(f){f=JSON.parse(JSON.stringify(f));QZ={n:norma(nom(PID)).replace(/ \d+$/,''),g:f.g,e:f.e,h:f.h,c:f.c}}QZ.fin=0;QZ.p=0;QZ.t=Date.now();QZ.para=null;QV=1;qGuarda();window.scrollTo(0,0);pintar()},
+  qsig:function(){if(!QZ.p&&!keys(QZ.g).length)return aviso('Elige lo que te guste, o salta las preguntas.');if(QZ.p===3&&QZ.s==null)QZ.s=1;var o=(QZ.h||{}).observar;if((QZ.p===3||QZ.p===2&&o)&&!qGente().length)return ACC.qfin();QZ.p=(QZ.p||0)+(QZ.p===2&&o?2:1);$('#aviso').className='';qGuarda();window.scrollTo(0,0);pintar()},
+  qatras:function(){QZ.p=Math.max(0,(QZ.p||0)-(QZ.p===4&&(QZ.h||{}).observar?2:1));qGuarda();window.scrollTo(0,0);pintar()},
+  qfin:function(){if(QZ.s==null)QZ.s=QZ.solo?1:0;   /* quien se salta las preguntas va en Suave */
+    delete QZ.solo;QZ.fin=1;QZ.para=null;QV=0;qGuarda();window.scrollTo(0,0);pintar()},
+  qabre:function(){var f=P[PID].perfil;if(f)qCarga(f);delete QZ.solo;QZ.fin=0;QZ.p=0;QZ.t=Date.now();QZ.para=null;QV=1;qGuarda();window.scrollTo(0,0);pintar()},
   /* reto: lo dice uno y lo confirma cualquier otro del grupo */
   hecho:function(){var c=vivoCh();if(!c||(c.dice||{})[PID])return;if((ME.pide||{})[c.id])return ACC.csi(c.id);
     var up={},e=peticionCh(c);if(!VERIFICAR){pagar(up,c.id,e);cambios(0);var x=premio(up);guardar(up);return aviso('¡Bien! '+puntos(e.p[PID])+' para ti.'+x)}
@@ -1463,12 +1616,12 @@ var ACC={
   yaconozco:function(){var m=ME.cur.mi;if(!m||!m.con)return;var up={};up['players/'+PID+'/perfil/c/'+m.con]=true;
     ((PALL[PID].perfil=PALL[PID].perfil||{}).c=PALL[PID].perfil.c||{})[m.con]=true;da(up,otraMi(m.text));guardar(up)},
   pasar:function(){var c=vivoCh();if(!c)return;var m=keys(c.members),up={};
-    var lv=nivel(m),r=m.length>2||(c.out||{})[PID]?null:escoge(RETOS.filter(function(r){return r.k===c.k&&r.l<=lv&&r.id!==c.cid&&apto(r,m)}));
+    var lv=nivel(m),r=m.length>2||(c.out||{})[PID]?null:escoge(sabor(RETOS.filter(function(r){return r.k===c.k&&sale(r,lv)&&r.id!==c.cid&&apto(r,m)}),picor(m)));
     if(!r){
       if(m.length>2){up['ch/'+c.id+'/members/'+PID]=null;up['ch/'+c.id+'/fue/'+PID]=true}else up['ch/'+c.id]=null;
       (m.length>2?[PID]:m).forEach(function(u){up['cur/'+u+'/ch']=null});if(!ME.cur.mi)cambio(up);else cambios(cambios()+1); /* a la otra persona no se le elige misión desde aquí: este móvil no sabe cuáles ha visto */
     }else{m.forEach(function(u){up['hist/seen/'+u+'/'+r.id]=1});
-      up['ch/'+c.id+'/t']=r.t;up['ch/'+c.id+'/x']=r.x;up['ch/'+c.id+'/cid']=r.id;up['ch/'+c.id+'/sw']=true;up['ch/'+c.id+'/out/'+PID]=true}
+      up['ch/'+c.id+'/t']=r.t;up['ch/'+c.id+'/x']=r.x;up['ch/'+c.id+'/cid']=r.id;up['ch/'+c.id+'/p']=r.p||null;up['ch/'+c.id+'/sw']=true;up['ch/'+c.id+'/out/'+PID]=true}
     guardar(up);window.scrollTo(0,0)},
   cartel:function(){var c=vivoCh();CARTEL=c&&CARTEL!==c.id?c.id:null;window.scrollTo(0,0);pintar()},
   mok:function(){var m=ME.cur.mi;if(!m||m.con)return;var up={},k=m.bien?'bien':hueco(),n=vale(m);
