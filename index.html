@@ -745,7 +745,7 @@ ladron:{n:'Guante blanco',d:'Tu equipo le quita 10 puntos al otro. Nadie sabrá 
 var EMOS=['🍋','🐙','🚀','🌵','🍉','🦊','⚡','🎈','🐸','🍕','🌙','🐝','🍄','🦜','🎲','🐳','🍒','🔔','🦀','🌻','🧀','🛸','🐢','🥁','🍩','🦉','⚓','🎩','🥑','🐧'];
 var FONDOS=['#f4b81c','#ff8a5c','#7fd1ae','#8ec5ff','#f7a8c4','#d9c2ff'];
 /* ===== CONFIG: va aquí dentro, nadie tiene que pegar nada en la fiesta ===== */
-var CFG=/*<cfg*/{"apiKey": "AIzaSyA81McT-H8ZjALz1IUVzlIdFRpgBDYIU30", "authDomain": "ordago-fiesta.firebaseapp.com", "databaseURL": "https://ordago-fiesta-default-rtdb.europe-west1.firebasedatabase.app", "projectId": "ordago-fiesta", "storageBucket": "ordago-fiesta.firebasestorage.app", "messagingSenderId": "985829768125", "appId": "1:985829768125:web:2bfde0aec0eb53922cb0d4", "pin": "5210"}/*cfg>*/;
+var CFG=/*<cfg*/{"apiKey": "AIzaSyA81McT-H8ZjALz1IUVzlIdFRpgBDYIU30", "authDomain": "ordago-fiesta.firebaseapp.com", "databaseURL": "https://ordago-fiesta-default-rtdb.europe-west1.firebasedatabase.app", "projectId": "ordago-fiesta", "storageBucket": "ordago-fiesta.firebasestorage.app", "messagingSenderId": "985829768125", "appId": "1:985829768125:web:2bfde0aec0eb53922cb0d4", "pin": "5210", "panel": "3pqdew.1wsg3go"}/*cfg>*/;
 var CADA=7, LUEGO=10, SUAVE=20, MEDIO=45, PRIMERA=3, ULT=18, FINAL=10;   /* minutos: entre rondas al principio y después, fase suave, fase de ritmo, primera ronda. ULT: tras cuántas rondas llega la última (unas 3 h). FINAL: minutos que dura */
 var FINAL_SOLO=true;   /* false: la última ronda solo llega con el botón del panel */
 var ULTIMA={id:'fin',k:'grupo',l:0,t:'La última',x:'Contad a quién habéis conocido esta noche y cuál ha sido el mejor momento. Después, id juntos adonde esté más gente: ahí se dice quién gana.'};
@@ -759,7 +759,7 @@ if(!PERSONAS){PTS.bien=10;PTS.mision=5}   /* sin misiones con nombre, puntos com
 /* NOMBRE Y LOGO: solo se cambian aquí. LOGO es un <svg viewBox="…"> en una línea, sin comillas simples; vacío, no sale nada */
 var JUEGO='Corrillo', LOGO='<svg class="marca" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="60.7" cy="78.1" r="12"/><circle cx="35.3" cy="85.1" r="12"/><circle cx="15.0" cy="65.6" r="12"/><circle cx="15.0" cy="34.4" r="12"/><circle cx="35.3" cy="14.9" r="12"/><circle cx="60.7" cy="21.9" r="12"/><circle cx="87" cy="50" r="12"/></svg>';
 var MARCA=LOGO+JUEGO;
-var VER=8;   /* versión publicada: subirla aquí y en sw.js cada vez que se publique */
+var VER=10;   /* versión publicada: subirla aquí y en sw.js cada vez que se publique */
 /* #t=<id>.<nombre>: tarjeta personal. El nombre no puede confundirse con las demás palabras del enlace */
 var HASH=location.hash.slice(1), CARTA=(HASH.match(/(?:^|&)t=([a-z0-9]{6,16}\.[^&]+)/)||[])[1], MODO=HASH.replace(/(^|&)t=[^&]*/,''), DEMO=/demo/.test(MODO), PUERTA=/puerta/.test(MODO), PANEL=/anfitrion/.test(MODO);
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -772,7 +772,10 @@ var newId=function(){return Date.now().toString(36)+Math.random().toString(36).s
 var mem=function(k,v){try{var s=DEMO?sessionStorage:localStorage;k='ordago-'+k;if(v===undefined)return s.getItem(k);if(v===null)s.removeItem(k);else s.setItem(k,v)}catch(e){}return null};
 var memo=function(k){try{return JSON.parse(mem(k)||'null')}catch(e){return null}};
 var OFF=+mem('off')||0, ahora=function(){return Date.now()+OFF};
-var PIN=CFG&&CFG.pin||'';
+var PIN=CFG&&CFG.pin||'';   /* clave con la que cada móvil entra en la base */
+/* El PIN del panel no es la clave de la base: aquí solo va su huella, que se compara al escribirlo */
+function huella(v){var s='corrillo|'+v,a=2166136261,b=5381,i,j;for(i=0;i<20000;i++)for(j=0;j<s.length;j++){a=Math.imul(a^s.charCodeAt(j)^(b>>>7),16777619);b=Math.imul(b^a^i,2246822507)+j|0}return (a>>>0).toString(36)+'.'+(b>>>0).toString(36)}
+var LLAVE=CFG&&(CFG.panel||CFG.pin&&huella(CFG.pin))||'', panelOk=function(){return DEMO||!!LLAVE&&mem('panel')===LLAVE};
 
 /* ===== REGLAS DE LA BASE DE DATOS (las mismas de siempre) ===== */
 function reglas(pin){
@@ -1654,7 +1657,7 @@ var ACC={
     if(c==='alianza'){var t='. Buscaos y descubrid juntos algo que casi nadie sepa hacer y vosotros sí.',z=function(b){return {id:k,text:'Alianza con '+nom(b)+t,con:b,v:PTS.personal,w:PTS.personal,al:1}};da(u,z(o));u['cur/'+o+'/mi']=z(PID)}   /* mismo id para los dos: se paga una vez, lo diga quien lo diga */
     guardar(u)},
   /* anfitrión */
-  pin:function(){var v=$('#in').value.trim();if(DEMO||v&&v===PIN){HOK=true;mem('panel',PIN||'demo')}else HERR='Ese PIN no es.';pintar()},
+  pin:function(){var v=$('#in').value.trim();if(DEMO||v&&huella(v)===LLAVE){HOK=true;mem('panel',LLAVE||'demo')}else HERR='Ese PIN no es.';pintar()},
   salir:function(){PANEL=false;if(/anfitrion/.test(location.hash))history.replaceState(null,'',DEMO?'#demo':location.pathname+location.search);pintar()},
   pausa:function(){if(viejo(G))return;if(!G.pausa)return DB.set('game/pausa',ahora());var d=ahora()-G.pausa,u={'game/pausa':null};if(G.t0){u['game/t0']=G.t0+d;u['game/next']=(G.next||0)+d}DB.multi(u)},
   saltar:function(){if(!G.t0)return aviso('Todavía no ha empezado: hacen falta 3 personas.');if(G.pausa)return aviso('Antes pulsa «Seguir».');
@@ -1681,7 +1684,7 @@ document.addEventListener('input',function(e){var t=e.target;if(t.id==='cfg'||t.
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='in'){var b=$('[data-a=mcodigo]')||$('footer button');if(b)b.click()}});
 /* acceso discreto: mantener pulsado el título */
 var pulsa=0;
-document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('[data-panel]'))pulsa=setTimeout(function(){PANEL=true;HOK=DEMO||!!PIN&&mem('panel')===PIN;window.scrollTo(0,0);pintar()},1000)});
+document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('[data-panel]'))pulsa=setTimeout(function(){PANEL=true;HOK=panelOk();window.scrollTo(0,0);pintar()},1000)});
 ['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(){clearTimeout(pulsa)})});
 document.addEventListener('contextmenu',function(e){if(e.target.closest('[data-panel]'))e.preventDefault()});
 function despierta(){if(PUERTA)try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(function(){})}catch(e){}}
@@ -1742,7 +1745,7 @@ function conectar(){
 }
 (function(){ /* lo último que se vio, para pintar algo útil al instante aunque no haya red */
   var c=PID&&memo('cache');if(c&&c.P){PALL=c.P;G=c.G||{};ME=c.ME||ME;CITAS=c.C||{};MET=c.M||{};filtrar();COLA.forEach(function(e){if(e.g===G.id)aplicar(e.up)})}
-  if(PANEL)HOK=DEMO||!!PIN&&mem('panel')===PIN;
+  if(PANEL)HOK=panelOk();
   if(!CFG&&!DEMO)SRC='';else if(!PUERTA&&!PANEL)pintar();
 })();
 </script>
