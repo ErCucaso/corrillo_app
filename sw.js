@@ -1,5 +1,5 @@
 /* Guarda el juego en el móvil: abre al instante y sin cobertura. V debe ser igual que VER en app.js. */
-var V=12, C='ordago-'+V, INI=self.registration.scope;
+var V=14, C='corrillo-'+V, INI=self.registration.scope;
 function bajar(exige){ /* solo se guarda la página si ha llegado entera */
   return fetch(new Request(INI,{cache:'no-cache'})).then(function(r){
     if(!r.ok)throw 0;
@@ -7,7 +7,7 @@ function bajar(exige){ /* solo se guarda la página si ha llegado entera */
 }
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(bajar(true))});
 self.addEventListener('activate',function(e){
-  e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return /^ordago-/.test(k)&&k!==C}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}).then(function(){revisar()}));
+  e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return /^(ordago|corrillo)-/.test(k)&&k!==C}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}).then(function(){revisar()}));
 });
 /* una página abierta con otra versión se recarga una vez; la partida sigue donde estaba */
 function revisar(){
