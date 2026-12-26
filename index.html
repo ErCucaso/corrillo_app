@@ -2756,14 +2756,14 @@ function parejas(a){
       +((v[b]||0)-menos)*70+(pend[b]||0)*120-solo*4+(t-(P[b].seen||0)>600000?120:0)+(t-P[b].ts<90000?100:0)
       +lim.filter(function(h){return !acepta(b,h)}).length*2500+Math.random()*40,b]}).sort(function(x,y){return x[0]-y[0]}).map(function(x){return x[1]});
 }
-/* Sobre todo con gente que no conoces, para el compromiso y la gracia: ~82% desconocidos, ~18% conocidos esporádicos.
+/* Sobre todo con gente que no conoces, para el compromiso y la gracia: ~60% desconocidos, ~40% conocidos.
    Dentro de cada grupo manda la puntuación de parejas() (no repetir seguida, visitas, ausentes). Si el grupo preferido
    solo tiene gente reciente/ausente y el otro tiene a alguien bueno, se cambia: nunca se fuerza una mala pareja. */
 function ordenParejas(a,l){
   var u=l.filter(function(b){return !conoce(a,b)}),k=l.filter(function(b){return conoce(a,b)});
   if(!u.length||!k.length)return l;
   var mala=function(b){return b===ultima(a)||a===PID&&(ausente(b)||reciente(b))};
-  var primero=Math.random()<.18?k:u,segundo=primero===k?u:k;
+  var primero=Math.random()<.40?k:u,segundo=primero===k?u:k;
   if(primero.every(mala)&&segundo.some(function(b){return !mala(b)})){var tmp=primero;primero=segundo;segundo=tmp}
   return primero.concat(segundo)}
 var conQuien=function(a,l){return ordenParejas(a,l||[])[0]};
