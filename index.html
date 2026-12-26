@@ -114,7 +114,7 @@ html{font-size:clamp(18px,2.700vh,40px)}body{font-size:1.25rem}#app{max-width:38
 /* cartas */
 .cartas{display:flex;justify-content:center;align-items:center;gap:10px;min-height:48px;margin-top:4px}.cartas svg{display:block;width:26px;height:26px}
 .pan footer .cartas button{width:48px;min-height:48px;padding:9px;border-radius:12px;background:none;border:2px solid var(--oro);color:var(--oro);margin:0}
-.cartas span{display:flex;align-items:center;gap:5px;color:var(--oro);font-size:1.1rem;padding:0 6px}
+.pan footer .cartas .como{width:auto;border-color:transparent;display:flex;align-items:center;gap:5px;font-size:1.1rem;padding:0 8px}
 .carta{text-align:center;color:var(--tinta)}.carta>i{display:block;width:92px;margin:4px auto 10px;color:var(--rojo)}.carta svg{display:block;width:100%}
 .cae{animation:cae .6s cubic-bezier(.2,1.300,.5,1)}@keyframes cae{from{transform:translateY(-70vh) rotate(-25deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.cae{animation:none}}
@@ -130,7 +130,7 @@ document.addEventListener('click',function f(e){if(window.ACC)document.removeEve
 <script>/* ===== INTERRUPTORES ===== false apaga esa dinámica o esa carta entera. Con todo en false, el juego queda como la VER 14 */
 var ON={
   tuyos:true, titulos:true, coste:true, cadena:true, voto:true, duelo:true, evento:true, trae:true,   /* lote 1 */
-  equipo:false, traidor:false, cartas:false,                                                         /* lote 2 */
+  equipo:true, traidor:true, cartas:true,                                                         /* lote 2 */
   REVERSA:true, CANCELAR:true, ROBAR:true, ESPEJO:true, DOBLE:true, ESCUDO:true, PERSONA:true          /* cada carta; solo cuentan con cartas:true */
 };
 
@@ -998,7 +998,7 @@ function titulos(){ /* uno por persona como mucho. Los más raros van primero; e
   gente().forEach(function(u){c[u].puntos=personal(u);if(c[u].traidor==='libre')pon(u,'traidor','Cara de póker','Tenía una misión secreta y nadie lo vio.')});
   [['puntos',10,'Leyenda','Quien más puntos tiene.'],['trae',1,'Fichajes estrella','Quien más gente ha traído al juego.'],['duelos',1,'Boca de oro','Nadie ha ganado más duelos.'],['minoria',2,'Contra el mundo','Quien más ha votado en minoría.'],['cadenas',2,'Eslabón de acero','Quien más cadenas ha movido.'],
    ['gente',2,'Alma de la fiesta','Quien más gente ha conocido.'],['confirma',2,'Notaría de guardia','Quien más ha confirmado.'],['hechas',2,'Culo inquieto','Quien más misiones ha hecho.']].forEach(function(d){
-    var k=d[0],top=gente().reduce(function(n,u){return Math.max(n,c[u][k])},0),u=top>=d[1]&&gente().filter(function(u){return c[u][k]===top&&!ya[u]}).sort(function(a,b){return P[a].ts-P[b].ts})[0];if(u)pon(u,k,d[2],d[3])});
+    var k=d[0],top=gente().reduce(function(n,u){return Math.max(n,c[u][k])},0),u=top>=d[1]&&gente().filter(function(u){return c[u][k]===top&&!ya[u]}).sort(function(a,b){return k==='puntos'?nom(a).localeCompare(nom(b)):P[a].ts-P[b].ts})[0];if(u)pon(u,k,d[2],d[3])});
   return r}
 
 /* ===== CARTAS ===== solo declara funciones y constantes: se carga antes que app.js
@@ -1173,7 +1173,7 @@ var TARJETAS=true, CUESTIONARIO=true;
 /* NOMBRE Y LOGO: solo se cambian aquí. LOGO es un <svg viewBox="…"> en una línea, sin comillas simples; vacío, no sale nada */
 var JUEGO='Corrillo', LOGO='<svg class="marca" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="60.7" cy="78.1" r="12"/><circle cx="35.3" cy="85.1" r="12"/><circle cx="15.0" cy="65.6" r="12"/><circle cx="15.0" cy="34.4" r="12"/><circle cx="35.3" cy="14.9" r="12"/><circle cx="60.7" cy="21.9" r="12"/><circle cx="87" cy="50" r="12"/></svg>';
 var MARCA=LOGO+JUEGO;
-var VER=16;   /* versión publicada: subirla aquí y en sw.js cada vez que se publique */
+var VER=18;   /* versión publicada: subirla aquí y en sw.js cada vez que se publique */
 /* #t=<id>.<nombre>: tarjeta personal. El nombre no puede confundirse con las demás palabras del enlace */
 var HASH=location.hash.slice(1), CARTA=(HASH.match(/(?:^|&)t=([a-z0-9]{6,16}\.[^&]+)/)||[])[1], MODO=HASH.replace(/(^|&)t=[^&]*/,''), DEMO=/demo/.test(MODO), PUERTA=/puerta/.test(MODO), PANEL=/anfitrion/.test(MODO);
 var $=function(s,r){return (r||document).querySelector(s)};
@@ -1681,7 +1681,7 @@ function vMision(m){
     pan('<h1>¿Quién ha ganado?</h1>'+naipe(rotulo_(m),tx,vale(m)),bt('mduelo','He ganado yo','','yo')+bt('mduelo','Ha ganado '+n,'sec','otro'),'juego');
   var nota=(si('cartaMarcas',m)||[]).map(esc).join(' · '),t=naipe(rotulo_(m),tx,vale(m),nota);
   if(CAMB===m.id&&!cambioGratis())
-    return pan(t,op3('motra','No me apetece','Gratis','no')+op3('motra','Quiero otra',puntos(COSTE),'otra',personal(PID)<COSTE)+(hayComodin()?op3('motra','Quiero otra','1 comodín','comodin'):'')+op3('motra','Me la gano','1 pregunta','gano')+lk('cambia','Volver'),'juego');
+    return pan(t,op3('motra','No me apetece','Gratis','no')+(personal(PID)<COSTE&&hayComodin()?'':op3('motra','Quiero otra',puntos(COSTE),'otra',personal(PID)<COSTE))+(hayComodin()?op3('motra','Quiero otra','1 comodín','comodin'):'')+op3('motra','Me la gano','1 pregunta','gano')+lk('cambia','Volver'),'juego');
   return pan(t,(d?bt('dya','Empezar: 30 segundos'):m.tipo==='trae'?'':bt('mpide','Ya está, que lo confirme'))+(cambioGratis()?bt('motra','Cambiar gratis','sec'):bt('cambia','Cambiar','sec'))+vCartas(),'juego')}
 var rotulo_=function(m){return esc(m.tipo==='trae'?'Trae a '+m.n:(m.tipo==='duelo'?'Duelo con ':'Con ')+nom(m.con))};
 var op3=function(a,t,d,v,no){return bt(a,'<span>'+t+'</span><small>'+d+'</small>','sec tres'+(no?' off':''),v)};
@@ -1724,9 +1724,9 @@ var ICO={reversa:'M7 9h12l-4-4M25 23H13l4 4M19 9a6 6 0 0 1 6 6M13 23a6 6 0 0 1-6
 var ico=function(k){return '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="'+(ICO[k]||ICO.comodin)+'" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 function vCartas(){
   var c=si('comodines'),l=si('misCartas')||[];if(!ON.cartas||c==null)return '';
-  return '<div class="cartas">'+l.map(function(x){return '<button data-a="carta" data-v="'+esc(x.id)+'" aria-label="'+esc(NAIPE[x.k].n)+'">'+ico(x.k)+'</button>'}).join('')+'<span aria-label="'+c+' comodines">'+ico('comodin')+'<b>'+c+'</b></span></div>'}
+  return '<div class="cartas">'+l.map(function(x){return '<button data-a="carta" data-v="'+esc(x.id)+'" aria-label="'+esc(NAIPE[x.k].n)+'">'+ico(x.k)+'</button>'}).join('')+'<button data-a="como" class="como" aria-label="'+c+' comodines">'+ico('comodin')+'<b>'+c+'</b></button></div>'}
 function vCarta(x,cae){
-  if(x.gente)return pan('<h1>¿Con quién?</h1><div class="chips gente">'+x.gente.map(function(g){return bt('cpara',esc(g.n),'op',g.id)}).join('')+'</div>',lk('carta','Volver',x.id));
+  if(x.gente)return pan('<h1>'+(x.k==='persona'?'¿Con quién?':'¿A quién?')+'</h1><div class="chips gente">'+x.gente.map(function(g){return bt('cpara',esc(g.n),'op',g.id)}).join('')+'</div>',lk('carta','Volver',x.id));
   return pan((cae?'<h1>¡Te cae una carta!</h1>':'')+'<article class="naipe carta'+(cae?' cae':'')+'"><i>'+ico(x.k)+'</i><h2>'+esc(x.n)+'</h2><p class="txt">'+esc(x.d)+'</p></article>'+(x.no&&!cae?'<p class="lema">'+esc(x.no)+'</p>':''),
     cae?bt('cvista','Guardarla','',x.id):(x.no?'':bt('cusa','Usarla','',x.id))+bt('carta','Guardarla','sec',x.id),'juego')}
 /* títulos del final: salen de titulos(), en dinamicas.js */
@@ -1835,6 +1835,7 @@ var ACC={
   para:function(){PARA=!PARA;window.scrollTo(0,0);pintar()},
   /* duelo: el móvil de quien lo tiene lleva el reloj */
   dya:function(){var m=ME.cur.mi;if(!m)return;audio();RETO={id:m.id,fin:Date.now()+30000};mem('reto',JSON.stringify(RETO));reloj();window.scrollTo(0,0);pintar()},
+  como:function(){aviso('Comodines: '+comodines()+'. Con uno cambias de misión sin gastar puntos.')},
   dfin:function(){RETO.fin=0;mem('reto',JSON.stringify(RETO));pintar()},
   cambia:function(){var m=ME.cur.mi;CAMB=m&&CAMB!==m.id?m.id:null;RAPIDA=null;window.scrollTo(0,0);pintar()},
   verse:function(id){VERSEC=id;pintar()},
@@ -1877,7 +1878,7 @@ var ACC={
     if(!f.t||t-f.t>600000)f={n:0,t:t};if(f.n>=4)return aviso('Demasiados intentos. Que lo confirme con un toque en su móvil.');   /* 4 fallos cada 10 minutos en total, no por misión */
     if(!esCodigo(m.con,PID,x)||ya.indexOf(m.con+x)>=0){f.n++;mem('fallos',JSON.stringify(f));return aviso('Ese código no vale. Pídele uno nuevo.')}
     ya.push(m.con+x);mem('usados',JSON.stringify(ya.slice(-40)));mem('fallos',null);
-    var up={},e=peticion(m),g=pagar(up,m.id,e)[PID];apunta(m.id,null);GANCHOS.cobrado.forEach(function(f){f(up,m.id,g)});guardar(up);window.scrollTo(0,0);aviso('¡Confirmado! '+puntos(g||0)+' para ti.')},
+    var up={},e=peticion(m),g=pagar(up,m.id,e)[PID];apunta(m.id,null);GANCHOS.cobrado.forEach(function(f){f(up,m.id,g)});guardar(up);window.scrollTo(0,0);if(g)aviso('¡Confirmado! '+puntos(g)+' para ti.')},
   micodigo:function(u){clearTimeout(micodT);if(MICOD)MICOD='';else{if(!P[u]||u===PID)return;if(mismoMovil(u)||keys(ME.pide).some(function(k){return ME.pide[k].dev===DEVI}))return aviso('Esto se confirma desde el móvil de la otra persona.');
     var i=((+mem('micod')||0)+1)%3;mem('micod',i);MICOD=codigo(PID,u,0,i);micodT=setTimeout(function(){MICOD='';pintar()},60000)}pintar()},
   clasi:function(){CLASI=!CLASI;PARA=false;CLASIQ=CLASI?(porConfirmar()||{}).id:null;MICOD='';window.scrollTo(0,0);pintar()},
