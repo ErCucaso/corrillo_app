@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0d17"><meta name="robots" content="noindex"><title>Corrillo</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyBjbGFzcz0ibWFyY2EiIGFyaWEtaGlkZGVuPSJ0cnVlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjZjRiODFjIj48Y2lyY2xlIGN4PSI2MC43IiBjeT0iNzguMSIgcj0iMTIiLz48Y2lyY2xlIGN4PSIzNS4zIiBjeT0iODUuMSIgcj0iMTIiLz48Y2lyY2xlIGN4PSIxNS4wIiBjeT0iNjUuNiIgcj0iMTIiLz48Y2lyY2xlIGN4PSIxNS4wIiBjeT0iMzQuNCIgcj0iMTIiLz48Y2lyY2xlIGN4PSIzNS4zIiBjeT0iMTQuOSIgcj0iMTIiLz48Y2lyY2xlIGN4PSI2MC43IiBjeT0iMjEuOSIgcj0iMTIiLz48Y2lyY2xlIGN4PSI4NyIgY3k9IjUwIiByPSIxMiIvPjwvc3ZnPg==">
 <style>:root{--mesa:#0a0d17;--mesa2:#04050a;--papel:#fbf3dd;--tinta:#1b1a17;--oro:#f4b81c;--rojo:#d13a26;--azul:#2a6ae0;--tit:"Bowlby One","Arial Black",system-ui,sans-serif;--tx:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;background:var(--mesa)}
+html{-webkit-text-size-adjust:100%;background:var(--mesa);overflow-x:clip;scrollbar-gutter:stable}body{overflow-x:clip}
 body{font:500 20px/1.4 var(--tx);color:var(--papel);-webkit-tap-highlight-color:transparent}
 #app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 h1,h2,.top strong{font-family:var(--tit);font-weight:400;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}
@@ -129,22 +129,22 @@ html{font-size:clamp(18px,2.700vh,40px)}body{font-size:1.25rem}#app{max-width:38
 @media (max-width:350px),(max-height:620px){.reloj{font-size:4.200rem}.carta>i{width:64px}.pan footer .tres{font-size:1.08rem;padding:7px 12px;margin-top:5px}.tres small{font-size:.9rem}.gustos,.apetece{gap:6px}.gustos .op{min-height:50px;padding:5px 7px;gap:6px;font-size:.94rem}.gustos i{font-size:1.4em}.apetece .op{min-height:62px;padding:4px 5px;gap:4px;font-size:.92rem}.apetece i{font-size:1.15em}.barras p{padding:8px 12px}}
 
 /* animaciones: pantallas, puntos y comodines */
-@keyframes panEntra{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
-@keyframes naipePop{0%{opacity:0;transform:scale(.92) rotate(-1.2deg)}60%{transform:scale(1.02) rotate(.4deg)}100%{opacity:1;transform:none}}
+@keyframes panEntra{from{opacity:0}to{opacity:1}}
+@keyframes naipePop{0%{opacity:0;transform:scale(.97)}100%{opacity:1;transform:none}}
 @keyframes caeCarta{0%{opacity:0;transform:translateY(-46px) rotate(-7deg) scale(.9)}55%{opacity:1;transform:translateY(6px) rotate(2deg)}100%{transform:none}}
-@keyframes vuela{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-90px) rotate(24deg) scale(.6)}}
-@keyframes puntosPop{0%{opacity:0;transform:translateY(18px) scale(.6)}35%{opacity:1;transform:translateY(-8px) scale(1.25)}100%{opacity:0;transform:translateY(-86px) scale(1)}}
+@keyframes vuela{0%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translate(-50%,-90px) rotate(24deg) scale(.6)}}
+@keyframes puntosPop{0%{opacity:0;transform:translate(-50%,18px) scale(.6)}35%{opacity:1;transform:translate(-50%,-8px) scale(1.25)}100%{opacity:0;transform:translate(-50%,-86px) scale(1)}}
 @keyframes confeti{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(540deg)}}
 @keyframes avisoPop{0%{transform:translateY(-16px) scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}
 .pan{animation:panEntra .32s ease both}
-.naipe{animation:naipePop .38s ease both}
+.naipe{animation:naipePop .3s ease both;transform-origin:center}
 .naipe.carta.cae{animation:caeCarta .55s cubic-bezier(.2,1.4,.4,1) both}
 #aviso.ver{animation:avisoPop .3s ease both}
 .cartas button{transition:transform .18s ease}.cartas button:active{transform:scale(1.25) rotate(-8deg)}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
-#fx i{position:absolute;left:50%;top:42%;width:11px;height:16px;border-radius:3px;animation:confeti .95s ease-out both}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden;contain:strict}
+#fx i{position:absolute;left:50%;top:42%;margin-left:-6px;will-change:transform,opacity;width:11px;height:16px;border-radius:3px;animation:confeti .95s ease-out both}
 #fx b{position:absolute;left:50%;top:40%;transform:translateX(-50%);font:400 2.6rem/1 var(--tit);color:var(--oro);text-shadow:0 3px 0 var(--mesa2);animation:puntosPop 1.25s ease both;white-space:nowrap}
-#fx .estrella{position:absolute;left:50%;top:55%;font-size:3.4rem;animation:vuela .8s ease-in both}
+#fx .estrella{position:absolute;left:50%;top:55%;transform:translateX(-50%);will-change:transform,opacity;font-size:3.4rem;animation:vuela .8s ease-in both}
 @media (prefers-reduced-motion:reduce){.pan,.naipe,.naipe.carta.cae,#aviso.ver{animation:none}#fx{display:none}}
 </style></head>
 <body><div id="red" role="status">Sin conexión. Tranqui, tus puntos están guardados.</div><div id="app"><main class="pan entrada"><section><h1 class="logo" data-panel><svg class="marca" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="60.7" cy="78.1" r="12"/><circle cx="35.3" cy="85.1" r="12"/><circle cx="15.0" cy="65.6" r="12"/><circle cx="15.0" cy="34.4" r="12"/><circle cx="35.3" cy="14.9" r="12"/><circle cx="60.7" cy="21.9" r="12"/><circle cx="87" cy="50" r="12"/></svg>Corrillo</h1><p class="lema">Te damos misiones para conocer a la gente. Hazlas, que te las confirmen y suma para tu equipo.</p><p class="lema">Solo para mayores de 18. Aquí se juega fuerte y cambiar de misión cuesta.</p><label for="in">Tu nombre</label><input id="in" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Escríbelo aquí"></section><footer><button data-a="entrar">Entrar</button></footer></main></div><div id="aviso" role="status"></div><div id="print"></div>
@@ -1522,118 +1522,78 @@ var TRAES=[
 ];
 /* «Me la gano» · b: índice de la buena */
 var RAPIDAS=[
-{id:'r1',x:'¿Cuántos corazones tiene un pulpo?',o:['Uno','Tres','Ocho'],b:1},
-{id:'r2',x:'¿De qué color es la caja negra de un avión?',o:['Naranja','Negra','Amarilla'],b:0},
-{id:'r3',x:'¿Qué animal hace caca en forma de cubo?',o:['El wombat','El koala','El castor'],b:0},
-{id:'r4',x:'¿Cuál es el animal nacional de Escocia?',o:['La oveja','El ciervo','El unicornio'],b:2},
-{id:'r5',x:'¿Qué fruta es, para la botánica, una baya?',o:['La fresa','El plátano','La frambuesa'],b:1},
-{id:'r6',x:'¿Qué planeta es el más caliente?',o:['Mercurio','Venus','Marte'],b:1},
-{id:'r7',x:'¿Cuántos huesos tiene un tiburón?',o:['Ninguno','206','Más de mil'],b:0},
-{id:'r8',x:'¿Qué alimento puede durar miles de años?',o:['La miel','El pan','El queso'],b:0},
-{id:'r9',x:'¿Quién se queda embarazado en los caballitos de mar?',o:['La hembra','Se turnan','El macho'],b:2},
-{id:'r10',x:'¿Cuántos lados tiene un hexágono?',o:['Cinco','Seis','Ocho'],b:1},
-{id:'r11',x:'¿Cuál es la capital de Australia?',o:['Sídney','Canberra','Melbourne'],b:1},
-{id:'r12',x:'¿Qué animal duerme de pie muchas veces?',o:['El caballo','El perro','El conejo'],b:0},
-{id:'r13',x:'¿Cuántas patas tiene una araña?',o:['Ocho','Seis','Diez'],b:0},
-{id:'r14',x:'¿Qué país tiene forma de bota?',o:['Portugal','Noruega','Italia'],b:2},
-{id:'r15',x:'¿Con qué se hace el guacamole?',o:['Pepino','Aguacate','Guisantes'],b:1},
-{id:'r16',x:'¿Qué lengua tiene más hablantes nativos?',o:['Inglés','Chino mandarín','Español'],b:1},
-{id:'r17',x:'¿Cuántos minutos tiene un día?',o:['1440','1240','2400'],b:0},
-{id:'r18',x:'¿Qué ave no vuela, pero nada de maravilla?',o:['El pingüino','El pato','La gaviota'],b:0},
-{id:'r19',x:'¿De qué está hecho el tofu?',o:['De arroz','De leche de vaca','De soja'],b:2},
-{id:'r20',x:'¿Qué metal es líquido a temperatura ambiente?',o:['El plomo','El mercurio','El aluminio'],b:1},
-{id:'r21',x:'¿Cuántas cuerdas tiene una guitarra clásica?',o:['Cuatro','Seis','Ocho'],b:1},
-{id:'r22',x:'¿Cuál es el océano más grande?',o:['El Pacífico','El Atlántico','El Índico'],b:0},
-{id:'r23',x:'¿Qué animal es el más alto del mundo?',o:['La jirafa','El elefante','El avestruz'],b:0},
-{id:'r24',x:'¿Qué lleva el hummus?',o:['Lentejas','Alubias','Garbanzos'],b:2},
-{id:'r25',x:'¿Cuántas teclas tiene un piano normal?',o:['66','88','100'],b:1},
-{id:'r26',x:'¿Qué pintor se cortó parte de la oreja?',o:['Picasso','Van Gogh','Dalí'],b:1},
-{id:'r27',x:'¿De qué color es la sangre de un pulpo?',o:['Azul','Roja','Verde'],b:0},
-{id:'r28',x:'¿Cuántos brazos suele tener una estrella de mar?',o:['Cinco','Tres','Siete'],b:0},
-{id:'r29',x:'¿Cuál es la moneda de Japón?',o:['El won','El yuan','El yen'],b:2},
-{id:'r30',x:'¿Qué se mide en decibelios?',o:['El picante','El ruido','La lluvia'],b:1},
-{id:'r31',x:'¿Qué escala mide lo que pica un chile?',o:['Richter','Scoville','Beaufort'],b:1},
-{id:'r32',x:'¿Cuántos jugadores empiezan un partido de fútbol?',o:['22','20','24'],b:0},
-{id:'r33',x:'¿Qué animal ladra, pero no es un perro?',o:['La foca','El pato','El búho'],b:0},
-{id:'r34',x:'¿En qué país está Machu Picchu?',o:['México','Bolivia','Perú'],b:2},
-{id:'r35',x:'¿Cuántos ceros tiene un millón?',o:['Siete','Seis','Nueve'],b:1},
-{id:'r36',x:'¿Qué hortaliza hace llorar al cortarla?',o:['El calabacín','La cebolla','La lechuga'],b:1},
-{id:'r37',x:'¿Cuántos dientes suele tener una persona adulta?',o:['32','28','40'],b:0},
-{id:'r38',x:'¿Qué queso lleva el tiramisú?',o:['Mascarpone','Cheddar','Azul'],b:0},
-{id:'r39',x:'¿Cuántos estómagos tiene una vaca, según lo que se suele decir?',o:['Dos','Siete','Cuatro'],b:2},
-{id:'r40',x:'¿Qué animal tiene las huellas dactilares más parecidas a las nuestras?',o:['El gato','El koala','La rana'],b:1},
-{id:'r41',x:'¿De qué país es la pizza hawaiana?',o:['Estados Unidos','Canadá','Italia'],b:1},
-{id:'r42',x:'¿Cuánto duerme al día un koala?',o:['Unas 20 horas','Unas 8 horas','Unas 12 horas'],b:0},
-{id:'r43',x:'¿Qué hacen las nutrias al dormir?',o:['Se cogen de la pata','Roncan','Giran'],b:0},
-{id:'r44',x:'¿Cuál es el país más pequeño del mundo?',o:['Mónaco','Andorra','El Vaticano'],b:2},
-{id:'r45',x:'¿Cuántos ojos tiene la mayoría de las arañas?',o:['Dos','Ocho','Seis'],b:1},
-{id:'r46',x:'¿Qué fruta flota porque tiene mucho aire?',o:['La uva','La manzana','El mango'],b:1},
-{id:'r47',x:'¿Cómo se llama el miedo a las arañas?',o:['Aracnofobia','Claustrofobia','Acrofobia'],b:0},
-{id:'r48',x:'¿Qué planeta tarda más en dar una vuelta al Sol?',o:['Neptuno','Saturno','Júpiter'],b:0},
-{id:'r49',x:'¿Qué mamífero puede volar de verdad?',o:['La ardilla voladora','El colugo','El murciélago'],b:2},
-{id:'r50',x:'¿De qué color tiene la piel un oso polar?',o:['Blanca','Negra','Rosa'],b:1},
-{id:'r51',x:'¿Qué hace un flamenco para ponerse rosa?',o:['Tomar el sol','Comer','Enamorarse'],b:1},
-{id:'r52',x:'¿De qué planta sale el chocolate?',o:['Del cacao','Del café','De la vainilla'],b:0},
-{id:'r53',x:'¿Cuántos segundos hay en una hora?',o:['3600','6000','1800'],b:0},
-{id:'r54',x:'¿Qué ciudad está en dos continentes?',o:['Atenas','El Cairo','Estambul'],b:2},
-{id:'r55',x:'¿Cuál es el hueso más largo del cuerpo?',o:['La tibia','El fémur','El húmero'],b:1},
-{id:'r56',x:'¿Dónde tiene los oídos un grillo?',o:['En las antenas','En las patas','En la barriga'],b:1},
-{id:'r57',x:'¿Qué insecto solo pica si es hembra?',o:['El mosquito','La mosca','La polilla'],b:0},
-{id:'r58',x:'¿Cómo se llama un grupo de lobos?',o:['Manada','Bandada','Enjambre'],b:0},
-{id:'r59',x:'¿Qué país tiene un canguro en su escudo?',o:['Nueva Zelanda','Sudáfrica','Australia'],b:2},
-{id:'r60',x:'¿De qué color son los taxis clásicos de Nueva York?',o:['Negros','Amarillos','Rojos'],b:1},
-{id:'r61',x:'¿Qué se celebra el 28 de diciembre en España?',o:['Los Reyes','Los Inocentes','San Valentín'],b:1},
-{id:'r62',x:'¿Cuántas uvas se comen en Nochevieja en España?',o:['Doce','Diez','Siete'],b:0},
-{id:'r63',x:'¿Qué salsa lleva la pasta carbonara de Roma?',o:['Huevo y queso','Nata','Bechamel'],b:0},
-{id:'r64',x:'¿Qué es un cachopo?',o:['Un pescado','Un postre','Filetes rellenos'],b:2},
-{id:'r65',x:'¿De dónde es típica la paella?',o:['De Bilbao','De Valencia','De Galicia'],b:1},
-{id:'r66',x:'¿Qué lleva siempre un salmorejo?',o:['Arroz','Pan','Patata'],b:1},
-{id:'r67',x:'¿Quién vive en una piña debajo del mar?',o:['Bob Esponja','Nemo','La Sirenita'],b:0},
-{id:'r68',x:'¿De qué color es Pitufina?',o:['Azul','Rosa','Verde'],b:0},
-{id:'r69',x:'¿Cómo se llama el burro que habla en Shrek?',o:['Rucio','Platero','Asno'],b:2},
-{id:'r70',x:'¿Qué personaje pierde un zapato de cristal?',o:['Blancanieves','Cenicienta','Bella'],b:1},
-{id:'r71',x:'¿De qué casa es Harry Potter?',o:['Slytherin','Gryffindor','Hufflepuff'],b:1},
-{id:'r72',x:'¿Qué hundió al Titanic?',o:['Un iceberg','Una ballena','Una tormenta'],b:0},
-{id:'r73',x:'¿Cuántos enanitos tiene Blancanieves?',o:['Siete','Seis','Ocho'],b:0},
-{id:'r74',x:'¿Qué lleva Papá Noel como transporte?',o:['Un camello','Una moto','Un trineo'],b:2},
-{id:'r75',x:'¿Cuántos colores se cuentan en el arcoíris?',o:['Cinco','Siete','Nueve'],b:1},
-{id:'r76',x:'¿Qué instrumento tiene pedales y cola?',o:['El violín','El piano','La flauta'],b:1},
-{id:'r77',x:'¿Cuántas casillas tiene un ajedrez?',o:['64','48','100'],b:0},
-{id:'r78',x:'¿Qué pieza del ajedrez salta por encima de otras?',o:['El caballo','El alfil','La torre'],b:0},
-{id:'r79',x:'¿Cuánto suman las caras opuestas de un dado?',o:['Seis','Ocho','Siete'],b:2},
-{id:'r80',x:'¿Cuántas cartas tiene la baraja francesa sin comodines?',o:['40','52','48'],b:1},
-{id:'r81',x:'¿Cuántos anillos tiene la bandera olímpica?',o:['Seis','Cinco','Cuatro'],b:1},
-{id:'r82',x:'¿Cuánto mide un maratón?',o:['42 km','30 km','50 km'],b:0},
-{id:'r83',x:'¿En qué deporte se dice «jaque»?',o:['Ajedrez','Esgrima','Judo'],b:0},
-{id:'r84',x:'¿En qué deporte se usa un volante?',o:['Tenis','Hockey','Bádminton'],b:2},
-{id:'r85',x:'¿Cuántos bolos hay en una calle de bolera?',o:['Doce','Diez','Nueve'],b:1},
-{id:'r86',x:'¿Qué gas llena los globos que suben solos?',o:['Oxígeno','Helio','Dióxido de carbono'],b:1},
-{id:'r87',x:'¿Qué es más pesado?',o:['Un kilo de tornillos','900 g de plomo','Medio kilo de oro'],b:0},
-{id:'r88',x:'¿Qué hora es si faltan 15 para las 0:00?',o:['23:45','0:15','22:45'],b:0},
-{id:'r89',x:'¿Cuántos meses tienen 28 días?',o:['Uno','Seis','Todos'],b:2},
-{id:'r90',x:'Si adelantas a quien va en segundo lugar, ¿en qué puesto quedas?',o:['Primero','Segundo','Tercero'],b:1},
-{id:'r91',x:'¿Qué se moja más cuanto más seca?',o:['El sol','La toalla','El viento'],b:1},
-{id:'r92',x:'¿Qué sube y nunca baja?',o:['La edad','El ascensor','La marea'],b:0},
-{id:'r93',x:'¿Qué tiene dientes y no come?',o:['El peine','El tiburón','La cuchara'],b:0},
-{id:'r94',x:'¿Qué tiene agujas y no pincha?',o:['El cactus','El pino','El reloj'],b:2},
-{id:'r95',x:'¿Qué letra va después de la L?',o:['La N','La M','La K'],b:1},
-{id:'r96',x:'¿Cuántas patas suman dos perros y un pollo?',o:['Doce','Diez','Ocho'],b:1},
-{id:'r97',x:'¿Cuántas letras tiene la palabra «cinco»?',o:['Cinco','Seis','Cuatro'],b:0},
-{id:'r98',x:'¿Qué día viene dos después de «mañana» si hoy es lunes?',o:['Jueves','Miércoles','Viernes'],b:0},
-{id:'r99',x:'¿Cuál es la capital de Turquía?',o:['Estambul','Esmirna','Ankara'],b:2},
-{id:'r100',x:'¿Cuál es la capital de Canadá?',o:['Toronto','Ottawa','Montreal'],b:1},
-{id:'r101',x:'¿Cuál es el río que pasa por Sevilla?',o:['Tajo','Guadalquivir','Ebro'],b:1},
-{id:'r102',x:'¿Qué isla española es la más grande?',o:['Mallorca','Tenerife','Menorca'],b:0},
-{id:'r103',x:'¿Qué país tiene más gente?',o:['India','Estados Unidos','Rusia'],b:0},
-{id:'r104',x:'¿En qué país está la Torre de Pisa?',o:['Francia','Grecia','Italia'],b:2},
-{id:'r105',x:'¿Qué desierto es el más conocido del norte de África?',o:['El Gobi','El Sahara','El Atacama'],b:1},
-{id:'r106',x:'¿Qué tienen en la barriga los canguros hembra?',o:['Otra cabeza','Una bolsa','Escamas'],b:1},
-{id:'r107',x:'¿Cómo se llama la cría de la vaca?',o:['Ternero','Potro','Lechón'],b:0},
-{id:'r108',x:'¿Qué animal duerme colgado boca abajo?',o:['El murciélago','El koala','El búho'],b:0},
-{id:'r109',x:'¿Qué insecto brilla de noche?',o:['La libélula','El escarabajo','La luciérnaga'],b:2},
-{id:'r110',x:'¿Qué parte de la cebolla nos comemos?',o:['La raíz','El bulbo','El fruto'],b:1},
-{id:'r111',x:'¿El tomate es, para la botánica…?',o:['Una raíz','Un fruto','Una flor'],b:1},
-{id:'r112',x:'¿Qué lleva un café «bombón»?',o:['Leche condensada','Chocolate','Nata'],b:0}
+{id:'q1',x:"¿Para qué se estaba probando el sildenafilo (Viagra) antes de descubrir su efecto estrella?",o:["Para la angina de pecho","Para la calvicie","Para dormir mejor"],b:0},
+{id:'q2',x:"El punto G lleva el apellido de…",o:["Un ginecólogo alemán, Gräfenberg","Un rey griego","Una marca de lencería"],b:0},
+{id:'q3',x:"¿Qué le hace un lubricante con base de aceite a un preservativo de látex?",o:["Lo hace más resistente","Puede degradarlo y romperlo","Lo vuelve reutilizable"],b:1},
+{id:'q4',x:"Dos preservativos a la vez son…",o:["El doble de seguros","Peor: la fricción entre ellos puede romperlos","Obligatorios en luna llena"],b:1},
+{id:'q5',x:"El clítoris tiene, que se sepa, más de…",o:["800 terminaciones nerviosas","8.000 terminaciones nerviosas","80 millones de terminaciones nerviosas"],b:1},
+{id:'q6',x:"La parte visible del clítoris es…",o:["Todo el órgano","Solo la punta: la mayor parte está dentro","Un mito urbano"],b:1},
+{id:'q7',x:"¿Qué hormona se dispara con el orgasmo y da sueño y apego?",o:["La adrenalina","La oxitocina","La insulina"],b:1},
+{id:'q8',x:"La erección que dura más de 4 horas sin bajar se llama priapismo y…",o:["Es para presumir","Es una urgencia médica","Se cura con café"],b:1},
+{id:'q9',x:"¿Cuál de estas NO protege de infecciones de transmisión sexual?",o:["El preservativo","La píldora anticonceptiva","La barrera bucal"],b:1},
+{id:'q10',x:"Una ITS puede no dar ningún síntoma y aun así…",o:["Transmitirse igual","Ser inofensiva siempre","Curarse con ducha vaginal"],b:0},
+{id:'q11',x:"La ducha vaginal frecuente es…",o:["Muy recomendada","Desaconsejada: altera la flora","Obligatoria tras el sexo"],b:1},
+{id:'q12',x:"El himen es…",o:["Una prueba fiable de virginidad","Un tejido variable que no prueba nada","Una puerta con cerradura"],b:1},
+{id:'q13',x:"La virginidad, en medicina, es…",o:["Un diagnóstico","Un concepto social, no médico","Medible con análisis"],b:1},
+{id:'q14',x:"¿Puede haber embarazo si hay sexo durante la regla?",o:["Imposible siempre","Posible, aunque menos probable","Solo si es martes"],b:1},
+{id:'q15',x:"La ovulación suele ocurrir…",o:["Justo al empezar la regla","Unos 14 días antes de la siguiente regla","Solo con luna llena"],b:1},
+{id:'q16',x:"La anticoncepción de emergencia funciona mejor…",o:["Cuanto antes se tome","A la semana","Solo si se toma dos veces"],b:0},
+{id:'q17',x:"¿Qué detecta un test de embarazo?",o:["La hormona hCG","El grupo sanguíneo","La temperatura basal"],b:0},
+{id:'q18',x:"En España, la edad de consentimiento sexual es…",o:["14 años","16 años","18 años"],b:1},
+{id:'q19',x:"Difundir imágenes íntimas de alguien sin su consentimiento en España es…",o:["Una broma pesada","Un delito","Legal si te las mandó a ti"],b:1},
+{id:'q20',x:"El consentimiento en la cama…",o:["Se da una vez y vale para siempre","Puede retirarse en cualquier momento","Lo firma un notario"],b:1},
+{id:'q21',x:"Si alguien está muy borracho, su «sí»…",o:["Vale igual","No es un consentimiento válido","Vale si lo repite"],b:1},
+{id:'q22',x:"La palabra de seguridad en prácticas de dominación sirve para…",o:["Empezar el juego","Parar todo al instante","Pedir la cuenta"],b:1},
+{id:'q23',x:"El «aftercare» es…",o:["La factura de después","Cuidarse y hablar tras una práctica intensa","Un tipo de lubricante"],b:1},
+{id:'q24',x:"El shibari, atar con cuerdas como arte, viene de…",o:["Japón","Islandia","Brasil"],b:0},
+{id:'q25',x:"El Kamasutra es un texto…",o:["Sánscrito de hace más de mil años","Manual sueco de muebles","Inventado en los 90"],b:0},
+{id:'q26',x:"«Afrodisíaco» viene de…",o:["Afrodita, diosa del amor","Un farmacéutico llamado Afro","Un pueblo de Cádiz"],b:0},
+{id:'q27',x:"Las feromonas humanas como imán sexual…",o:["Están probadas científicamente","No hay evidencia concluyente","Se venden con receta"],b:1},
+{id:'q28',x:"El tamaño del pie predice el tamaño del pene…",o:["Con precisión","Es un mito: no hay correlación útil","Solo en verano"],b:1},
+{id:'q29',x:"Masturbarse causa ceguera o pelos en la mano…",o:["Verdadero","Mito clásico sin base","Solo los lunes"],b:1},
+{id:'q30',x:"La marcha atrás (coitus interruptus) como anticonceptivo es…",o:["Fiabilísima","Poco fiable","Mejor que el preservativo"],b:1},
+{id:'q31',x:"El líquido preseminal puede contener espermatozoides…",o:["Nunca","A veces, sí","Solo si hay luna llena"],b:1},
+{id:'q32',x:"¿Qué glándulas se relacionan con el squirting?",o:["Las de Skene","Las lagrimales","Las salivales"],b:0},
+{id:'q33',x:"La próstata tiene más o menos el tamaño de…",o:["Una nuez","Un melón","Una aceituna"],b:0},
+{id:'q34',x:"En el sexo anal, la lubricación natural es…",o:["Abundante","Prácticamente nula: hace falta lubricante","Automática con la edad"],b:1},
+{id:'q35',x:"Un lubricante de silicona sobre un juguete de silicona puede…",o:["Dañar su superficie","Hacerlo eterno","Convertirlo en otro juguete"],b:0},
+{id:'q36',x:"Los juguetes sexuales hay que…",o:["Limpiarlos antes y después de usarlos","Compartirlos sin lavar","Guardarlos en la nevera"],b:0},
+{id:'q37',x:"Los preservativos…",o:["Caducan, y hay que mirar la fecha","Duran para siempre","Se renuevan con el sol"],b:0},
+{id:'q38',x:"Guardar el preservativo meses en la cartera es…",o:["Ideal","Malo: calor y fricción lo estropean","Obligatorio por ley"],b:1},
+{id:'q39',x:"La vacuna del VPH protege contra…",o:["Varios cánceres y verrugas genitales","La gripe","El mal de amores"],b:0},
+{id:'q40',x:"El sexo oral sin protección tiene riesgo de ITS…",o:["Cero absoluto","Menor que el vaginal, pero existe","Mayor que todos"],b:1},
+{id:'q41',x:"«Ghosting» es…",o:["Disfrazarse de fantasma","Desaparecer sin dar explicaciones","Ligar en Halloween"],b:1},
+{id:'q42',x:"«Love bombing» es…",o:["Bombardear a cumplidos al principio para enganchar","Un cóctel","Una postura"],b:0},
+{id:'q43',x:"«Breadcrumbing» en ligue es…",o:["Dejar migas de atención sin comprometerse","Cocinar juntos","Un baile"],b:0},
+{id:'q44',x:"Una «situationship» es…",o:["Una relación sin definir qué es","Una hipoteca compartida","Un tipo de boda"],b:0},
+{id:'q45',x:"Según la explicación popular, «echar un polvo» viene de…",o:["El rapé, tabaco en polvo del siglo XVIII","La harina de las panaderías","El polvo del desierto"],b:0},
+{id:'q46',x:"Completa: «En la cama y en la cárcel…»",o:["…se conoce a los amigos","…se duerme fatal","…hay que madrugar"],b:0},
+{id:'q47',x:"Completa el refrán: «Más vale pájaro en mano…»",o:["…que cien volando","…que pollo asado","…que jaula vacía"],b:0},
+{id:'q48',x:"Si una pareja tarda 3 minutos en encontrar el preservativo y 2 en abrirlo al revés, ¿cuánto ha perdido?",o:["5 minutos y la dignidad","Nada, es parte del ritual","Media hora exacta"],b:0},
+{id:'q49',x:"En una cama hay 2 personas y 1 manta. Estadísticamente, ¿quién se queda sin manta?",o:["La que más la necesita","La otra, siempre","La manta se reparte sola"],b:1},
+{id:'q50',x:"¿Cuántas personas hacen falta para cambiar una bombilla en una orgía?",o:["Dos, y el resto da consejos","Veinte","Ninguna: a oscuras mejor"],b:0},
+{id:'q51',x:"Un «69» se llama así porque…",o:["Los números imitan la postura","Se inventó en 1969","Dura 69 segundos"],b:0},
+{id:'q52',x:"La postura del misionero se llama así, según la explicación popular, por…",o:["Los misioneros coloniales","Un baile religioso","Un equipo de fútbol"],b:0},
+{id:'q53',x:"«Cunnilingus» y «felación» son palabras de origen…",o:["Latino","Vikingo","Inventadas en TikTok"],b:0},
+{id:'q54',x:"El «mañanero» tiene base biológica: al despertar suele haber…",o:["Más testosterona","Menos pulso","Hambre de croquetas"],b:0},
+{id:'q55',x:"Las erecciones nocturnas durante el sueño REM son…",o:["Normales y saludables","Una enfermedad","Señal de que sueñas con tu ex"],b:0},
+{id:'q56',x:"El periodo refractario es…",o:["El tiempo tras el orgasmo en que cuesta repetir","Una fase de la luna","Un impuesto"],b:0},
+{id:'q57',x:"¿Se puede tener orgasmo sin eyacular?",o:["No, jamás","Sí, es posible","Solo con permiso"],b:1},
+{id:'q58',x:"El «blue balls» (dolor por excitación sin orgasmo) se debe a…",o:["Congestión de sangre en la zona","Falta de vitaminas","Un hechizo"],b:0},
+{id:'q59',x:"Besar apasionadamente quema calorías, pero lo importante es que libera…",o:["Dopamina y oxitocina","Solo saliva","Humo"],b:0},
+{id:'q60',x:"¿Qué parte del cuerpo tiene los labios entre las zonas más sensibles?",o:["Por sus muchas terminaciones nerviosas","Por el pintalabios","Por costumbre"],b:0},
+{id:'q61',x:"Si el 90% de una fiesta dice «yo nunca» y miente la mitad, ¿cuántos mienten?",o:["El 45% de la fiesta","El 90%","Nadie, en una fiesta no se miente"],b:0},
+{id:'q62',x:"Tres parejas se reparten 6 preservativos a partes iguales. ¿Cuántos toca a cada pareja?",o:["Dos","Tres","Seis y a correr"],b:0},
+{id:'q63',x:"¿Qué pesa más: un kilo de excusas o un kilo de «esta noche no, que madrugo»?",o:["Las excusas","Lo mismo: un kilo","El madrugón"],b:1},
+{id:'q64',x:"Si adelantas a tu ex en la fila del baño de la fiesta, ¿en qué puesto quedas?",o:["En el suyo, y con miradas","Primero","Descalificado"],b:0},
+{id:'q65',x:"¿Qué se moja más cuanto más seca, también en la cama?",o:["La toalla de después","El ventilador","La almohada"],b:0},
+{id:'q66',x:"¿Qué tiene dientes y no muerde, pero en la cama a veces sí?",o:["El peine… y alguna que otra boca","La cremallera","El despertador"],b:0},
+{id:'q67',x:"La flibanserina, a veces llamada «viagra femenino», actúa sobre…",o:["El deseo, en el cerebro","El flujo sanguíneo como el sildenafilo","El pelo"],b:0},
+{id:'q68',x:"El punto P es el apodo que se le da a veces a…",o:["La próstata","El dedo meñique","La nuca"],b:0},
+{id:'q69',x:"¿Cuál es el órgano sexual más importante según casi todos los sexólogos?",o:["El cerebro","El dedo índice","La rodilla"],b:0},
+{id:'q70',x:"Dormir abrazados en cucharita sube la oxitocina, pero también…",o:["La temperatura a niveles sauna","La factura de la luz","El alquiler"],b:0},
+{id:'q71',x:"Si tu pareja dice «haz lo que quieras» mirando el móvil, en realidad quiere…",o:["Que le preguntes de verdad","Lo que sea, literal","Dormir en el sofá"],b:0},
+{id:'q72',x:"En una primera cita, ¿qué pregunta revela más?",o:["«¿Cómo tratas a los camareros?»","«¿Cuánto ganas?»","«¿Tu ex era muy guapa?»"],b:0}
 ];
 /* la confirma alguien del equipo contrario, viéndola */
 var EQUIPOS=[
@@ -1776,7 +1736,7 @@ var RESERVA={
   TRAES:[{lg:0,id:'rt1',x:'Trae a {n} al juego: enséñale el QR y que entre.'}],
   VOTOS:[{lg:0,id:'rv1',x:'¿Qué es peor?',o:['Pies fríos','Manos sudadas']},{lg:0,id:'rv2',x:'¿Playa o montaña? Solo puede quedar una.',o:['Playa','Montaña']}],
   EVENTOS:[{lg:0,id:'re1',x:'Buscad a quien lleve algo rojo y aplaudidle.'},{lg:0,id:'re2',x:'Foto de grupo. Quien lea esto, reúne a la gente.'}],
-  RAPIDAS:[{lg:0,id:'rr1',x:'¿Cuántas patas tiene una araña?',o:['6','8','10'],b:1},{lg:0,id:'rr2',x:'¿Qué pesa más?',o:['Un kilo de plomo','Un kilo de plumas','Lo mismo'],b:2},{lg:0,id:'rr3',x:'¿Cuántos lados tiene un hexágono?',o:['5','6','8'],b:1}],
+  RAPIDAS:[{lg:0,id:'rr1',x:'Dos preservativos a la vez son…',o:['El doble de seguros','Peor: pueden romperse por fricción','Obligatorios'],b:1},{lg:0,id:'rr2',x:'El consentimiento puede…',o:['Retirarse en cualquier momento','Firmarse una vez y ya','Heredarse'],b:0},{lg:0,id:'rr3',x:'La píldora anticonceptiva protege de ITS…',o:['Sí, de todas','No','Solo los fines de semana'],b:1}],
   EQUIPOS:[{lg:0,id:'rq1',x:'Todo tu equipo junto: encontrad tres cosas que tengáis en común todos.'}],
   SECRETOS:[{lg:0,id:'rs1',x:'Consigue que tres personas distintas digan «plátano» sin que sospechen.'},{lg:0,id:'rs2',x:'Empieza un aplauso sin motivo y que te sigan.'}],
   PERSONALES:[{lg:0,id:'rp1',l:0,x:'Busca a {n} y contaos una verdad y una mentira. Cazad la mentira.'},{lg:0,id:'rp2',l:0,x:'Elegid con {n} el peor plan posible para un domingo. Defendedlo como si fuera buenísimo.'},{lg:0,id:'rp3',l:0,x:'Que {n} describa una croqueta como si fuera un perfume carísimo. Ponle nota.'}]
@@ -1834,7 +1794,7 @@ function ausentes(){
 /* objetivo: menos de la mitad, pareja normal. Sale el tipo que va más atrasado respecto a su parte */
 function eligeTipo(){
   var h=memo('tipos')||[],n=activos().filter(visitable).length,w={pareja:.36},s=0,m=null,mx=-1e9,libre=quiere('pocos')||quiere('tranquilo');
-  if(!h.length||n<3)return ausentes().length&&h.length&&h[h.length-1]!=='trae'&&Math.random()<.25?'trae':'pareja';   /* la primera de cada persona, siempre de las fáciles */
+  if(!h.length||n<3)return ausentes().length&&h.length&&h.slice(-2).indexOf('trae')<0&&Math.random()<.18?'trae':'pareja';   /* la primera de cada persona, siempre de las fáciles */
   if(ON.cadena)w.cadena=.24;if(ON.duelo)w.duelo=.22;if(h[h.length-1]!=='trae'&&h.slice(-3).indexOf('trae')<0&&ausentes().length)w.trae=.08;
   keys(PESOS).forEach(function(a){if(quiere(a))keys(PESOS[a]).forEach(function(k){if(w[k])w[k]*=PESOS[a][k]})});
   keys(w).forEach(function(k){if(!w[k])delete w[k];else s+=w[k]});
@@ -1915,8 +1875,8 @@ var reciente=function(b){var t=ahora();return b===ultima(PID)||keys(CITAS).some(
 function noEsta(){
   var m=ME.cur.mi,t=ahora(),up={},ne=ME.cur.ne||{},h=total(PID),n=ne.h===h?ne.n||0:0,r,b;
   if(!m||m.pide||!m.con&&m.tipo!=='trae')return;
-  if(n>=3&&t-ne.t<60000)return aviso('Has dicho «No está» muchas veces. Espera un minuto.');
-  if(m.tipo==='trae'){var yaT=memo('traidos')||[];if(yaT.indexOf(m.quien)<0)mem('traidos',JSON.stringify(yaT.concat(m.quien)));r=misionPara(PID)}
+  if(m.tipo!=='trae'&&n>=3&&t-ne.t<60000)return aviso('Has dicho «No está» muchas veces. Espera un minuto.');
+  if(m.tipo==='trae'){var yaT=memo('traidos')||[];if(yaT.indexOf(m.quien)<0)mem('traidos',JSON.stringify(yaT.concat(m.quien)));apuntaTipo('trae');r=misionPara(PID)}
   else{
     var todos=parejas(PID).filter(function(b){return b!==m.con}),f=todos.filter(function(b){return !ausente(b)&&b!==m.de});
     if(todos.length>3)f=f.filter(function(b){return !reciente(b)});   /* si no, dos amigos se quedarían siempre juntos diciendo que nadie más está */
@@ -2556,7 +2516,7 @@ function parejas(a){
 function misionPara(a,f){
   var b=f&&f.con||parejas(a)[0],t=ahora(),m=ME.cur.mi;
   if(!b)return {id:'sola',sola:true,ts:t,text:PRIMERA.sin};
-  var o;if(m&&m.sola)o=PRIMERA;
+  var o;if(m&&m.sola&&m.tipo!=='trae')o=PRIMERA;
   else{var ll=f&&f.llana!=null,n=ll?Math.min(f.llana,picor([a,b])):picor([a,b]),lv=nivel([a,b]),
       q=PERSONALES.filter(function(m){return cabe(m,n)&&sale(m,lv)&&(ll?!m.g&&!m.h:gustoVa(m,b)&&(!m.h||acepta(a,m.h)&&acepta(b,m.h)))});
     if(!frescas(q).length){var mas=PERSONALES.filter(function(m){return cabe(m,n)&&!m.g&&!m.h});if(mas.length)q=mas}   /* antes que repetir, cualquiera que quepa */
@@ -2743,7 +2703,7 @@ function vMision(m){
   return pan(t,(d?bt('dya','Empezar: 30 segundos'):m.tipo==='trae'?'':bt('mpide','Ya está, que lo confirme'))+bt('cambia','Cambiar','sec')+vCartas(),'juego')}
 var rotulo_=function(m){return esc(m.tipo==='trae'?'Trae a '+m.n:(m.tipo==='duelo'?'Duelo con ':'Con ')+nom(m.con))};
 /* no es cambiar de misión: es la misma con otra persona. Por eso no cuesta */
-var noEsta_=function(m){return op3('motra','No está '+esc(m.tipo==='trae'?m.n:nom(m.con)),m.tipo==='trae'?'Gratis: trae a otra persona.':'Gratis: la misma, con otra persona.','noesta')};
+var noEsta_=function(m){return op3('motra',(m.tipo==='trae'?'Aún no ha llegado ':'No está ')+esc(m.tipo==='trae'?m.n:nom(m.con)),m.tipo==='trae'?'Aún no ha llegado. Gratis: misión normal con quien ya está.':'Gratis: la misma, con otra persona.','noesta')};
 var op3=function(a,t,d,v,no){return bt(a,'<span>'+t+'</span><small>'+d+'</small>','sec tres'+(no?' off':''),v)};
 /* lo que se le pregunta a quien confirma */
 function pregunta(q){var n=nom(q.de);
