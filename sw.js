@@ -1,5 +1,5 @@
 /* Guarda el juego en el móvil: abre al instante y sin cobertura. V debe ser igual que VER en app.js. */
-var V=14, C='corrillo-'+V, INI=self.registration.scope;
+var V=16, C='corrillo-'+V, INI=self.registration.scope;
 function bajar(exige){ /* solo se guarda la página si ha llegado entera */
   return fetch(new Request(INI,{cache:'no-cache'})).then(function(r){
     if(!r.ok)throw 0;
